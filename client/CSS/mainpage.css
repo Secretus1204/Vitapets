@@ -3,10 +3,20 @@ html, body {
     padding: 0;
     box-sizing: border-box;
     font-family: 'Poppins', sans-serif; 
+    height: 100%;
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+* {
+    box-sizing: border-box;
 }
 
 body {
     font-family: 'Poppins', sans-serif;  
+    overflow-y: scroll;
+}
+::-webkit-scrollbar {
+    display: none;
 }
 
 .navbar {
@@ -15,6 +25,7 @@ body {
     justify-content: space-between;
     align-items: center;
     left: 64px;
+    top: 12px;
 }
 
 .navbar ul {
@@ -22,6 +33,7 @@ body {
     list-style: none;
     text-decoration: none;
     gap: 32px;
+    margin-left: 400px;
 }
 
 .navbar ul li a {
@@ -37,11 +49,13 @@ body {
 .buttons {
     margin-left: 26px;
     display: flex;
-    gap: 23.19px; 
+    gap: 30px; 
+    margin-left: 300px;
 }
 
 .head {
-    width: 1920px;
+    position: relative;
+    width: 100%; /* Set to 100% width to make it responsive */
     height: 782px;
     background-color: rgba(240, 133, 242, 0.5);
     box-shadow: inset 0px 100px 100px 100px rgba(0, 0, 0, 0.25);
@@ -56,7 +70,7 @@ body {
     line-height: normal;
 }
 
-.signup {
+.signup, .login {
     font-family: 'Poppins', sans-serif; 
     width: 159.907px;
     height: 44.774px;   
@@ -71,24 +85,9 @@ body {
     cursor: pointer;
 }
 
-.login {
-    font-family: 'Poppins', sans-serif; 
-    width: 159.907px;
-    height: 44.774px;
-    border-radius: 34px;
-    background-color: #B8DB0C; 
-    color: #FFF; 
-    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-    font-size: 18px;
-    font-weight: 700;
-    line-height: normal;
-    border: none; 
-    cursor: pointer;
-}
-
-.quote{
+.quote {
     position: absolute;
-    top: 120px;
+    top: 160px;
     display: flex;
 }
 
@@ -96,14 +95,11 @@ body {
     width: 527.643px;
     height: 365px;
     aspect-ratio: 527.64/365.00;
-    
 }
 
-.quote-text{
+.quote-text {
     color: #FFF;
     text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-    font-style: normal;
-    line-height: normal;
 }
 
 .quote-text h1 {
@@ -131,49 +127,37 @@ body {
     color: #FFF;
 }
 
+.book, .services {
+    font-family: 'Poppins', sans-serif; 
+    width: 253px;
+    height: 95px;   
+    border-radius: 15px;
+    box-shadow: 0px -5px 0px 0px rgba(0, 0, 0, 0.35) inset;
+    color: #FFF; 
+    font-size: 24px;
+    font-weight: 800;
+    line-height: normal;
+    border: none; 
+    cursor: pointer;
+}
 .book{
-    font-family: 'Poppins', sans-serif; 
-    width: 253px;
-    height: 95px;   
-    border-radius: 15px;
-    background-color: #FFBE28; 
-    box-shadow: 0px -5px 0px 0px rgba(0, 0, 0, 0.35) inset;
-    color: #FFF; 
-    font-size: 24px;
-    font-weight: 800;
-    line-height: normal;
-    border: none; 
-    cursor: pointer;
+    background-color: #FFBE28;
+}
+.services{
+    background-color: #B8DB0C;
 }
 
-.services {
-    font-family: 'Poppins', sans-serif; 
-    width: 253px;
-    height: 95px;   
-    border-radius: 15px;
-    background-color: #82F0EB; 
-    box-shadow: 0px -5px 0px 0px rgba(0, 0, 0, 0.35) inset;
-    color: #FFF; 
-    font-size: 24px;
-    font-weight: 800;
-    line-height: normal;
-    border: none; 
-    cursor: pointer;
-}
-
-.Contact a{
+.Contact a {
     list-style: none;
     text-decoration: none;
     color: #FFF;
     text-align: center;
     text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
     font-size: 15px;
-    font-style: normal;
     font-weight: 500;
-    line-height: normal;
     padding-top: 5px;
     padding-left: 4px;
-    margin-right: 40px;
+    margin-right: 35px;
 }
 
 .Contact {
@@ -181,14 +165,68 @@ body {
     display: flex;
     top: 744px;
     left: 1317px;
-    gap:3px;
+    gap: 3px;
 }
 
-.Our-Services{
-    
+.Our-Services {
+    width: 100%; 
+    height: 906px;
+    background: rgba(130, 240, 235, 0.49);
+    overflow-x: hidden;
+    overflow-y: hidden; 
+    padding-top: 0;  
+    padding-bottom: 0;
+}
+
+.services-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.column1, .column2{
+    display: block;
+}
+
+.Our-Services h1{
+    color: #FFF;
+    text-align: center;
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    font-size: 64px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
 }
 
 
 
 
+.We-Care{
+    width: 1920px;
+    height: 782px;
+    background: #82F0EB;
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+.We-Care2{
+    width: 1920px;
+    height: 676px;;
+    background: #ffffff;
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+.ContactUS {
+    width: 1920px;
+    height: 720px;
+    background: #82F0EB;
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+.fillout{
+    width: 1920px;
+    height: 780px;
+    background: rgba(240, 133, 242, 0.50);
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
 
