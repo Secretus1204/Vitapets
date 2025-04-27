@@ -355,6 +355,7 @@ body {
 .elements{
     margin-top: 32.3px;
     margin-bottom: 0;
+    display: block;
 }
 
 .We-Care2{
