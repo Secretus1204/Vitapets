@@ -14,7 +14,6 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-top: 32px;
     left: 64px;
 }
 
@@ -86,3 +85,110 @@ body {
     border: none; 
     cursor: pointer;
 }
+
+.quote{
+    position: absolute;
+    top: 120px;
+    display: flex;
+}
+
+.quote img {
+    width: 527.643px;
+    height: 365px;
+    aspect-ratio: 527.64/365.00;
+    
+}
+
+.quote-text{
+    color: #FFF;
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    font-style: normal;
+    line-height: normal;
+}
+
+.quote-text h1 {
+    font-size: 64px;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.quote-text h2 {
+    font-size: 128px;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.quote-text h3 {
+    font-size: 64px;
+    font-weight: 700;
+    margin-top: 0;
+}
+
+.booking {
+    gap: 86px;
+    display: flex;
+    color: #FFF;
+}
+
+.book{
+    font-family: 'Poppins', sans-serif; 
+    width: 253px;
+    height: 95px;   
+    border-radius: 15px;
+    background-color: #FFBE28; 
+    box-shadow: 0px -5px 0px 0px rgba(0, 0, 0, 0.35) inset;
+    color: #FFF; 
+    font-size: 24px;
+    font-weight: 800;
+    line-height: normal;
+    border: none; 
+    cursor: pointer;
+}
+
+.services {
+    font-family: 'Poppins', sans-serif; 
+    width: 253px;
+    height: 95px;   
+    border-radius: 15px;
+    background-color: #82F0EB; 
+    box-shadow: 0px -5px 0px 0px rgba(0, 0, 0, 0.35) inset;
+    color: #FFF; 
+    font-size: 24px;
+    font-weight: 800;
+    line-height: normal;
+    border: none; 
+    cursor: pointer;
+}
+
+.Contact a{
+    list-style: none;
+    text-decoration: none;
+    color: #FFF;
+    text-align: center;
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    padding-top: 5px;
+    padding-left: 4px;
+    margin-right: 40px;
+}
+
+.Contact {
+    position: absolute;
+    display: flex;
+    top: 744px;
+    left: 1317px;
+    gap:3px;
+}
+
+.Our-Services{
+    
+}
+
+
+
+
+
