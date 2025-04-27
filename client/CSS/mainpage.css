@@ -24,7 +24,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    left: 64px;
+    left: 154px;
     top: 12px;
 }
 
@@ -32,11 +32,12 @@ body {
     display: flex;
     list-style: none;
     text-decoration: none;
-    gap: 32px;
-    margin-left: 400px;
+    margin-left: 150px;
+    
 }
 
 .navbar ul li a {
+    display: inline-block;
     text-decoration: none; 
     color: #FFF;
     text-align: center;
@@ -44,12 +45,16 @@ body {
     font-size: 25px;
     font-weight: 700;
     line-height: normal;
+    
 }
 
+.navbar ul li {
+    display: inline-block;
+    margin-right: 50px;
+}
 .buttons {
     margin-left: 26px;
-    display: flex;
-    gap: 30px; 
+    display: flex; 
     margin-left: 300px;
 }
 
@@ -83,6 +88,7 @@ body {
     line-height: normal;
     border: none; 
     cursor: pointer;
+    margin-right: 20px;
 }
 
 .quote {
@@ -187,7 +193,56 @@ body {
 
 .column1, .column2{
     display: block;
+    margin-right: 66.67px;
 }
+
+.services-box{
+    position: relative;
+    width: 497.166px;
+    height: 117px;
+    background: #ffffff;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.services-box h2{
+    position: absolute;
+    text-align: center;
+    color: #F182E8;
+    text-align: center;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    left: 164px;
+    top: 25px;
+}
+
+.bigger-box h1{
+    color: #F182E8;
+    text-align: center;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+.imagebox {
+    background-color: #F182E8;
+    border-radius: 15px 0px 0px 15px;
+    width: 100px;
+    height: 117px;
+    display: flex; 
+    justify-content: center;
+    align-items: center;     
+    overflow: hidden; 
+}
+
+.imagebox img {
+    width: 64px;   
+    height: 64px; 
+    object-fit: cover; 
+}
+
 
 .Our-Services h1{
     color: #FFF;
@@ -198,9 +253,6 @@ body {
     font-weight: 700;
     line-height: normal;
 }
-
-
-
 
 .We-Care{
     width: 1920px;
