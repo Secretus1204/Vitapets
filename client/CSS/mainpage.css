@@ -4,7 +4,7 @@ html, body {
     box-sizing: border-box;
     font-family: 'Poppins', sans-serif; 
     height: 100%;
-    overflow-x: hidden; /* Prevent horizontal scrolling */
+    overflow-x: hidden; 
 }
 
 * {
@@ -14,6 +14,8 @@ html, body {
 body {
     font-family: 'Poppins', sans-serif;  
     overflow-y: scroll;
+    width: 1920px;
+    height: 5148px;
 }
 ::-webkit-scrollbar {
     display: none;
@@ -60,10 +62,14 @@ body {
 
 .head {
     position: relative;
-    width: 100%; /* Set to 100% width to make it responsive */
+    width: 100%; 
     height: 782px;
-    background-color: rgba(240, 133, 242, 0.5);
-    box-shadow: inset 0px 100px 100px 100px rgba(0, 0, 0, 0.25);
+    background: rgba(240, 133, 242, 1);
+    box-shadow: inset 0px 100px 100px 100px rgba(0, 0, 0, 0.5);
+    
+}
+.faded{
+    opacity: 0.5;
 }
 
 .navbar h1 {
@@ -182,13 +188,21 @@ body {
     overflow-y: hidden; 
     padding-top: 0;  
     padding-bottom: 0;
+    background-image: url('../img/image 7.png'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-blend-mode: overlay;
 }
+
+
 
 .services-container{
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 20px;
+    z-index: 0;
 }
 
 .column1, .column2{
@@ -255,10 +269,92 @@ body {
 }
 
 .We-Care{
+    position: relative;
     width: 1920px;
     height: 782px;
     background: #82F0EB;
     box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+.faded2{
+    position: absolute;
+    background-repeat: no-repeat;
+    opacity: 0.35;
+    top: 137px;
+    width: 2103px;
+    height: 692px;
+    flex-shrink: 0;
+    aspect-ratio: 2103/692;
+    left: -92px;
+}
+
+.We-Care-Container{
+    position: absolute;
+    left: 102px;
+    top: 26px;
+    justify-content: center;
+    gap: 20px;
+    z-index: 0;
+}
+
+.We-Care-Container h1{
+    color: #FFF;
+    text-align: center;
+    font-size: 64px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    
+}
+
+.We-Care-Container .group1-wecare{
+    margin-left: 155px;
+    margin-right: 125px;
+    display: flex;
+}
+
+.We-Care-Container .group2-wecare{
+    display: flex;
+    margin-right: 23px;
+}
+
+.tapadsila{
+    position: absolute;
+    top: 69px;
+    left: 771px;
+    display: flex;
+}
+
+.column1-wecare, .column2-wecare{
+    display: flex;
+    flex-direction: column;
+}
+
+.column1-wecare img{
+    width: 64px;
+    height: 64px;
+    margin-bottom: 23px; 
+    margin-right: 10px;
+}
+
+.column2-wecare h1{
+    color: #FFBE28;
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin-bottom: 0;
+    
+}
+
+.first-element{
+    margin-top: 3px;
+    
+}
+
+.elements{
+    margin-top: 32.3px;
+    margin-bottom: 0;
 }
 
 .We-Care2{
