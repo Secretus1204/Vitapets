@@ -420,10 +420,67 @@ body {
 }
 
 .We-Care2{
+    position: relative;
     width: 1920px;
     height: 676px;;
     background: #ffffff;
-    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+.We-Care2-Quote{
+    position: absolute;
+    top: 46px;
+    left: 187px;
+    width: 1547px;
+    height: 144px;
+    color: #F182E8;
+    text-align: center;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.We-Care2-logo{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    position: absolute;
+    top: 269px;
+    left: 399px;
+}
+.We-Care2-logo hr{
+    width: 400px;
+    height: 2px;
+    background-color: #B8DB0C;
+    border: none;
+}
+
+.We-Care2-Dog{
+    position: absolute;
+    top: 310px;
+    left: 93px;
+}
+
+.We-Care2-Cat{
+    position: absolute;
+    top: 363px;
+    left: 1303px;
+    z-index: 1;
+}
+
+.We-Care2-Quote2{
+    position: absolute;
+    top: 499px;
+    left: 503px;
+    text-align: center;
+    width: 916px;
+    color: #F182E8;
+    text-align: center;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
 }
 
 .ContactUS {
@@ -431,6 +488,152 @@ body {
     height: 720px;
     background: #82F0EB;
     box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    position: relative;
+}
+
+.faded3{
+    position: absolute;
+    background-repeat: no-repeat;
+    bottom: 51px;
+    left: 296px;
+    width: 844.636px;
+    height: 655px;
+}
+
+.ContactUS-Container{
+    position: absolute;
+    width: 844.636px;
+    height: 655px;
+    top: 37px;
+    left: 310px;
+}
+
+.ContactUS-Container h1{
+    color: #F182E8;
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin-top: 23px;
+    margin-bottom: 0px;
+}
+
+.ContactUS-Container h2{
+    margin-top: 23px;
+    color: #FFF;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-bottom: 0px;
+}
+
+.ContactUS-Container p{
+    color: #DE26CF;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-top: 4px;
+    margin-bottom: 14px;
+} 
+
+.ContactUS-Container a{
+    list-style: none;
+    text-decoration: none;
+    color: #FFBE28;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.ContactDetails{
+    position: absolute;
+    display: flex;
+    top: 370px;
+    left: 310px;
+}
+
+
+.ContactDetails-column1, .ContactDetails-column2{
+    display: flex;
+    flex-direction: column;
+    margin-right: 10px;
+}
+
+.ContactDetails-column2{
+    margin-top: 0;
+}
+
+.ContactDetails-column1 img{
+    margin-top: 0;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    aspect-ratio: 1/1;
+    margin-bottom: 20px;
+}
+
+.next{
+    color: #FFF;
+    white-space: nowrap;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.ContactDetails-column2 a{
+    list-style: none;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-bottom: 30px;
+}
+.abovers{
+    color: #FFF;
+    white-space: nowrap;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-top: 5px;
+    margin-bottom: 30px;
+}
+.under{
+    color: #FFF;
+    white-space: nowrap;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin: 0;
+}
+
+.next-clock{
+    list-style: none;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.map{
+    position: absolute;
+    top: 51px;
+    left: 1190px;
+    width: 500px;
+    height: 100vh;
 }
 
 .fillout{
@@ -439,3 +642,5 @@ body {
     background: rgba(240, 133, 242, 0.50);
     box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
 }
+
+
