@@ -28,18 +28,23 @@ body {
     align-items: center;
     left: 154px;
     top: 12px;
-}
-
-.navbar ul {
+  }
+  
+  .navbar ul {
     display: flex;
     list-style: none;
     text-decoration: none;
     margin-left: 150px;
-    
-}
-
-.navbar ul li a {
+  }
+  
+  .navbar ul li {
     display: inline-block;
+    margin-right: 50px;
+  }
+  
+  .navbar ul li a {
+    display: inline-block;
+    position: relative; /* important for the hover effects */
     text-decoration: none; 
     color: #FFF;
     text-align: center;
@@ -47,13 +52,53 @@ body {
     font-size: 25px;
     font-weight: 700;
     line-height: normal;
-    
-}
-
-.navbar ul li {
-    display: inline-block;
-    margin-right: 50px;
-}
+    font-family: sans-serif;
+    transition: color 0.4s ease, transform 0.4s ease;
+    z-index: 1;
+  }
+  
+  .navbar ul li a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-top: 2px solid #FFF;
+    border-bottom: 2px solid #FFF;
+    transform: scaleY(2);
+    opacity: 0;
+    transition: 0.3s;
+  }
+  
+  .navbar ul li a::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: scale(0);
+    opacity: 0;
+    transition: 0.3s;
+    z-index: -1;
+  }
+  
+  .navbar ul li a:hover {
+    color: rgb(255, 255, 255); /* Change only the text color */
+    transform: scale(1.35); /* Optional small zoom-in */
+  }
+  
+  .navbar ul li a:hover::before {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  
+  .navbar ul li a:hover::after {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  
 .buttons {
     margin-left: 26px;
     display: flex; 
@@ -95,7 +140,15 @@ body {
     border: none; 
     cursor: pointer;
     margin-right: 20px;
-}
+  
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .signup:active, .login:active {
+    transform: translateY(4px);
+    box-shadow: 0px -2px 0px 0px rgba(0, 0, 0, 0.35) inset;
+  }
+  
 
 .quote {
     position: absolute;
@@ -140,18 +193,25 @@ body {
 }
 
 .book, .services {
-    font-family: 'Poppins', sans-serif; 
+    font-family: 'Poppins', sans-serif;
     width: 253px;
-    height: 95px;   
+    height: 95px;
     border-radius: 15px;
     box-shadow: 0px -5px 0px 0px rgba(0, 0, 0, 0.35) inset;
-    color: #FFF; 
+    color: #FFF;
     font-size: 24px;
     font-weight: 800;
     line-height: normal;
-    border: none; 
+    border: none;
     cursor: pointer;
-}
+  
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .book:active, .services:active {
+    transform: translateY(4px);
+    box-shadow: 0px -2px 0px 0px rgba(0, 0, 0, 0.35) inset;
+  }
 .book{
     background-color: #FFBE28;
 }
