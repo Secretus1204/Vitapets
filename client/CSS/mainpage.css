@@ -113,6 +113,11 @@ body {
     box-shadow: inset 0px 100px 100px 100px rgba(0, 0, 0, 0.5);
     
 }
+.quoteimg {
+    margin-top: 70px;
+    margin-left: 3px;
+    
+}
 .faded{
     opacity: 0.5;
 }
@@ -175,14 +180,14 @@ body {
 
 .quote-text h2 {
     font-size: 128px;
-    font-weight: 700;
+    font-weight: 800;
     margin-top: 0;
     margin-bottom: 0;
 }
 
 .quote-text h3 {
     font-size: 64px;
-    font-weight: 700;
+    font-weight: 750;
     margin-top: 0;
 }
 
@@ -339,13 +344,13 @@ body {
 .faded2{
     position: absolute;
     background-repeat: no-repeat;
-    opacity: 0.35;
     top: 137px;
     width: 2103px;
     height: 692px;
     flex-shrink: 0;
     aspect-ratio: 2103/692;
     left: -92px;
+    z-index: 1;
 }
 
 .We-Care-Container{
