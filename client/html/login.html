@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vitapets Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/loginpage.css">  
+
+</head>
+
+<body>
+  <div class="overlay">
+    <form class="login-form">
+      <h2>Login</h2>
+      <input class="usertfphonenumtf" id="username" type="text" placeholder="Phone Number / Username" required />
+      <input class="passtf" id="username" type="text" placeholder="Password" onkeydown="if (event.key === ' ') event.preventDefault();"required/>
+          <div class="show-pass">
+        <label>
+          <input id="togglePass" type="checkbox"> Show Password
+        </label>
+      </div>
+      <a href="#" class="forgot">Forgot Username/Password</a>
+      <button type="submit" class="login-btn">Login</button>
+      <div class="signup-text">
+        Don’t have an account? <a href="#">Sign up</a>
+      </div>
+      <div class="social-login">
+        <p>Or continue with</p>
+        <div class="social-icons">
+          <img src="../img/search.png" alt="Google" />
+          <img src="../img/facebook.png" alt="Facebook" />
+        </div>
+      </div>
+    </form>
+  </div>
+  <script>
+    // grab references
+    const passwordInput = document.getElementById('password');
+    const toggleCheckbox = document.getElementById('togglePass');
+  
+    // listen for change
+    toggleCheckbox.addEventListener('change', () => {
+      passwordInput.type = toggleCheckbox.checked ? 'text' : 'password';
+    });
+  </script>
+
+</body>
+</html>

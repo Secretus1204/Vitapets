@@ -283,6 +283,8 @@ body {
     background: #ffffff;
     border-radius: 15px;
     margin-bottom: 30px;
+    box-shadow: 0px -5px 5px 0px rgba(0, 0, 0, 0.25) inset;
+
 }
 
 .services-box h2{
@@ -296,6 +298,7 @@ body {
     line-height: normal;
     left: 164px;
     top: 25px;
+    
 }
 
 .bigger-box h1{
@@ -305,6 +308,7 @@ body {
     font-style: normal;
     font-weight: 600;
     line-height: normal;
+    
 }
 .imagebox {
     background-color: #F182E8;
@@ -315,6 +319,8 @@ body {
     justify-content: center;
     align-items: center;     
     overflow: hidden; 
+    box-shadow: 0px -5px 4px 0px rgba(0, 0, 0, 0.25) inset;
+
 }
 
 .imagebox img {
@@ -340,6 +346,7 @@ body {
     height: 782px;
     background: #82F0EB;
     box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    
 }
 
 .faded2{
@@ -360,7 +367,8 @@ body {
     top: 26px;
     justify-content: center;
     gap: 20px;
-    z-index: 0;
+    z-index: 0; 
+    
 }
 
 .We-Care-Container h1{
@@ -372,6 +380,7 @@ body {
     line-height: normal;
     display: inline-block;
     white-space: nowrap
+    
 }
 
 .We-Care-Container .group1-wecare{
@@ -429,7 +438,9 @@ body {
     position: relative;
     width: 1920px;
     height: 676px;;
-    background: #ffffff;
+    background: #FFF;
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25) inset;
+    
 }
 
 .We-Care2-Quote{

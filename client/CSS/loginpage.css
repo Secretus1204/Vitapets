@@ -1,0 +1,106 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: url("../img/loginpage.png") no-repeat center center / cover;
+    background-position-y: -10px; 
+    background-size: cover;
+    height: 100vh;
+    overflow: hidden;
+  }
+    .usertfphonenumtf{
+  margin-left: 0%;
+    }
+  .overlay {
+    display: flex;
+    justify-content: center;
+    height: 800px;
+    padding-top: 300px; /* This controls the vertical position */
+    box-sizing: border-box;
+  }
+
+  .login-form {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    width: 360px;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    font-weight: 750;
+  }
+
+  input[type="text"],
+  input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: none;
+    border-bottom: 2px solid black;
+    font-size: 14px;
+  }
+
+  .show-pass {
+    display: flex;
+    align-items: center;         /* vertically center the checkbox + text */
+    justify-content: flex-start; /* make sure it’s flush left with the inputs above */
+    margin: 0 0 15px;            /* consistent spacing below */
+  }
+  .show-pass input[type="checkbox"] {
+    margin: 0 0px 0 0;           /* a little space between the box and “Show Password” */
+    /* you can tweak the left/right to taste */
+  }
+
+  .forgot {
+    font-size: 12px;
+    text-align: right;
+    display: block;
+    margin: 5px 0 15px;
+    text-decoration: none;
+    color: #000;
+  }
+ 
+
+
+  .login-btn {
+    background: #FF70D9;
+    color: black;
+    font-weight: 600;
+    padding: 10px 0;
+    width: 100%;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .signup-text {
+    font-size: 13px;
+    margin-top: 10px;
+  }
+
+  .signup-text a {
+    color: #FF70D9;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .social-login {
+    margin-top: 15px;
+  }
+
+  .social-icons {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  .social-icons img {
+    width: 30px;
+    margin: 0 10px;
+    cursor: pointer;
+  }
+
