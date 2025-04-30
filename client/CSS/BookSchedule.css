@@ -21,13 +21,13 @@ body {
 .navbar{
     position: relative;
     width: 1920px;
-    height: 240px;
+    height: 165px;
 }
 
 .navbar-container{
     display: flex;
     width: 1920px;
-    height: 240px;
+    height: 165px;
 }
 
 .logo{
@@ -36,6 +36,8 @@ body {
     justify-content: center;
     flex-shrink: 0;
     margin-left: 81px;
+    width: 202.667px;
+    height: 152px;
 }
 
 .logo-details{
@@ -91,7 +93,7 @@ body {
     margin-left: 56px;
     list-style: none;
     text-decoration: none;
-    margin-top: 20px;
+    margin-top: 10px;
 }
 .links ul{
     display: flex;
@@ -118,11 +120,14 @@ body {
     transform: rotate(180deg);
     width: 24px;
     height: 24px;
-    margin-top: 32px;
-    margin-left: 217px;
+    margin-top: 12px;
+    margin-left: 257px;
     margin-right: 10px;
 }
-
+.luwid{
+    width: 51px;
+    height: 51px;
+}
 
 .header{
     position: relative;
