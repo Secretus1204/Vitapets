@@ -247,7 +247,7 @@ body {
 }
 
 .Our-Services {
-    width: 100%; 
+    width: 1920px; 
     height: 906px;
     background: rgba(130, 240, 235, 0.49);
     overflow-x: hidden;
@@ -978,3 +978,62 @@ body {
     margin-left: 20px;
     margin-right: 81px;
 }
+
+@media screen and (max-width: 1440px) {
+    body {
+
+        transform: scale(0.75);
+        transform-origin: top left;
+        overflow-x: hidden;
+    }
+
+    html, body {
+        width: 133.33%; 
+        overflow-x: hidden;
+    }
+}
+
+@media screen and (max-width: 1280px) {
+    body {
+
+        transform: scale(0.5555);
+        transform-origin: top left;
+        overflow-x: hidden;
+    }
+
+    html, body {
+        width: 127.65%; 
+        overflow-x: hidden;
+    }
+}
+
+@media screen and (max-width: 1152px) {
+    body {
+
+        transform: scale(0.57);
+        transform-origin: top left;
+        overflow-x: hidden;
+    }
+
+    html, body {
+        width: 137.11%;
+        overflow-x: hidden;
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    body {
+
+        
+        transform-origin: top left;
+        overflow-x: hidden;
+    }
+
+    html, body {
+        
+        overflow-x: hidden;
+    }
+}
+
+
+
