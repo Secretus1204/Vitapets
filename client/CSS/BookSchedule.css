@@ -24,6 +24,106 @@ body {
     height: 240px;
 }
 
+.navbar-container{
+    display: flex;
+    width: 1920px;
+    height: 240px;
+}
+
+.logo{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: 81px;
+}
+
+.logo-details{
+    align-self: center;
+    color: #000;
+    text-align: center;
+    font-size: 40px;
+    font-style: normal;
+    font-weight: 800;
+    line-height: normal;
+    width: 583px;
+    height: 99px;
+    margin-left: -20px;
+}
+
+
+.contact-details{
+    display: flex;
+    margin-left: 135px;
+    height: 100px;
+}
+
+.contact-details img{
+    margin-top: 56.3px;
+    width: 31.21px;
+    height: 31.21px;
+}
+.contact-details p{
+    margin-top: 60px;
+    margin-right: 15px;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.pink{
+    color: #F182E8;
+    width: 389.248px;
+}
+
+.green{
+    color: #B8DB0C;
+    text-align: center;
+    font-size: 40px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.links{
+    display: flex;
+    margin-left: 56px;
+    list-style: none;
+    text-decoration: none;
+    margin-top: 20px;
+}
+.links ul{
+    display: flex;
+    margin-left: 0px;
+    margin-right: 0px;
+    padding: 0px;
+    list-style-type: none;
+}
+
+.links ul li a{
+    display: inline-block;
+    position: relative; 
+    text-decoration: none; 
+    color: black;
+    text-align: center;
+    font-size: 25px;
+    font-weight: 600;
+    line-height: normal;
+    font-family: sans-serif;
+    margin-right: 35px;
+}
+
+.arrow{
+    transform: rotate(180deg);
+    width: 24px;
+    height: 24px;
+    margin-top: 32px;
+    margin-left: 217px;
+    margin-right: 10px;
+}
+
+
 .header{
     position: relative;
     width: 1920px;
