@@ -2,14 +2,13 @@
  import { getAuth,signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
  const firebaseConfig = {
-   apiKey: "AIzaSyDwEATsDOFAVo6Ox5N33WnibxwVZ8ChJVQ",
-   authDomain: "cse7-cst5-project--login.firebaseapp.com",
-   projectId: "cse7-cst5-project--login",
-   storageBucket: "cse7-cst5-project--login.firebasestorage.app",
-   messagingSenderId: "368325352406",
-   appId: "1:368325352406:web:b221d85d909725a0cd2277",
-   measurementId: "G-K4EJCFCFDZ"
- };
+  apiKey: "AIzaSyAZufKugokV0L2Hg6_t5sNo3l5IXHoUwzI",
+  authDomain: "vitapetsanimalclinic-login.firebaseapp.com",
+  projectId: "vitapetsanimalclinic-login",
+  storageBucket: "vitapetsanimalclinic-login.firebasestorage.app",
+  messagingSenderId: "700426312029",
+  appId: "1:700426312029:web:bfe136d81733330bb770b4"
+};
 
  // Initialize Firebase
  const app = initializeApp(firebaseConfig);
