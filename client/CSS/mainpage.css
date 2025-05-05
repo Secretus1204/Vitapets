@@ -1023,7 +1023,20 @@ body {
 
 @media screen and (max-width: 1024px) {
     body {
-        transform: scale(0.54);
+        transform: scale(0.6);
+        transform-origin: top left;
+        overflow-x: hidden;
+    }
+
+    html, body {
+        width: 147.11%;
+        overflow-x: hidden;
+    }
+}
+
+@media screen and (max-width: 1366px) {
+    body {
+        transform: scale(0.715);
         transform-origin: top left;
         overflow-x: hidden;
     }

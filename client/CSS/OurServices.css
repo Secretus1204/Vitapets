@@ -121,9 +121,10 @@ body {
     width: 24px;
     height: 24px;
     margin-top: 12px;
-    margin-left: 257px;
+    margin-left: 13rem;
     margin-right: 10px;
 }
+
 .luwid{
     width: 51px;
     height: 51px;
@@ -634,7 +635,7 @@ hr{
 
 .isbogens{
     margin-top: 0;
-    margin-right: 811px;
+    margin-right: 43.75rem;
 }
 
 .copyright-container img{
@@ -644,5 +645,5 @@ hr{
 
 .fb{
     margin-left: 20px;
-    margin-right: 81px;
+    margin-right: 4.063rem;
 }
