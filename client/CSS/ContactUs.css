@@ -21,132 +21,153 @@ body {
 .navbar{
     position: relative;
     width: 1920px;
-    height: 165px;
+    height: 180px;
 }
 
 .navbar-container{
     display: flex;
     width: 1920px;
-    height: 165px;
+    height: 180px;
 }
 
-.logo{
+.brand {
+    position: relative;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    flex-shrink: 0;
-    margin-left: 81px;
-    width: 202.667px;
-    height: 152px;
-}
-
-.logo-details{
-    align-self: center;
+    align-items: center;
+    gap: 15px;
     color: #000;
     text-align: center;
-    font-size: 40px;
-    font-style: normal;
-    font-weight: 800;
-    line-height: normal;
-    width: 583px;
-    height: 99px;
-    margin-left: -20px;
-}
-
-
-.contact-details{
-    display: flex;
-    margin-left: 135px;
-    height: 100px;
-}
-
-.contact-details img{
-    margin-top: 56.3px;
-    width: 31.21px;
-    height: 31.21px;
-}
-.contact-details p{
-    margin-top: 60px;
-    margin-right: 15px;
+    font-family: Poppins;
     font-size: 20px;
     font-style: normal;
-    font-weight: 500;
+    font-weight: 600;
     line-height: normal;
+    margin-right: 200px;
+    margin-left: 0;
+}
+.brand h1 {
+    align-self: flex-start;
+    margin-top: 50px;
+    margin-right: 100px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 900;
 }
 
-.pink{
-    color: #F182E8;
-    width: 389.248px;
-}
-
-.green{
-    color: #B8DB0C;
-    text-align: center;
-    font-size: 40px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal;
-}
-
-.links{
+.navigation {
     display: flex;
-    margin-left: 56px;
+    flex-direction: column; 
+    align-items: flex-start;
+    margin-top: 35px; 
+    gap: 0;
+}
+.nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 30px;
+    margin-top: 24px; 
+    gap: 50PX;
+}
+
+.navbarlogo {
+    align-self: flex-start;
+    width: 155px;
+    height: auto;
+    margin-top: 30px;
+    margin-left: 35px;
+}
+.navButtons{
+    margin-bottom: 0;
+    margin-top: 50px;
+    gap: 10px;
+}
+.navButtons ul {
+    display: flex;
     list-style: none;
     text-decoration: none;
-    margin-top: 10px;
-}
-.links ul{
-    display: flex;
-    margin-left: 0px;
-    margin-right: 0px;
-    padding: 0px;
-    list-style-type: none;
 }
 
-.links ul li a{
+.navButtons ul li {
+    display: inline-block;
+    margin-right: 50px;
+}
+
+.navButtons ul li a {
     display: inline-block;
     position: relative; 
     text-decoration: none; 
     color: black;
     text-align: center;
     font-size: 25px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: normal;
     font-family: sans-serif;
-    margin-right: 35px;
+    transition: color 0.4s ease, transform 0.4s ease;
+    z-index: 1;
 }
 
-.arrow{
-    transform: rotate(0deg);
+.contact-info {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin-top: 0;
+}
+
+.contact-info .icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+}
+
+.contact-info div {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    font-size: 16px;
+    color: #333;
+}
+
+.contact-info .location{
+    color: #F182E8;
+}
+
+.contact-info .phone {
+    color: #B8DB0C;
+    font-size: 30px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 50px;
+}
+
+.arrow {
     width: 24px;
     height: 24px;
-    margin-top: 0.1rem;
-    margin-left: 13rem;
-    margin-right: 10px;
 }
 
-.luwid{
+.profilepic {
     width: 51px;
     height: 51px;
 }
 
-.header{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    width: 1920px;
-    height: 140px;
+.contact {
+    width: 100%; 
+    height: 144px;
     background: #82F0EB;
+    overflow-x: hidden;
+    overflow-y: hidden; 
+    padding-top: 0;  
+    padding-bottom: 0;
+    position: relative;
 }
-
-.header h1{
-    position: absolute;
-    color: #000000;
-    font-size: 76px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: normal;
+.contact_us {
+    color: white;
+    font-family: sans-serif;
+    font-size: 32px;
+    margin-left: 30px;
 }
 
 .ContactUs{
@@ -154,14 +175,6 @@ body {
     width: 100%;
     height: 101.852vh;
 }
-
-
-
-
-
-
-
-
 
 
 .fillout{
@@ -269,6 +282,169 @@ body {
 .Submit:active {
     transform: translateY(4px);
     box-shadow: 0px -2px 0px 0px rgba(0, 0, 0, 0.35) inset;
+}
+
+.ContactUS {
+    width: 1920px;
+    height: 720px;
+    background: #ffffff;
+    position: relative;
+}
+
+.faded3{
+    position: absolute;
+    background-repeat: no-repeat;
+    bottom: 51px;
+    left: 180px;
+    width: 844.636px;
+    height: 655px;
+}
+
+.ContactUS-Container{
+    position: absolute;
+    width: 844.636px;
+    height: 655px;
+    top: 37px;
+    left: 310px;
+}
+
+.ContactDetails{
+    position: absolute;
+    display: flex;
+    top: 150px;
+    left: 370px;
+    flex-direction: column;
+}
+.ContactDetails .location {
+    margin-bottom: 50px;
+    color: #F182E8;
+    font-family: 'Poppins', sans-serif;
+    font-size: 30px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.ContactDetails .telephone {
+    margin-bottom: 50px;
+    color: #B8DB0C;
+    font-family:'Poppins', sans-serif;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+.ContactDetails .facebook {
+    margin-bottom: 50px;
+    color: #82F0EB;
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.ContactDetails .icon {
+    width: 30px;
+    height: auto;
+}
+.ContactDetails-column1, .ContactDetails-column2{
+    display: flex;
+    flex-direction: column;
+    margin-right: 10px;
+}
+
+.ContactDetails-column2{
+    margin-top: 0;
+}
+
+.ContactDetails-column1 img{
+    margin-top: 0;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    aspect-ratio: 1/1;
+    margin-bottom: 20px;
+}
+
+.next{
+    color: #FFF;
+    white-space: nowrap;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.ContactDetails-column2 a{
+    list-style: none;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-bottom: 30px;
+}
+.abovers{
+    color: #F182E8;
+    font-family: 'Poppins', sans-serif;
+    font-size: 30px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+.under{
+    color: #FFF;
+    white-space: nowrap;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin: 0;
+}
+
+.next-clock{
+    list-style: none;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.clock img {
+    width: 32px; 
+    height: 32px; 
+    flex-shrink: 0;
+}
+
+.clock-details {
+    margin-left: 42px; 
+    fill: #F182E8;
+}
+
+.clock p {
+    margin: 0;
+    line-height: 1.5; 
+}
+.map{
+    position: absolute;
+    top: 51px;
+    left: 1190px;
+    width: 500px;
+    height: 600px;;
+}
+
+.map iframe{
+    width: 100%;
+    height: 100%;
+    border: none;
 }
 
 .footer{

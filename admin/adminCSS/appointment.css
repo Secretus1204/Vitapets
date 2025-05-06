@@ -117,11 +117,11 @@ body {
     color: #333;
 }
 
-.location{
+.contact-info .location{
     color: #F182E8;
 }
 
-.phone {
+.contact-info .phone {
     color: #B8DB0C;
 }
 .appointment {

@@ -21,132 +21,153 @@ body {
 .navbar{
     position: relative;
     width: 1920px;
-    height: 165px;
+    height: 180px;
 }
 
 .navbar-container{
     display: flex;
     width: 1920px;
-    height: 165px;
+    height: 180px;
 }
 
-.logo{
+.brand {
+    position: relative;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    flex-shrink: 0;
-    margin-left: 81px;
-    width: 202.667px;
-    height: 152px;
-}
-
-.logo-details{
-    align-self: center;
+    align-items: center;
+    gap: 15px;
     color: #000;
     text-align: center;
-    font-size: 40px;
-    font-style: normal;
-    font-weight: 800;
-    line-height: normal;
-    width: 583px;
-    height: 99px;
-    margin-left: -20px;
-}
-
-
-.contact-details{
-    display: flex;
-    margin-left: 135px;
-    height: 100px;
-}
-
-.contact-details img{
-    margin-top: 56.3px;
-    width: 31.21px;
-    height: 31.21px;
-}
-.contact-details p{
-    margin-top: 60px;
-    margin-right: 15px;
+    font-family: Poppins;
     font-size: 20px;
     font-style: normal;
-    font-weight: 500;
+    font-weight: 600;
     line-height: normal;
+    margin-right: 200px;
+    margin-left: 0;
+}
+.brand h1 {
+    align-self: flex-start;
+    margin-top: 50px;
+    margin-right: 100px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 900;
 }
 
-.pink{
-    color: #F182E8;
-    width: 389.248px;
-}
-
-.green{
-    color: #B8DB0C;
-    text-align: center;
-    font-size: 40px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal;
-}
-
-.links{
+.navigation {
     display: flex;
-    margin-left: 56px;
+    flex-direction: column; 
+    align-items: flex-start;
+    margin-top: 35px; 
+    gap: 0;
+}
+.nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 30px;
+    margin-top: 24px; 
+    gap: 50PX;
+}
+
+.navbarlogo {
+    align-self: flex-start;
+    width: 155px;
+    height: auto;
+    margin-top: 30px;
+    margin-left: 35px;
+}
+.navButtons{
+    margin-bottom: 0;
+    margin-top: 50px;
+    gap: 10px;
+}
+.navButtons ul {
+    display: flex;
     list-style: none;
     text-decoration: none;
-    margin-top: 10px;
-}
-.links ul{
-    display: flex;
-    margin-left: 0px;
-    margin-right: 0px;
-    padding: 0px;
-    list-style-type: none;
 }
 
-.links ul li a{
+.navButtons ul li {
+    display: inline-block;
+    margin-right: 50px;
+}
+
+.navButtons ul li a {
     display: inline-block;
     position: relative; 
     text-decoration: none; 
     color: black;
     text-align: center;
     font-size: 25px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: normal;
     font-family: sans-serif;
-    margin-right: 35px;
+    transition: color 0.4s ease, transform 0.4s ease;
+    z-index: 1;
 }
 
-.arrow{
-    transform: rotate(180deg);
+.contact-info {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin-top: 0;
+}
+
+.contact-info .icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+}
+
+.contact-info div {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    font-size: 16px;
+    color: #333;
+}
+
+.contact-info .location{
+    color: #F182E8;
+}
+
+.contact-info .phone {
+    color: #B8DB0C;
+    font-size: 30px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 50px;
+}
+
+.arrow {
     width: 24px;
     height: 24px;
-    margin-top: 12px;
-    margin-left: 13rem;
-    margin-right: 10px;
 }
 
-.luwid{
+.profilepic {
     width: 51px;
     height: 51px;
 }
 
-.header{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    width: 1920px;
-    height: 140px;
-    background: #82F0EB;
-}
 
-.header h1{
-    position: absolute;
-    color: #000000;
-    font-size: 76px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: normal;
+.services {
+    width: 100%; 
+    height: 144px;
+    background: #82F0EB;
+    overflow-x: hidden;
+    overflow-y: hidden; 
+    padding-top: 0;  
+    padding-bottom: 0;
+}
+.our_services {
+    color: white;
+    font-family: sans-serif;
+    font-size: 32px;
+    margin-left: 30px;
 }
 
 .Services{
@@ -172,7 +193,7 @@ body {
     display: flex;
     align-items: center;
     gap: 1.25rem;
-    margin-bottom: 3.125rem;
+    margin-bottom: 1.875rem;
 }
 
 .tagilid img{
