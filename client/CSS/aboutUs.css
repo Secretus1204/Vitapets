@@ -1,0 +1,698 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif; 
+    height: auto;
+    overflow-x: hidden; 
+    scroll-behavior: smooth;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;  
+    overflow-y: scroll;
+    width: 100%;
+    max-width: 100%;
+}
+
+.navbar{
+    position: relative;
+    width: 1920px;
+    height: 180px;
+}
+
+.navbar-container{
+    display: flex;
+    width: 1920px;
+    height: 180px;
+}
+
+.brand {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #000;
+    text-align: center;
+    font-family: Poppins;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    margin-right: 200px;
+    margin-left: 0;
+}
+.brand h1 {
+    align-self: flex-start;
+    margin-top: 50px;
+    margin-right: 100px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 900;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column; 
+    align-items: flex-start;
+    margin-top: 35px; 
+    gap: 0;
+}
+.nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 30px;
+    margin-top: 24px; 
+    gap: 50PX;
+}
+
+.navbarlogo {
+    align-self: flex-start;
+    width: 155px;
+    height: auto;
+    margin-top: 30px;
+    margin-left: 35px;
+}
+.navButtons{
+    margin-bottom: 0;
+    margin-top: 50px;
+    gap: 10px;
+}
+.navButtons ul {
+    display: flex;
+    list-style: none;
+    text-decoration: none;
+}
+
+.navButtons ul li {
+    display: inline-block;
+    margin-right: 50px;
+}
+
+.navButtons ul li a {
+    display: inline-block;
+    position: relative; 
+    text-decoration: none; 
+    color: black;
+    text-align: center;
+    font-size: 25px;
+    font-weight: 500;
+    line-height: normal;
+    font-family: sans-serif;
+    transition: color 0.4s ease, transform 0.4s ease;
+    z-index: 1;
+}
+
+.contact-info {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin-top: 0;
+}
+
+.contact-info .icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+}
+
+.contact-info div {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    font-size: 16px;
+    color: #333;
+}
+
+.contact-info .location{
+    color: #F182E8;
+}
+
+.contact-info .phone {
+    color: #B8DB0C;
+    font-size: 30px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 50px;
+}
+
+.arrow {
+    width: 24px;
+    height: 24px;
+}
+
+.profilepic {
+    width: 51px;
+    height: 51px;
+}
+
+
+.aboutus {
+    width: 100%; 
+    height: 280px;
+    background: #82F0EB;
+    overflow-x: hidden;
+    overflow-y: hidden; 
+    padding-top: 0;  
+    padding-bottom: 0;
+}
+.about_us {
+    color: white;
+    font-family: sans-serif;
+    font-size: 32px;
+    margin-left: 30px;
+}
+.about_us h1 {
+    margin-bottom: 10px;
+}
+.about_us p {
+    margin-top: 0;
+    font-size: 17px;
+    color: #F182E8;
+}
+.Services{
+    position: relative;
+    width: 100%;
+    height: 1500px;
+}
+
+.Services-Container{
+    display: flex;
+    height: 138.89vh;
+    top: 0;
+}
+
+.Services-Container1{
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    margin-left: 11.375rem;
+    bottom: 0;
+    width: 550px;
+}
+
+.Services-Container1 h1{
+    color: #B8DB0C;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin-top: 50px;
+    margin-bottom: 15px;
+}
+.Services-Container1 h2{
+    color: #82F0EB;
+    font-size: 23px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+.tagilid{
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.875rem;
+}
+
+.tagilid img{
+    padding: 1rem;
+    border-radius: 27px;
+    border: 4px solid #F182E8;
+}
+
+.tagilid h1{
+    color: #F182E8;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    justify-content: center;
+    align-items: center;
+}
+
+.Services-Container2{
+    position: relative;
+    width: 30.68vw;
+    height: 81.48vh;
+    margin-top: 13.5rem;
+    margin-left: 15.438rem;
+    border: 1px solid #A9A9A9;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.part1 h3{
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+    color: #B8DB0C;
+    font-size: 1.5rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    text-align: center;
+}
+
+.part1 h2{
+    margin-top: 0;
+    margin-bottom: 0;
+    color: #F182E8;
+    text-align: center;
+    font-size: 2.5rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+hr{
+    margin-top: 0.297rem;
+    width: 7.813vw;
+    height: 0.093vh;
+    margin-bottom: 1.438rem;
+}
+
+.part1 h1{
+    margin-top: 0;
+    margin-bottom: 0;
+    color: #82F0EB;
+    text-align: center;
+    font-size: 3rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.part2 {
+    width: 589px;
+    height: 549px;
+    margin-bottom: 0;
+    position: relative;
+}
+
+.part2 button{
+    top: 424px;
+    position: absolute;
+    width: 253px;
+    height: 95px;
+    left: 168px;
+    font-family: 'Poppins', sans-serif;
+    border-radius: 15px;
+    box-shadow: 0px -5px 0px 0px rgba(0, 0, 0, 0.35) inset;
+    color: #FFF;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: normal;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background-color: #FFBE28;
+}
+
+.part2 button:active{
+    transform: translateY(4px);
+    box-shadow: 0px -2px 0px 0px rgba(0, 0, 0, 0.35) inset;
+}
+
+.ContactUS {
+    width: 1920px;
+    height: 720px;
+    background: #82F0EB;
+    position: relative;
+}
+
+.faded3{
+    position: absolute;
+    background-repeat: no-repeat;
+    bottom: 51px;
+    left: 296px;
+    width: 844.636px;
+    height: 655px;
+}
+
+.ContactUS-Container{
+    position: absolute;
+    width: 844.636px;
+    height: 655px;
+    top: 37px;
+    left: 310px;
+}
+
+.ContactUS-Container h1{
+    color: #F182E8;
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin-top: 23px;
+    margin-bottom: 0px;
+}
+
+.ContactUS-Container h2{
+    margin-top: 23px;
+    color: #FFF;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-bottom: 0px;
+}
+
+.ContactUS-Container p{
+    color: #DE26CF;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-top: 4px;
+    margin-bottom: 14px;
+} 
+
+.ContactUS-Container a{
+    list-style: none;
+    text-decoration: none;
+    color: #FFBE28;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.ContactDetails{
+    position: absolute;
+    display: flex;
+    top: 370px;
+    left: 310px;
+}
+
+
+.ContactDetails-column1, .ContactDetails-column2{
+    display: flex;
+    flex-direction: column;
+    margin-right: 10px;
+}
+
+.ContactDetails-column2{
+    margin-top: 0;
+}
+
+.ContactDetails-column1 img{
+    margin-top: 0;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    aspect-ratio: 1/1;
+    margin-bottom: 20px;
+}
+
+.next{
+    color: #FFF;
+    white-space: nowrap;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.ContactDetails-column2 a{
+    list-style: none;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-bottom: 30px;
+}
+.abovers{
+    color: #FFF;
+    white-space: nowrap;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-top: 5px;
+    margin-bottom: 30px;
+}
+.under{
+    color: #FFF;
+    white-space: nowrap;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin: 0;
+}
+
+.next-clock{
+    list-style: none;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.map{
+    position: absolute;
+    top: 51px;
+    left: 1190px;
+    width: 500px;
+    height: 600px;;
+}
+
+.map iframe{
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.footer{
+    position: relative;
+    width: 1920px;
+    height: 500px;
+}
+
+.footer-container{
+    position: absolute;
+    top: 54px;
+    left: 194px;
+    display: flex;
+}
+
+.footer-icons{
+    margin-top: 67px;
+    margin-left: 31.48px;
+    display: block;
+    width: 22.526px;
+    height: 22.526px;
+    flex-shrink: 0;
+    aspect-ratio: 22.53/22.53;
+}
+
+.pink2{
+    margin-bottom: 64.47px;
+
+}
+
+.green{
+    margin-bottom: 28.47px;
+}
+
+.footer-details{
+    width: 250.188px;
+    margin-top: 67px;
+    margin-left: 11.47px;
+    display: block;
+    text-align: justify;
+}
+
+.footer-address{
+    width: 250.188px;
+    color: #F182E8;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.footer-cp{
+    margin-top: 0;
+    color: #B8DB0C;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin-bottom: 35px;
+}
+
+.footer-fb {
+    display: inline-block;   
+    width: 240px;      
+    word-wrap: break-word;   
+    white-space: normal;     
+    color: #82F0EB;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.footer-quicklinks{
+    margin-top: 15px;
+    margin-left: 37.81px;
+}
+
+.footer-quicklinks h1{
+    color: #F182E8;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin-bottom: 0;
+}
+.footer-quicklinks ul{
+    margin-top: 22px;
+}
+
+.footer-quicklinks ul li{
+    list-style-type: disc;
+    color: #B8DB0C;
+}
+
+.footer-quicklinks ul li a{
+    display: inline-block;
+    color: #B8DB0C;
+    text-align: justify;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    text-decoration: none;
+    margin: 5px 0;
+    pointer-events: none;
+}
+
+.footer-services{
+    margin-top: 15px;
+    margin-left: 107px;
+
+}
+
+.footer-services h1{
+    color: #82F0EB;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin-bottom: 0;
+}
+
+.footer-services ul{
+    margin-top: 22px;
+}
+
+.footer-services ul li{
+    list-style-type: disc;
+    color: #F182E8;
+}
+
+.footer-services ul li a{
+    display: inline-block;
+    color: #F182E8;
+    text-align: justify;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    text-decoration: none;
+    margin: 5px 0;
+    pointer-events: none;
+}
+
+.footer-services2{
+    margin-top: 85px;
+    margin-left: 40px;
+}
+
+.footer-services2 ul li{
+    list-style-type: disc;
+    color: #B8DB0C;
+}
+
+.footer-services2 ul li a{
+    display: inline-block;
+    color: #B8DB0C;
+    text-align: justify;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    text-decoration: none;
+    margin: 5px 0;
+    pointer-events: none;
+}
+
+.foooter-line{
+    position: absolute;
+    top: 387px;
+    left: 110px;
+    width: 1700px;
+    height: 2px;
+    background: rgba(169, 169, 169, 0.50);
+}
+
+.copyright{
+    position: absolute;
+    top: 402px;
+    left: 127px;
+}
+
+.copyright-container{
+    display: flex;
+    color: #000;
+    text-align: center;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin-top: 0;
+}
+
+.copyright-container p{
+    margin-top: 0;
+}
+
+.isbogens{
+    margin-top: 0;
+    margin-right: 43.75rem;
+}
+
+.copyright-container img{
+    width: 32px;
+    height: 32px;
+}
+
+.fb{
+    margin-left: 20px;
+    margin-right: 4.063rem;
+}

@@ -155,7 +155,7 @@ body {
 
 .contact {
     width: 100%; 
-    height: 144px;
+    height: 280px;
     background: #82F0EB;
     overflow-x: hidden;
     overflow-y: hidden; 
@@ -170,6 +170,18 @@ body {
     margin-left: 30px;
 }
 
+.contact_us h1 {
+    margin-bottom: 10px;
+}
+.contact_us p {
+    margin-top: 0;
+    font-size: 17px;
+    color: #F182E8;
+}
+.highlight {
+    color: #FFBE28; 
+    font-weight: bold; 
+}
 .ContactUs{
     position: relative;
     width: 100%;
