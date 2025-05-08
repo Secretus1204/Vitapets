@@ -156,7 +156,6 @@ body {
     height: 51px;
 }
 
-
 .aboutus {
     width: 100%; 
     height: 280px;
@@ -341,10 +340,11 @@ hr{
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    margin-bottom: 3px;
+    margin-top: 0;
     cursor: pointer;
 }
 .oath label{
+    width: 100%;
     color: #FFF;
     text-align: center;
     font-size: 48px;
@@ -359,10 +359,14 @@ hr{
     display: none; 
 }
 .oath-content {
-    display: none; 
-    margin: 0; 
-    padding: 0; 
+    display: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
     text-align: center;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 1.5s cubic-bezier(0.4, 0.2, 0.2, 1), opacity 1.5s cubic-bezier(0.4, 0.2, 0.2, 1);
 }
 .oath-content img {
     width: 100%; 
@@ -372,6 +376,9 @@ hr{
 
 .toggle:checked ~ .oath-content {
     display: block;
+    max-height: 1000px;
+    opacity: 1;
+    animation: dropCloth 0.35s forwards;
 }
 
 .clinicHours {
@@ -386,9 +393,10 @@ hr{
     margin-bottom: 15px;
     margin-top: 0;
     cursor: pointer;
-
 }
-.clinicHours label{
+
+.clinicHours label {
+    width: 100%;
     color: #FFF;
     text-align: center;
     font-size: 48px;
@@ -399,23 +407,48 @@ hr{
     padding: 25px;
     cursor: pointer;
 }
+
 .clinicHours .Ctoggle {
-    display: none; 
+    display: none;
 }
+
 .clinichours-content {
-    display: none; 
-    margin: 0; 
-    padding: 0; 
+    display: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
     text-align: center;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 1.5s cubic-bezier(0.4, 0.2, 0.2, 1), opacity 1.5s cubic-bezier(0.4, 0.2, 0.2, 1);
 }
+
 .clinichours-content img {
-    width: 100%; 
+    width: 100%;
     max-width: 575px;
     display: block;
 }
 
 .Ctoggle:checked ~ .clinichours-content {
-    display: block; 
+    display: block;
+    max-height: 1000px;
+    opacity: 1;
+    animation: dropCloth 0.35s forwards;
+}
+
+@keyframes dropCloth {
+    0% {
+        transform: translateY(-100%);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(20%);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
 }
 
 .ContactUS {
