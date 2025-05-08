@@ -285,6 +285,7 @@ body {
 
 }
 
+
 .services-box h2{
     position: absolute;
     text-align: center;
@@ -299,6 +300,7 @@ body {
     
 }
 
+
 .bigger-box h1{
     color: #F182E8;
     text-align: center;
@@ -308,6 +310,7 @@ body {
     line-height: normal;
     
 }
+
 .imagebox {
     background-color: #F182E8;
     border-radius: 15px 0px 0px 15px;
@@ -326,7 +329,6 @@ body {
     height: 64px; 
     object-fit: cover; 
 }
-
 
 .Our-Services h1{
     color: #FFF;
