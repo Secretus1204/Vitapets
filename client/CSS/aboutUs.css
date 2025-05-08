@@ -295,15 +295,15 @@ hr{
     line-height: normal;
 }
 
-.part2 {
+.right {
     width: 589px;
-    height: 549px;
+    height: 865px;
     margin-bottom: 0;
     position: relative;
 }
 
-.part2 button{
-    top: 424px;
+.right button{
+    bottom: 35px;
     position: absolute;
     width: 253px;
     height: 95px;
@@ -321,9 +321,13 @@ hr{
     background-color: #FFBE28;
 }
 
-.part2 button:active{
+.right button:active{
     transform: translateY(4px);
     box-shadow: 0px -2px 0px 0px rgba(0, 0, 0, 0.35) inset;
+}
+
+.right img {
+    width: 589px;
 }
 
 .ContactUS {
