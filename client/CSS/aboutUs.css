@@ -18,7 +18,9 @@ body {
     width: 100%;
     max-width: 100%;
 }
-
+::-webkit-scrollbar {
+    display: none;
+}
 .navbar{
     position: relative;
     width: 1920px;

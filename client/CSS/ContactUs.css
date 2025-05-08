@@ -355,7 +355,10 @@ body {
     font-weight: 600;
     line-height: normal;
 }
-
+.facebook a{
+    text-decoration: none;
+    list-style: none;
+}
 .ContactDetails .icon {
     width: 30px;
     height: auto;
