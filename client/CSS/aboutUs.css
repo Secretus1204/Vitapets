@@ -177,7 +177,7 @@ body {
 .about_us p {
     margin-top: 0;
     font-size: 17px;
-    color: #F182E8;
+    color: #000;
 }
 .Services{
     position: relative;
@@ -433,12 +433,12 @@ hr{
     display: block;
     max-height: 1000px;
     opacity: 1;
-    animation: dropCloth 0.35s forwards;
+    animation: CdropCloth 0.375s forwards;
 }
 
 @keyframes dropCloth {
     0% {
-        transform: translateY(-100%);
+        transform: translateY(0);
         opacity: 1;
     }
     50% {
@@ -450,7 +450,20 @@ hr{
         opacity: 1;
     }
 }
-
+@keyframes CdropCloth {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(20%);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
 .ContactUS {
     width: 1920px;
     height: 720px;

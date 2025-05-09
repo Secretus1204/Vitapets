@@ -85,7 +85,7 @@ body {
   
   .navbar ul li a:hover {
     color: rgb(255, 255, 255); /* Change only the text color */
-    transform: scale(1.35); /* Optional small zoom-in */
+    transform: scale(1.2); /* Optional small zoom-in */
   }
   
   .navbar ul li a:hover::before {
