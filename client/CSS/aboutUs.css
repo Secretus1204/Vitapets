@@ -156,7 +156,6 @@ body {
     height: 51px;
 }
 
-
 .aboutus {
     width: 100%; 
     height: 280px;
@@ -178,17 +177,18 @@ body {
 .about_us p {
     margin-top: 0;
     font-size: 17px;
-    color: #F182E8;
+    color: #000;
 }
 .Services{
     position: relative;
     width: 100%;
-    height: 1500px;
+    min-height: 1500px;
+    height: auto;
 }
 
 .Services-Container{
     display: flex;
-    height: 138.89vh;
+    height: auto;
     top: 0;
 }
 
@@ -245,14 +245,13 @@ body {
 .Services-Container2{
     position: relative;
     width: 30.68vw;
-    height: 81.48vh;
-    margin-top: 13.5rem;
+    height: auto;
+    margin-top: 9.5rem;
     margin-left: 15.438rem;
-    border: 1px solid #A9A9A9;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    gap: 10px;
 }
 
 .part1 h3{
@@ -298,8 +297,10 @@ hr{
 .right {
     width: 589px;
     height: 865px;
+    margin-top: 0;
     margin-bottom: 0;
     position: relative;
+    flex-shrink: 0;
 }
 
 .right button{
@@ -330,11 +331,145 @@ hr{
     width: 589px;
 }
 
+.oath {
+    width: 575px;
+    height: auto;
+    position: relative;
+    flex-shrink: 0;
+    background-color: #82F0EB;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 0;
+    cursor: pointer;
+}
+.oath label{
+    width: 100%;
+    color: #FFF;
+    text-align: center;
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    font-family: 'Poppins', sans-serif;
+    padding: 25px;
+    cursor: pointer;
+}
+.oath .toggle {
+    display: none; 
+}
+.oath-content {
+    display: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    text-align: center;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 1.5s cubic-bezier(0.4, 0.2, 0.2, 1), opacity 1.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+.oath-content img {
+    width: 100%; 
+    max-width: 575px;
+    display: block;
+}
+
+.toggle:checked ~ .oath-content {
+    display: block;
+    max-height: 1000px;
+    opacity: 1;
+    animation: dropCloth 0.35s forwards;
+}
+
+.clinicHours {
+    width: 575px;
+    height: auto;
+    position: relative;
+    flex-shrink: 0;
+    background-color: #82F0EB;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    margin-top: 0;
+    cursor: pointer;
+}
+
+.clinicHours label {
+    width: 100%;
+    color: #FFF;
+    text-align: center;
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    font-family: 'Poppins', sans-serif;
+    padding: 25px;
+    cursor: pointer;
+}
+
+.clinicHours .Ctoggle {
+    display: none;
+}
+
+.clinichours-content {
+    display: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    text-align: center;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 1.5s cubic-bezier(0.4, 0.2, 0.2, 1), opacity 1.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.clinichours-content img {
+    width: 100%;
+    max-width: 575px;
+    display: block;
+}
+
+.Ctoggle:checked ~ .clinichours-content {
+    display: block;
+    max-height: 1000px;
+    opacity: 1;
+    animation: CdropCloth 0.375s forwards;
+}
+
+@keyframes dropCloth {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(20%);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+@keyframes CdropCloth {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(20%);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
 .ContactUS {
     width: 1920px;
     height: 720px;
     background: #82F0EB;
     position: relative;
+    margin-top: 50px;
 }
 
 .faded3{

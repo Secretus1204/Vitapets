@@ -1,44 +1,53 @@
- // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-  import { getAuth,GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
- 
-  const firebaseConfig = {
-    apiKey: "AIzaSyAZufKugokV0L2Hg6_t5sNo3l5IXHoUwzI",
-    authDomain: "vitapetsanimalclinic-login.firebaseapp.com",
-    projectId: "vitapetsanimalclinic-login",
-    storageBucket: "vitapetsanimalclinic-login.firebasestorage.app",
-    messagingSenderId: "700426312029",
-    appId: "1:700426312029:web:bfe136d81733330bb770b4"
-  };
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  auth.languageCode = 'en';
-  const provider = new GoogleAuthProvider();
+const firebaseConfig = {
+  apiKey: "AIzaSyAZufKugokV0L2Hg6_t5sNo3l5IXHoUwzI",
+  authDomain: "vitapetsanimalclinic-login.firebaseapp.com",
+  projectId: "vitapetsanimalclinic-login",
+  storageBucket: "vitapetsanimalclinic-login.firebasestorage.app",
+  messagingSenderId: "700426312029",
+  appId: "1:700426312029:web:bfe136d81733330bb770b4"
+};
 
-  const googleLogin = document.getElementById("googleLogin");
-  googleLogin.addEventListener("click", function() {
-    signInWithPopup(auth, provider)
-      .then((result) => {
-        // This gives you a Google Access Token. You can use it to access the Google API.
-        const credential = GoogleAuthProvider.credentialFromResult(result);
-        const token = credential.accessToken;
-  
-        // The signed-in user info.
-        const user = result.user;
-        console.log("Sign-in successful");
-        // Store user data in localStorage
-        localStorage.setItem("userName", user.displayName);
-        localStorage.setItem("userEmail", user.email);
-        localStorage.setItem("userPhoto", user.photoURL);
-  
-        // Redirect to logintest.html
-        window.location.href = "../html/logintest.html";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+const googleLogin = document.getElementById("googleLogin");
+googleLogin.addEventListener("click", function() {
+  signInWithPopup(auth, provider)
+    .then((result) => {
+      const user = result.user;
+      console.log("Sign-in successful");
+
+      // Send user data to the backend to store in the database
+      fetch('client/save_google_user.php', {
+        method: 'POST',
+        body: JSON.stringify({
+          firebase_uid: user.uid,
+          email: user.email,
+          first_name: user.displayName,
+          photo_url: user.photoURL,
+        }),
+        headers: {
+          'Content-Type': 'application/json',
+        },
       })
-      .catch((error) => {
-        // Handle Errors here.
-        console.error("Error during sign-in:", error);
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          // Redirect to the main page after saving
+          window.location.href = "mainpage.html";
+        } else {
+          alert("Error saving user data.");
+        }
+      })
+      .catch(error => {
+        console.error("Error:", error);
       });
-  });
-
+    })
+    .catch((error) => {
+      console.error("Error during sign-in:", error);
+    });
+});
