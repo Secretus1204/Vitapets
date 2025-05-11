@@ -19,6 +19,11 @@ body {
     height: auto;
 }
 
+.intro{
+    width: 100%;
+    height: auto;
+}
+
 .navbar {
     width: 100%;
     height: auto;
@@ -32,7 +37,7 @@ body {
 }
 
 .navbar-container h1 {
-    color: #FFBE28;
+    color:white;
     padding: 0;
     text-shadow: 0px 4px 5.2px rgba(0, 0, 0, 0.25);
     font-size: clamp(1.5rem, 2.795vw, 3rem); 
@@ -62,19 +67,133 @@ body {
 
 .background-container {
     width: auto;
-    height: 34vh;
-    background: rgba(240, 133, 242, 0.50);
-    background-image: url(../MobileIMG/companyhome.png);                             
-    background-size: contain;
-    background-position: center top;
+    height: auto;
+    background: 
+        linear-gradient(
+            rgba(240, 133, 242, 0.50),
+            rgba(240, 133, 242, 0.50)
+        ),
+        url(../MobileIMG/companyhome.png);                           
+    background-size: cover;
+    background-position: center center;
     background-repeat: no-repeat;
     justify-content: center;
     display: flex;
+    flex-direction: column;
 }
 
 .centered-text {
     text-align: center;
-    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5vw;
+}
+
+.centered-text h1{
+    color: #FFF;
+    text-align: center;
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    font-size: 4.825vw;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    margin: 2vh 0 0 1vh;
+}
+
+.centered-text h2{
+    color: #FFF;
+    text-align: center;
+    text-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
+    font-size: 4.825vw;
+    font-style: normal;
+    font-weight: 800;
+    line-height: normal;
+    margin: 0.2vh;
+}
+
+.centered-text h3{
+    margin: 0;
+    color: #FFF;
+    text-align: center;
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    font-size: 4.825vw;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.centered-buttons{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1.877vh;
+    margin-bottom: 1.381vh;
+    gap: 9.517vw;
+}
+
+.centered-buttons button{
+    color: #FFF;
+    text-align: center;
+    font-size: 3.398vw;
+    font-style: normal;
+    font-weight: 800;
+    line-height: normal;
+    border-radius: 1.214vw;
+    box-shadow: 0px -0.575vh 0px 0px rgba(0, 0, 0, 0.35) inset;
+    padding-top: 1.898vh;
+    padding-bottom: 1.898vh;
+    padding-right: 4.42vw;
+    padding-left: 4.42vw;
+    border: none;
+}
+
+.BookSchedule{
+    background: #FFBE28;
+}
+
+.OurServices{
+    background: #82F0EB;
+}
+
+.last-text {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2vw;
+    margin-left: 3vw;
+    margin-right: 3vw;
+}
+
+.last-text > div {
+    display: flex;
+    align-items: center;
+    gap: 0.5vw;
+}
+
+.last-text img {
+    width: 2.913vw;
+    height: auto;
+    margin: 0;
+    display: block;
+}
+
+.last-text a {
+    text-decoration: none;
+    color: #FFF;
+    text-align: center;
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    font-size: 1.814vw;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.nono{
+    pointer-events: none;
+    cursor: default;
 }
 
 .overlay {
@@ -88,7 +207,6 @@ body {
     z-index: 99; 
 }
 
-
 .mobile-nav {
     display: none;
     position: absolute;
@@ -97,7 +215,7 @@ body {
     background: #FFBE28;
     width: 60vw;
     z-index: 100;
-    height: 250vh;   
+    height: 210vh;   
     overflow-y: auto;
 }
 
@@ -147,6 +265,7 @@ body {
         ),
         url(../MobileIMG/image\ 7.png);
     background-size: cover;
+    background-position: right center;
     background-repeat: no-repeat;
     display: flex;
     flex-direction: column;
@@ -186,8 +305,9 @@ body {
     width: 15.552vw;
     height: auto;
     padding: 3.668vw 2.2vw;
-    border-radius:  5.31vw 0 0 5.31vw;
+    border-radius:  3.31vw 0 0 3.31vw;
     background: #F182E8;
+    
 }
 
 .serbisyu h2 {
@@ -197,8 +317,7 @@ body {
     font-weight: 600;
     line-height: normal;
     background-color: #FFF;
-    border-radius: 0 5.31vw 5.31vw 0;
-    
+    border-radius: 0 3.31vw 3.31vw 0;
 }
 
 .serbisyu-h2-1 {
@@ -233,20 +352,126 @@ body {
     padding: 6.318vw 5.2vw;
 }
 
-.We-Care{
+.We-Care {
+    position: relative;
     width: 100%;
     height: auto;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
     background: #82F0EB;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    padding-bottom: 35vw;
 }
 
 .We-Care h1{
-    text-align: center;
+    margin-left: 8.01vw;
+    color: #FFF;
+    font-size: 7.767vw;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.We-Care-Container{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 
+.tagilid{
+    display: flex;
+    align-items: center;
+}
 
+.tagilid h3{
+    color: #FFBE28;
+    text-align: center;
+    font-size: 4.854vw;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.tagilid img{
+    width: 7.767vw;
+    height: auto;
+}
+
+.first-tagilid{
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    margin-left: 9.4vw;
+}
+
+.second-tagilid{
+    display: flex;
+    align-items: center;
+}
+
+.Dogs{
+    margin-right: 16.99vw;
+}
+
+.Cats{
+    margin-right: 18.748vw;
+}
+
+.Birds{
+    margin-right: 16.718vw;
+}
+
+.Rabbit{
+    margin-right: 14.537vw;
+}
+
+.animals{
+    position: absolute;
+    bottom: -2.78vw;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    max-width: none;
+    z-index: 1;
+    pointer-events: none;;
+}
+
+.We-Care2{
+    width: 100%;
+    height: 30vh;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.We-Care2 p{
+    color: #F182E8;
+    text-align: center;
+    font-size: 3.883vw;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.middle-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.middle-container img{
+    width: 31.227vw;
+    height: auto;
+}
+
+.middle-container hr{
+    width: 23.058vw;
+    background-color:#B8DB0C;
+    height: 0.13vh;
+    border: none;
+}
 
