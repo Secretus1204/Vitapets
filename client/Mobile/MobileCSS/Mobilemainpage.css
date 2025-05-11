@@ -273,7 +273,6 @@ body {
     align-items: center;
 }
 
-
 .Our-Services-Container {
     text-align: center;
 }
@@ -442,7 +441,7 @@ body {
 
 .We-Care2{
     width: 100%;
-    height: 30vh;
+    height: auto;
     display: flex;
     align-items: center;
     flex-direction: column;
@@ -473,5 +472,210 @@ body {
     background-color:#B8DB0C;
     height: 0.13vh;
     border: none;
+}
+
+.Contact-Us{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #82F0EB;
+}
+
+.Contact-Us-Container{
+    display: flex;
+    flex-direction: column;
+}
+
+.Contact-Us-Container h1{
+    color: #F182E8;
+    font-size: 7.767vw;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin-left: 4.854vw;
+    margin-bottom: 0;
+}
+
+.Contact-Us-Container h2{
+    font-size: 3.883vw;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-left: 4.854vw;
+    margin-bottom: 1.496vh;
+}
+
+.Contact-Us-Container p{
+    margin-left: 4.854vw;
+    color: #DE26CF;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-top: 0;
+}
+
+.Contact-Us-Container a{
+    text-decoration: none;
+    list-style: none;
+    color: #FFBE28;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.background{
+    position: absolute;
+    top: 10.198vh;
+}
+
+.background img{
+    width: 99.843vw;
+    height: auto;
+}
+
+.Contact-Us-Details{
+    display: flex;
+    flex-direction: column;
+    margin-left: 6.553vw;
+    margin-top: 8.055vh;
+}
+
+.ambotuy{
+    display: flex;
+    align-items: center;
+    font-size: 3.5vw;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-bottom: 3.797vh;
+}
+
+.ambotuy img{
+    width: 7.767vw;
+    height: auto;
+    margin-right: 2.126vw;
+}
+
+.ambotuy a{
+    color: black;
+    list-style: none;
+    text-decoration: none;
+    text-align: center;
+    font-size:  3.5vw;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.ambotuylahi{
+    display: flex;
+    font-size: 3.5vw;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-bottom: 3.797vh;
+}
+
+.ambotuylahi img{
+    width: 7.767vw;
+    height: auto;
+    margin-right: 2.126vw;
+}
+
+.ambotuylahi p{
+    margin: 0.5vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.indented {
+    display: flex;
+}
+
+.ambotuylahi .indented{
+    margin-left: 5vw;
+}
+
+.map {
+    display: flex;
+    justify-content: center; 
+    margin-top: 2vh;
+    margin-bottom: 2vh;
+    padding-bottom: 5.293vh;
+}
+
+.map iframe {
+    width: 90vw;    
+    height: 60vh;    
+    border: none;
+    border-radius: 12px; 
+}
+
+.fillout{
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: 
+        linear-gradient(
+            rgba(240, 133, 242, 0.50),
+            rgba(240, 133, 242, 0.50)
+        ),
+        url(../MobileIMG/clinic.png);                           
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+.fillout-container{
+    margin-top: 8.285vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 10vh;
+}
+
+.fillout-container input{
+    padding-left: 7.282vw;
+    padding-top: 2.159vh;
+    padding-bottom: 2.159vh;
+    width: 80.34vw;
+    height: 6.674vh;
+    border-radius: 4.854vw;
+    border: none;
+    outline: none;
+    margin-bottom: 1.726vh;
+}
+
+.fillout-container textarea{
+    padding-left: 7.282vw;
+    padding-top: 2.159vh;
+    width: 80.34vw;
+    height: 12.888vh;
+    border: none;
+    outline: none;
+    border-radius: 4.854vw;
+    font-family: 'Poppins', sans-serif; 
+}
+
+.Submit-Info{
+    color: #FFF;
+    text-align: center;
+    font-size: 4.854vw;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin-top: 7.25vh;
+    padding-top: 1.956vh;
+    border-radius: 2.427vw;
+    background: #FFBE28;
+    box-shadow: 0px -5px 0px 0px rgba(0, 0, 0, 0.35) inset;
+    padding-bottom: 2.056vh;
+    border: none;
+    padding-left: 16.748vw;
+    padding-right: 16.748vw;
 }
 
