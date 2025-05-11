@@ -17,8 +17,21 @@
                 <img src="../Mobile/MobileIMG/logomainpage.png" alt="" class="logo">
                 <h1>VITAPETS</h1>
                 </div>
-                <div class="group2"> <img src="../Mobile/MobileIMG/more 1.png" alt=""  class="hamburger"></div>
+                <div class="group2">
+                <img src="../Mobile/MobileIMG/more 1.png" alt="Menu" class="hamburger" onclick="toggleMenu()"></div>
             </div>
+        </div>
+       <div class="overlay" id="overlay"></div>
+       <div class="mobile-nav" id="mobileNav">
+            <img src="../Mobile/MobileIMG/close 1.png" alt="Close" class="close-btn" onclick="toggleMenu()">
+            <ul>
+                <li><a href="#home" class="lahing">Home</a></li>
+                <li><a href="#services" >Services</a></li>
+                <li><a href="#care" >We Care</a></li>
+                <li><a href="#contact" >Contact Us</a></li>
+                <li><a href="#contact" >Sign Up</a></li>
+                <li><a href="#contact" >Login</a></li>
+            </ul>
         </div>
         <div class="background-container">
             <div class="centered-text">
@@ -89,4 +102,17 @@
     <section class="footer">
         
     </section>
+<script>
+function toggleMenu() {
+    const nav = document.getElementById('mobileNav');
+    const overlay = document.getElementById('overlay');
+
+   
+    const isMenuVisible = nav.style.display === 'block';
+    nav.style.display = isMenuVisible ? 'none' : 'block';
+    overlay.style.display = isMenuVisible ? 'none' : 'block';
+}
+
+
+</script>
 </body>
