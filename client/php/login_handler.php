@@ -54,7 +54,7 @@ try {
     $_SESSION['logged_in']     = true;
     $_SESSION['success_message'] = "Login successful! Welcome back, " . $user['first_name'] . "!";
 
-    header("Location: ../mainpage.php");
+    header("Location: ../html/mainpage.php");
     exit;
 
 } catch (Exception $e) {
