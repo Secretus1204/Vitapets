@@ -20,8 +20,13 @@
                 <li><a href="Contact Us.html">Contact Us</a></li>
             </ul>
             <div class="buttons">
+                <a href="html/register.php">
                 <button class="signup">Sign Up</button>
+                </a>
+                <a href="html/login.php">
                 <button class="login">Log In</button>
+                </a>
+
             </div>
         </div>
         <div class="quote">

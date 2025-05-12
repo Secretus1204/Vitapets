@@ -1,34 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vitapets Animal Clinic - Sign Up</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../CSS/register.css">
-    <script src="../javascript/emailregister.js" defer type="module"></script>
-</head>
-<body>
-    <div class="main-container">
-        <div class="logo-container">
-            <img src="../img/logo.png" alt="Vitapets Logo" class="form-logo">
-        </div>
-        <div class="form-container">
-            <h1>Sign Up</h1>
-            <form>
-                <input type="email" id="useremail" name="email" placeholder="Email" required>
-                <div class="name-fields">
-                    <input type="text" id="userfname" name="first_name" placeholder="First Name" required>
-                    <input type="text" id="userlname" name="last_name" placeholder="Last Name" required>
-                </div>             
-                <input type="text" id="userphone" name="phone" placeholder="Phone Number" required>                                  
-                <input type="password" id="userpassword" name="password" placeholder="Password" required>
-                <input type="password" id="userconfirmpassword" name="confirm_password" placeholder="Confirm Password" required>
-                <button type="submit" id="createaccount">Create Account</button>
-            </form>
-            <p>Already have an account? <a href="login.html">Login Here</a></p>
-            <script type="module">
-                                // Import the functions you need from the SDKs you need
+// Import the functions you need from the SDKs you need
                 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
                 import { getDatabase, ref, set, get, child } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
@@ -109,8 +79,3 @@
                     console.error("Error checking account existence:", error);
                 });
                 });
-            </script>
-        </div>
-    </div>
-</body>
-</html>
