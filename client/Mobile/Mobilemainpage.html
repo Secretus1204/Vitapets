@@ -14,11 +14,24 @@
         <div class="navbar">
             <div class="navbar-container">
                 <div class="group1">
-                <img src="../Mobile/MobileIMG/logomainpage.png" alt="" class="logo">
+                <img src="MobileIMG/logomainpage.png" alt="" class="logo">
                 <h1>VITAPETS</h1>
                 </div>
-                <div class="group2"> <img src="../Mobile/MobileIMG/more 1.png" alt=""  class="hamburger"></div>
+                <div class="group2">
+                <img src="MobileIMG/more 1.png" alt="Menu" class="hamburger" onclick="toggleMenu()"></div>
             </div>
+        </div>
+       <div class="overlay" id="overlay"></div>
+       <div class="mobile-nav" id="mobileNav">
+            <img src="MobileIMG/close 1.png" alt="Close" class="close-btn" onclick="toggleMenu()">
+            <ul>
+                <li><a href="#home" class="lahing">Home</a></li>
+                <li><a href="#services" >Services</a></li>
+                <li><a href="#care" >We Care</a></li>
+                <li><a href="#contact" >Contact Us</a></li>
+                <li><a href="#contact" >Sign Up</a></li>
+                <li><a href="#contact" >Login</a></li>
+            </ul>
         </div>
         <div class="background-container">
             <div class="centered-text">
@@ -26,7 +39,14 @@
                 <h2>YOUR FURBABY</h2>
                 <h3>Welcome to Vitapets Animal Clinic</h3>
             </div>
-            <div></div>
+            <div class="centered-buttons">
+                <button class="BookSchedule">Book Schedule</button>
+                <button class="OurServices">Our Services</button>
+            </div>
+            <div class="last-text">
+                <div><img src="MobileIMG/facebook2.png" alt=""> <a href="https://www.facebook.com/vitapetsanimalclinic">https://www.facebook.com/vitapetsanimalclinic</a></div>
+                <div><img src="MobileIMG/telephone1.png" alt=""><a href="" class="nono">+63 932 184 1256</a></div>
+            </div>
         </div>
     </section>
 
@@ -38,35 +58,35 @@
 
         <div class="Our-Services-Container2">
            <div class="serbisyu">
-                <img src="../Mobile/MobileIMG/syringe.png" alt="">
+                <img src="MobileIMG/syringe.png" alt="">
                 <h2 class="serbisyu-h2-1">Vaccination</h2>
            </div>
            <div class="serbisyu">
-                <img src="../Mobile/MobileIMG/syringe.png" alt=""> 
+                <img src="MobileIMG/scissors 1.png" alt=""> 
                 <h2 class="serbisyu-h2-2">Desexing Procedures</h2>
            </div>
            <div class="serbisyu">
-                <img src="../Mobile/MobileIMG/syringe.png" alt=""> 
+                <img src="MobileIMG/pet 1.png" alt=""> 
                 <h2 class="serbisyu-h2-3">Grooming</h2>
             </div>
             <div class="serbisyu">
-                <img src="../Mobile/MobileIMG/syringe.png" alt=""> 
+                <img src="MobileIMG/medicines 1.png" alt=""> 
                 <h2 class="serbisyu-h2-4">Internal Medicine</h2>
             </div>
             <div class="serbisyu">
-                <img src="../Mobile/MobileIMG/syringe.png" alt=""> 
+                <img src="MobileIMG/syringe.png" alt=""> 
                 <h2 class="serbisyu-h2-5">Routine Surgery</h2>
             </div>
             <div class="serbisyu">
-                <img src="../Mobile/MobileIMG/syringe.png" alt=""> 
+                <img src="MobileIMG/surgery 1.png" alt=""> 
                 <h2 class="serbisyu-h2-6">Orthopedic Surgery</h2>
             </div>
             <div class="serbisyu">
-                <img src="../Mobile/MobileIMG/syringe.png" alt=""> 
+                <img src="MobileIMG/eye.png" alt=""> 
                 <h2 class="serbisyu-h2-7">Cataract Surgery</h2>
             </div>
             <div class="serbisyu">
-                <img src="../Mobile/MobileIMG/syringe.png" alt=""> 
+                <img src="MobileIMG/tooth.png" alt=""> 
                 <h2 class="serbisyu-h2-8">Dental Care</h2>
             </div>
         </div>
@@ -75,18 +95,115 @@
 
     <section class="We-Care">
         <h1>We care for all <br> animals</h1>
-
+        <div class="We-Care-Container">
+            <div class="tagilid">
+                <div class="first-tagilid">
+                    <img src="MobileIMG/check (1) 1.png" alt=""> <h3 class="Dogs">Dogs</h3>
+                </div>
+                <div class="second-tagilid">
+                    <img src="MobileIMG/check (1) 1.png" alt=""> <h3>Goats</h3>
+                </div>
+            </div>
+            <div class="tagilid">
+                <div class="first-tagilid">
+                    <img src="MobileIMG/check (1) 1.png" alt=""> <h3 class="Cats">Cats</h3>
+                </div>
+                <div class="second-tagilid">
+                    <img src="MobileIMG/check (1) 1.png" alt=""> <h3>Rats/Mice</h3>
+                </div>
+            </div>
+            <div class="tagilid">
+                <div class="first-tagilid">
+                    <img src="MobileIMG/check (1) 1.png" alt=""> <h3 class="Birds">Birds</h3>
+                </div>
+                <div class="second-tagilid">
+                    <img src="MobileIMG/check (1) 1.png" alt=""> <h3>Fishes</h3>
+                </div>
+            </div>
+            <div class="tagilid">
+                <div class="first-tagilid">
+                    <img src="MobileIMG/check (1) 1.png" alt=""> <h3 class="Rabbit">Rabbit</h3>
+                </div>
+                <div class="second-tagilid">
+                    <img src="MobileIMG/check (1) 1.png" alt=""> <h3>Other Animals</h3>
+                </div>
+            </div>
+        </div>
+        <img src="MobileIMG/animals.png" alt="" class="animals">
     </section>
     <section class="We-Care2">
-
+       <div>
+            <p>VitaPets Animal Clinic and Pet Supplies has proudly cared for pets and their families in Davao City for over 5 years. As a family-owned and operated practice, we're dedicated to providing the highest quality care for your furbabies because they’re family too.</p>
+        </div>
+        <div class="middle-container">
+            <hr> <img src="MobileIMG/logobgremove 3.png" alt=""> <hr>
+        </div>
+        <div>
+            <p>At VitaPets Animal Clinic, we’re passionate about your pet’s health and happiness. From routine check-ups to advanced care, we proudly serve Davao City and nearby areas with a full range of veterinary services.</p>
+        </div>
     </section>
+
+
     <section class="Contact-Us" >
-        
+        <div class="Contact-Us-Container">
+            <h1>Contact Us</h1>
+            <h2>Need an appointment or want to know more?</h2>
+            <p>Use the form below to send us a quick message, and we’ll get back to you as soon as possible. Prefer to talk? Feel free to call us with your questions. To book an appointment, simply click the <a href="http://">"Book Schedule"</a> button . We look forward to seeing you at VitaPets Animal Clinic in Davao City.</p>
+        </div>
+        <div class="background"><img src="MobileIMG/logobgremove 2.png" alt=""></div>
+        <div class="Contact-Us-Details">
+            <div class="ambotuy">
+                <img src="MobileIMG/maps-and-flags.png" alt="">1 Matina Aplaya Road, Talomo, Davao City,<br> 8000 Davao del Sur
+            </div>
+            <div class="ambotuy">
+                <img src="MobileIMG/telephone.png" alt=""> +63 932 184 1256
+            </div>
+            <div class="ambotuy">
+                <img src="MobileIMG/facebook 1.png" alt=""><a href="https://www.facebook.com/vitapetsanimalclinic">https://www.facebook.com/vitapetsanimalclinic</a>
+            </div>
+            <div class="ambotuylahi">
+                <div><img src="MobileIMG/clock.png" alt=""></div>
+                <div>
+                    <p>Monday - Saturday</p>
+                    <p class="indented">Clinic Hours: 7:00am - 7:00pm</p>
+                    <p>Sunday</p>
+                    <p class="indented">Clinic Hours: 8:00am - 5:00pm</p>
+                </div>
+            </div>
+        </div>
+        <div class="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.5980937618424!2d125.56486421159545!3d7.056420192916529!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32f972ace8c4b849%3A0x6bb201b4589157fa!2sVitapets%20Animal%20Clinic%20And%20Pet%20Supplies!5e0!3m2!1sen!2sph!4v1746978998491!5m2!1sen!2sph" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
     </section>
     <section class="fillout">
-        
+        <div class="fillout-container">
+            <input type="text" placeholder="First Name" class="name">
+            <input type="text" placeholder="Last Name" class="name">
+            <input type="text" placeholder="Pet’s Name" class="name">
+            <input type="text" placeholder="Phone Number" class="Phone">
+            <input type="text" placeholder="Email Address" class="email">
+            <textarea name="" id="" placeholder="Query"></textarea>
+            <button class="Submit-Info">Submit Info</button>
+        </div>
     </section>
+
+
+
+
     <section class="footer">
         
     </section>
+<script>
+function toggleMenu() {
+    const nav = document.getElementById('mobileNav');
+    const overlay = document.getElementById('overlay');
+
+   
+    const isMenuVisible = nav.style.display === 'block';
+    nav.style.display = isMenuVisible ? 'none' : 'block';
+    overlay.style.display = isMenuVisible ? 'none' : 'block';
+}
+
+
+</script>
 </body>

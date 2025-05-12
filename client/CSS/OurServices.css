@@ -249,7 +249,7 @@ hr{
     position: relative;
 }
 
-.right button{
+.right button {
     bottom: 35px;
     position: absolute;
     width: 253px;
@@ -346,7 +346,6 @@ hr{
     top: 370px;
     left: 310px;
 }
-
 
 .ContactDetails-column1, .ContactDetails-column2{
     display: flex;
