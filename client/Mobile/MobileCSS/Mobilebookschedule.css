@@ -254,130 +254,145 @@ body {
     display: block;
     margin-top: 10vh;
 }
-.contactUS-container {
+.Contact-Us{
     position: relative;
-    height: auto;
+    display: flex;
+    flex-direction: column;
+    background: #82F0EB;
 }
-.ContactUS-Container h1{
+
+.Contact-Us-Container{
+    display: flex;
+    flex-direction: column;
+}
+
+.Contact-Us-Container h1{
     color: #F182E8;
-    font-family: 'Poppins', sans-serif;
-    font-size: 2rem;
+    font-size: 7.767vw;
     font-style: normal;
     font-weight: 700;
     line-height: normal;
-    padding-left: 3vw;
+    margin-left: 4.854vw;
     margin-bottom: 0;
-    margin-top: 3.5vh;
 }
-.ContactUS-Container h2 {
-    color: #FFF;
-    font-family: 'Poppins', sans-serif;    
-    font-size: 1rem;
+
+.Contact-Us-Container h2{
+    font-size: 3.883vw;
     font-style: normal;
     font-weight: 500;
     line-height: normal;
-    padding-left: 3vw;
-    margin-bottom: 0;
-    margin-top: 0.5vh;
+    margin-left: 4.854vw;
+    margin-bottom: 1.496vh;
 }
-.ContactUS-Container p {
+
+.Contact-Us-Container p{
+    margin-left: 4.854vw;
     color: #DE26CF;
-    font-family: 'Poppins', sans-serif; 
-    font-size: 0.8rem;
+    font-size: 14px;
     font-style: normal;
     font-weight: 500;
     line-height: normal;
-    padding-left: 3vw;
-    margin-bottom: 0;
-    margin-top: 1vh;
+    margin-top: 0;
 }
-.ContactUS-Container a {
-    list-style: none;
+
+.Contact-Us-Container a{
     text-decoration: none;
+    list-style: none;
     color: #FFBE28;
-    font-size: 0.8rem;
+    font-size: 14px;
     font-style: normal;
     font-weight: 500;
     line-height: normal;
-    font-family: 'Poppins', sans-serif; 
 }
-.ContactDetails{
-    position: relative;
-    display: flex;
-    padding-top: 5vh;
+
+.background{
+    position: absolute;
+    top: 10.198vh;
 }
-.ContactDetails-column1 {
+
+.background img{
+    width: 99.843vw;
+    height: auto;
+}
+
+.Contact-Us-Details{
     display: flex;
     flex-direction: column;
-    margin-right: 10px;
-    margin-left: 5.5vw;
+    margin-left: 6.553vw;
+    margin-top: 8.055vh;
 }
-.ContactDetails-column2{
+
+.ambotuy{
     display: flex;
-    flex-direction: column;
-    margin-right: 10px;
-    margin-left: 2vw;
-}
-.ContactDetails-column1 img{
-    margin-top: 0;
-    width: 2rem;
-    height: 2rem;
-    flex-shrink: 0;
-    aspect-ratio: 1/1;
-    margin-bottom: 20px;
-}
-.abovers{
-    color: #FFF;
-    white-space: nowrap;
-    font-size: 0.85rem;
+    align-items: center;
+    font-size: 3.5vw;
     font-style: normal;
     font-weight: 500;
     line-height: normal;
-    margin-top: 5px;
-    margin-bottom: 3.3vh;
+    margin-bottom: 3.797vh;
 }
-.next{
-    color: #FFF;
-    white-space: nowrap;
-    font-size: 0.85rem;
-    font-style: normal;
-    font-weight: 500;
-    line-height: normal;
-    margin-top: 0;
-    margin-bottom: 3.3vh;
+
+.ambotuy img{
+    width: 7.767vw;
+    height: auto;
+    margin-right: 2.126vw;
 }
-.next-clock{
+
+.ambotuy a{
+    color: black;
     list-style: none;
     text-decoration: none;
-    color: #ffffff;
-    font-size: 0.85rem;
+    text-align: center;
+    font-size:  3.5vw;
     font-style: normal;
     font-weight: 500;
     line-height: normal;
-    margin-top: 4vh;
-    margin-bottom: 0;
 }
-.map {
-    width: 100%; 
-    max-width: 72.02vw; 
-    height: auto; 
-    max-height: 21.65vh; 
-    flex-shrink: 1;
-    position: relative;
-    margin: 0 auto;
-    justify-content: center;
-    align-items: center;
+
+.ambotuylahi{
     display: flex;
-    margin-top: 4.6vh;
+    font-size: 3.5vw;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-bottom: 3.797vh;
 }
+
+.ambotuylahi img{
+    width: 7.767vw;
+    height: auto;
+    margin-right: 2.126vw;
+}
+
+.ambotuylahi p{
+    margin: 0.5vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.indented {
+    display: flex;
+}
+
+.ambotuylahi .indented{
+    margin-left: 5vw;
+}
+
+.map {
+    display: flex;
+    justify-content: center; 
+    margin-top: 2vh;
+    margin-bottom: 2vh;
+    padding-bottom: 5.293vh;
+}
+
 .map iframe {
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  aspect-ratio: 16 / 9;
-  display: block;
+    width: 90vw;    
+    height: 60vh;    
+    border: none;
+    border-radius: 12px; 
 }
+
 
 .footer{
     width: 100.24vw;         
@@ -433,7 +448,7 @@ body {
 
 .footer-details{
     margin-left: 10px;
-    width: 240.188px;
+    width: auto;
     display: block;
     text-align: justify;
     font-family: 'Poppins', sans-serif; 
