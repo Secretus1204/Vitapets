@@ -6,39 +6,39 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="CSS/aboutUs.css"> 
+    <link rel="stylesheet" href="../CSS/aboutUs.css"> 
     <title>VitaPets</title>
 </head>
 <body>
     <section class="navbar">
         <div class="navbar-container">
             <div class="brand">
-                <img src="img/logobgremove 3.png" class="navbarlogo" alt="Logo">
+                <img src="../img/logobgremove 3.png" class="navbarlogo" alt="Logo">
                 <h1>VITAPETS ANIMAL CLINIC <br> AND PET SUPPLIES</h1>
             </div>
             <div class="navigation">
                 <div class="contact-info">
                     <div class="location">
-                    <img src="img/location pink.png" alt="Location Icon" class="icon">
+                    <img src="../img/location pink.png" alt="Location Icon" class="icon">
                     <span>1 Matina Aplaya Road, Talomo, <br> Davao City, 8000 Davao del Sur</span>
                     </div>
                     <div class="phone">
-                    <img src="img/telephone-call green 1.png" alt="Phone Icon" class="icon">
+                    <img src="../img/telephone-call green 1.png" alt="Phone Icon" class="icon">
                     <span>+63 932 184 1256</span>
                     </div>
                 </div>
                 <div class="nav-row">
                     <div class="navButtons">
                         <ul>
-                            <li><a href="mainpage.html">Home</a></li>
-                            <li><a href="Our Services.html">Services</a></li>
-                            <li><a href="aboutUs.html" style="color:#FFBE28;">About Us</a></li>
-                            <li><a href="Contact Us.html">Contact Us</a></li>
+                            <li><a href="../html/mainpage.php">Home</a></li>
+                            <li><a href="../html/OurServices.php">Services</a></li>
+                            <li><a href="../html/aboutUs.php" style="color:#FFBE28;">About Us</a></li>
+                            <li><a href="../html/ContactUs.php">Contact Us</a></li>
                         </ul>
                     </div>
                     <div class="profile">
-                        <img src="img/right-arrow.png" alt="" class="arrow">
-                        <img src="img/profile-user.png" alt="" class="profilepic">
+                        <img src="../img/right-arrow.png" alt="" class="arrow">
+                        <img src="../img/profile-user.png" alt="" class="profilepic">
                     </div>
                 </div>
             </div>
@@ -70,33 +70,33 @@
                     <h2>VitaPets Animal Clinic is committed to offering a wide range of services to our clients:</h2>
                 </div>
                 <div class="tagilid">
-                    <img src="img/syringep.png" alt="">
+                    <img src="../img/syringep.png" alt="">
                     <h1>Vaccinations</h1>
                 </div>
                 <div class="tagilid">
-                    <img src="img/toothp.png" alt="">
+                    <img src="../img/toothp.png" alt="">
                     <h1>Dental Care</h1>
                 </div>
                 <div class="tagilid">
-                    <img src="img/eyep.png" alt="">
+                    <img src="../img/eyep.png" alt="">
                     <h1>Cataract Surgery</h1>
                 </div>
                 <div class="tagilid">
-                    <img src="img/bonep.png" alt="">
+                    <img src="../img/bonep.png" alt="">
                     <h1>Orthopedic Surgery</h1>
                 </div>
                 <div class="tagilid">
-                    <img src="img/surgeryp.png" alt="">
+                    <img src="../img/surgeryp.png" alt="">
                     <h1>Routine Surgery</h1>
                 </div>
                 <div class="tagilid">
-                    <img src="img/scissorsp.png" alt="">
+                    <img src="../img/scissorsp.png" alt="">
                     <h1>Desexing Procedures</h1>
                 </div> <div class="tagilid">
-                    <img src="img/petp.png" alt="">
+                    <img src="../img/petp.png" alt="">
                     <h1>Grooming</h1>
                 </div> <div class="tagilid">
-                    <img src="img/medicinesp.png" alt="">
+                    <img src="../img/medicinesp.png" alt="">
                     <h1>Internal Medicine</h1>
                 </div>
             </div>
@@ -105,24 +105,24 @@
                     <input type="checkbox" id="oath-toggle" class="toggle">
                     <label for="oath-toggle">Our Oath</label>
                     <div class="oath-content">
-                        <img src="img/oath.png" alt="Oath Image">
+                        <img src="../img/oath.png" alt="Oath Image">
                     </div>
                 </div>
                 <div class="clinicHours">
                     <input type="checkbox" id="clinicHours" class="Ctoggle">
                     <label for="clinicHours">Clinic Hours</label>
                     <div class="clinichours-content">
-                        <img src="img/ClinicHours.png" alt="ClinicHours Image">
+                        <img src="../img/ClinicHours.png" alt="ClinicHours Image">
                     </div>
                 </div>
-                <div class="right"><img src="img/Right.png" alt="">
-                    <button onclick="location.href='Book Schedule.html'">Book Schedule</button>
+                <div class="right"><img src="../img/Right.png" alt="">
+                    <button onclick="location.href='../html/BookSchedule.php'">Book Schedule</button>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="ContactUS"><img src="img/logobgremove 2.png" alt="" class="faded3">
+    <section class="ContactUS"><img src="../img/logobgremove 2.png" alt="" class="faded3">
         <div class="ContactUS-Container">
             <h1>Contact Us</h1>
             <h2>Need an appointment or want to know more?</h2>
@@ -131,10 +131,10 @@
         <div class="ContactUS-Container2">
             <div class="ContactDetails">
                 <div class="ContactDetails-column1">
-                    <img src="img/maps-and-flags.png" alt="">
-                    <img src="img/telephone.png" alt="">
-                    <img src="img/facebook 1.png" alt="">
-                    <img src="img/clock.png" alt="">
+                    <img src="../img/maps-and-flags.png" alt="">
+                    <img src="../img/telephone.png" alt="">
+                    <img src="../img/facebook 1.png" alt="">
+                    <img src="../img/clock.png" alt="">
                 </div>
                 <div class="ContactDetails-column2">
                     <p class="abovers">1 Matina Aplaya Road, Talomo, Davao City, 8000 Davao del Sur</p>
@@ -154,42 +154,42 @@
 
     <section class="footer">
         <div class="footer-container">
-            <div class="logo"><img src="img/logobgremove 4.png" alt=""></div>
+            <div class="logo"><img src="../img/logobgremove 4.png" alt=""></div>
             <div class="footer-icons">
-                <img src="img/location pink.png" alt="" class="pink2">
-                <img src="img/telephone-call green 1.png" alt="" class="green">
-                <img src="img/facebook skybleu.png" alt="" class="skybleu">
+                <img src="../img/location pink.png" alt="" class="pink">
+                <img src="../img/telephone-call green 1.png" alt="" class="green">
+                <img src="../img/facebook skybleu.png" alt="" class="skybleu">
             </div>
             <div class="footer-details">
                 <p class="footer-address">1 Matina Aplaya Road, Talomo, Davao City, 8000 Davao del Sur</p>
                 <p class="footer-cp">+63 932 184 1256</p>
-                <a href="https://www.facebook.com/vitapetsanimalclinic" class="footer-fb">https://www.facebook.com/vitapetsanimalclinic</a>
+                <a href="http://" class="footer-fb">https://www.facebook.com/vitapetsanimalclinic</a>
             </div>
             <div class="footer-quicklinks">
                 <h1>Quick Links</h1>
                 <ul>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">Our Services</a></li>
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="#">Contact Us</a></li>
-                    <li><a href="#">Book Schedule</a></li>
+                    <li><a href="../html/mainpage.php">Home</a></li>
+                    <li><a href="../html/Our Services.php">Our Services</a></li>
+                    <li><a href="../html/aboutUs.php">About Us</a></li>
+                    <li><a href="../html/Contact Us.php">Contact Us</a></li>
+                    <li><a href="../html/Book Schedule.php">Book Schedule</a></li>
                 </ul>
             </div>
             <div class="footer-services">
                 <h1>Our Services</h1>
                 <ul>
-                    <li><a href="#">Vaccinations</a></li>
-                    <li><a href="#">Desexing procedures</a></li>
-                    <li><a href="#">Grooming</a></li>
-                    <li><a href="#">Internal Medicine</a></li>
-                    <li><a href="#">Routine Surgery</a></li>
+                    <li><a href="../html/OurServices.php">Vaccinations</a></li>
+                    <li><a href="../html/OurServices.php">Desexing procedures</a></li>
+                    <li><a href="../html/OurServices.php">Grooming</a></li>
+                    <li><a href="../html/OurServices.php">Internal Medicine</a></li>
+                    <li><a href="../html/OurServices.php">Routine Surgery</a></li>
                 </ul>
             </div>
             
             <div class="footer-services2">
                 <ul>
-                    <li><a href="#">Orthopedic Surgery</a></li>
-                    <li><a href="#">Cataract Services</a></li>
+                    <li><a href="../html/OurServices.php">Orthopedic Surgery</a></li>
+                    <li><a href="../html/OurServices.php">Cataract Services</a></li>
                 </ul>
             </div>
         </div>
@@ -198,8 +198,9 @@
             <div class="copyright-container">
                 <p class="isbogens">Copyright © 2025. VitaPets Animal Clinic and Pet Supplies</p>
                 <p>Follow us on: </p>
-                <img src="img/facebook 3.png" alt="" class="fb">
-                <a href="#top" class="scroll-to-top"> <img src="img/right-arrow.png" alt="" class="arrow"></a>
+                <img src="../img/facebook 3.png" alt="" class="fb">
+                <a href="#top" class="scroll-to-top"> <img src="../img/right-arrow.png" alt="" class="arrow"></a>
+
             </div>
         </div>
     </section>

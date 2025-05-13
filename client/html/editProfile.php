@@ -6,39 +6,39 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="CSS/editProfile.css"> 
+    <link rel="stylesheet" href="../CSS/editProfile.css"> 
     <title>VitaPets</title>
 </head>
 <body>
     <section class="navbar">
         <div class="navbar-container">
             <div class="brand">
-                <img src="img/logobgremove 3.png" class="navbarlogo" alt="Logo">
+                <img src="../img/logobgremove 3.png" class="navbarlogo" alt="Logo">
                 <h1>VITAPETS ANIMAL CLINIC <br> AND PET SUPPLIES</h1>
             </div>
             <div class="navigation">
                 <div class="contact-info">
                     <div class="location">
-                    <img src="img/location pink.png" alt="Location Icon" class="icon">
+                    <img src="../img/location pink.png" alt="Location Icon" class="icon">
                     <span>1 Matina Aplaya Road, Talomo, <br> Davao City, 8000 Davao del Sur</span>
                     </div>
                     <div class="phone">
-                    <img src="img/telephone-call green 1.png" alt="Phone Icon" class="icon">
+                    <img src="../img/telephone-call green 1.png" alt="Phone Icon" class="icon">
                     <span>+63 932 184 1256</span>
                     </div>
                 </div>
                 <div class="nav-row">
                     <div class="navButtons">
                         <ul>
-                            <li><a href="mainpage.html">Home</a></li>
-                            <li><a href="Our Services.html">Services</a></li>
-                            <li><a href="aboutUs.html">About Us</a></li>
-                            <li><a href="Contact Us.html">Contact Us</a></li>
+                            <li><a href="../html/mainpage.php">Home</a></li>
+                            <li><a href="../html/Our Services.php">Services</a></li>
+                            <li><a href="../html/aboutUs.php">About Us</a></li>
+                            <li><a href="../html/Contact Us.php">Contact Us</a></li>
                         </ul>
                     </div>
                     <div class="profile">
-                        <img src="img/right-arrow.png" alt="" class="arrow">
-                        <img src="img/profile-user.png" alt="" class="profilepic">
+                        <img src="../img/right-arrow.png" alt="" class="arrow">
+                        <img src="../img/profile-user.png" alt="" class="profilepic">
                     </div>
                 </div>
             </div>
@@ -73,11 +73,11 @@
     </section>
     <section class="footer">
         <div class="footer-container">
-            <div class="logo"><img src="img/logobgremove 4.png" alt=""></div>
+            <div class="logo"><img src="../img/logobgremove 4.png" alt=""></div>
             <div class="footer-icons">
-                <img src="img/location pink.png" alt="" class="pink2">
-                <img src="img/telephone-call green 1.png" alt="" class="green">
-                <img src="img/facebook skybleu.png" alt="" class="skybleu">
+                <img src="../img/location pink.png" alt="" class="pink2">
+                <img src="../img/telephone-call green 1.png" alt="" class="green">
+                <img src="../img/facebook skybleu.png" alt="" class="skybleu">
             </div>
             <div class="footer-details">
                 <p class="footer-address">1 Matina Aplaya Road, Talomo, Davao City, 8000 Davao del Sur</p>
