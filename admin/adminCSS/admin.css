@@ -116,3 +116,20 @@ html, body {
 .logout {
     background-color: #B8DB0C;
 }
+
+
+/* Hover effects for buttons */
+.appointment:hover {
+    background-color: #e06ed1;
+    transform: scale(1.05);
+}
+
+.customers:hover {
+    background-color: #6ed9d3;
+    transform: scale(1.05);
+}
+
+.logout:hover {
+    background-color: #a3c60b;
+    transform: scale(1.05);
+}
