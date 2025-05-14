@@ -7,9 +7,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../CSS/OurServices.css"> 
+    <link rel="stylesheet" href="../CSS/header.css">
+    <script src="../javascript/header.js" defer></script>
     <title>Vitapets Animal Clinic</title>
 </head>
 <body>
+    <?php
+    // Start session at the beginning
+    session_start();
+    // Check if user is logged in
+    $is_logged_in = isset($_SESSION['user_id']);
+    ?>
     <section class="navbar">
         <div class="navbar-container">
             <div class="brand">
@@ -36,10 +44,31 @@
                             <li><a href="../html/ContactUs.php">Contact Us</a></li>
                         </ul>
                     </div>
-                    <div class="profile">
-                        <img src="../img/right-arrow.png" alt="" class="arrow">
-                        <img src="../img/profile-user.png" alt="" class="profilepic">
+                   <?php if($is_logged_in): ?>
+                    <!-- Show profile section if logged in -->
+                    <div class="profile" id="profileToggle">
+                        <img src="../img/right-arrow.png" alt="Arrow" class="arrow" id="arrowIcon">
+                        <img src="../img/profile-user.png" alalt="Profile" class="profilepic">
                     </div>
+                    <!-- Profile dropdown menu -->
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <ul>
+                            <li><a href="../html/editProfile.php">Account</a></li>
+                            <li><a href="../html/my-appointments.php">Appointments</a></li>
+                            <li><a href="../php/logout.php">Logout</a></li>
+                        </ul>
+                    </div>
+                    <?php else: ?>
+                    <!-- Show signup/login buttons if not logged in -->
+                    <div class="buttons">
+                        <a href="../html/register.php">
+                        <button class="signup">Sign Up</button>
+                        </a>
+                        <a href="../html/login.php">
+                        <button class="login">Log In</button>
+                        </a>
+                    </div>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
@@ -87,7 +116,7 @@
             </div>
             <div class="Services-Container2">
                 <div class="right"><img src="../img/Right.png" alt="">
-                    <button onclick="location.href='../html/BookSchedule.php'">Book Schedule</button>
+                    <button class="book" id="bookschedule" onclick="location.href='../html/BookSchedule.php'">Book Schedule</button>
                 </div>
             </div>
         </div>
@@ -174,5 +203,8 @@
             </div>
         </div>
     </section>
+    <script>
+        const isLoggedIn = <?php echo json_encode($is_logged_in); ?>;
+    </script>
 </body>
 </html>

@@ -85,6 +85,10 @@
                 <option value="dog">Dog</option>
                 <option value="cat">Cat</option>
                 <option value="bird">Bird</option>
+                <option value="rabbit">Rabbit</option>
+                <option value="goat">Goats</option>
+                <option value="rat/mouse">Rats/Mice</option>
+                <option value="fish">Fishes</option>
                 <option value="other">Other</option>
                 </select>
             </div>
@@ -105,7 +109,16 @@
             </div>
 
             <div class="tagilid">
-                <input type="text" placeholder="" class="name">
+                <select id="appointments" name="appointment">
+                <option value="vaccinations">Vaccinations</option>
+                <option value="desexing procedures">Desexing procedures</option>
+                <option value="grooming">Grooming</option>
+                <option value="internal medicine">Internal Medicine</option>
+                <option value="routine surgery">Routine Surgery</option>
+                <option value="orthopedic surgery">Orthopedic Surgery</option>
+                <option value="cataract surgery">Cataract Surgery</option>
+                <option value="dental care">Dental Care</option>
+                <option value="other">Other</option>
                 <input type="time" placeholder="" class="name">
             </div>
 
