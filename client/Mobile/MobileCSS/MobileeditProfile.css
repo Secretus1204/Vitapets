@@ -160,8 +160,8 @@ body {
     display: flex;
     height: auto;
     width: 100%;
-    left: 34px;
     top: 20px;
+    align-items: center;
 }
 .contactDetails p {
     color: #F182E8;
@@ -228,19 +228,20 @@ body {
 }
 
 .footer{
-    width: 100.24vw;         
-    height: 54.24vh;
+    width: 100%;         
+    height: auto;
     flex-shrink: 0;
     position: relative;
     overflow: visible;
     flex-direction: column;
     gap: 15px;
+    margin-top: 2.5vh;
 }    
 
 .footer-container{
     position: relative;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
     width: 100%; 
     height: auto;
@@ -248,16 +249,19 @@ body {
 }
 
 .footerlogo {
-    width: 26.76vw;
+    width: 33.76vw;
     height: auto;
     aspect-ratio: 1 / 1;
     flex-shrink: 1;
-    left: 0;
     margin-right: 10px;
+    align-self: flex-start;
+    display: flex;
+    margin-left: 4vw;
+    margin-right: 3vw;
 }
 .footerlogo img {
     max-width: 100%; 
-    height: auto; 
+    height: auto;
 }
 .footer-icons{
     display: flex;
@@ -280,7 +284,7 @@ body {
 
 .footer-details{
     margin-left: 10px;
-    width: 240.188px;
+    width: 100%;
     display: block;
     text-align: justify;
     font-family: 'Poppins', sans-serif; 
@@ -309,7 +313,7 @@ body {
 
 .footer-fb {
     display: inline-block;   
-    width: 58vw;      
+    width: 100%;      
     word-wrap: break-word;   
     white-space: normal;     
     color: #82F0EB;
@@ -362,7 +366,6 @@ body {
     font-weight: 400;
     line-height: normal;
     text-decoration: none;
-    pointer-events: none;
 }
 
 .services{
@@ -441,6 +444,7 @@ body {
     margin-top: 0;
     font-family: 'Poppins', sans-serif; 
     justify-content: center;
+    align-items: center;
 }
 .copyright-container .arrow {
     margin-top: 30px;
@@ -449,11 +453,16 @@ body {
 }
 .copyright-container .fb {
     width: 3.89vw;
-    height: 1.79vh;
+    height: auto;
 }
 .copyright-container p {
     font-size: 2.5vw;
-    margin-bottom: 0;
+    text-align: center;
+}
+.follow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 @media screen and (min-width: 768px) and (max-width: 1024px) {
     .fillout-container input{
