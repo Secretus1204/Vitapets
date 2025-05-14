@@ -7,9 +7,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../CSS/mainpage.css">  
-    <title>Vitapets</title>
+    <script src="../javascript/mainpage.js" defer></script>
+    <title>Vitapets Animal Clinic</title>
+     
 </head>
 <body id="top">
+    <?php
+    // Start session at the beginning
+    session_start();
+    // Check if user is logged in
+    $is_logged_in = isset($_SESSION['user_id']);
+    ?>
     <section class="head"> <img src="../img/companyhome.png" alt="" class="faded">
         <div class="navbar">
             <h1>VITAPETS</h1>
@@ -19,6 +27,22 @@
                 <li><a href="../html/aboutUs.php">About Us</a></li>
                 <li><a href="../html/Contact Us.php">Contact Us</a></li>
             </ul>
+            <?php if($is_logged_in): ?>
+            <!-- Show profile section if logged in -->
+            <div class="profile" id="profileToggle">
+                <img src="../img/right-arrow.png" alt="Arrow" class="arrow" id="arrowIcon">
+                <img src="../img/profile-user.png" alalt="Profile" class="profilepic">
+            </div>
+            <!-- Profile dropdown menu -->
+            <div class="profile-dropdown" id="profileDropdown">
+                <ul>
+                    <li><a href="../html/editProfile.php">Account</a></li>
+                    <li><a href="../html/my-appointments.php">Appointments</a></li>
+                    <li><a href="../php/logout.php">Logout</a></li>
+                </ul>
+            </div>
+            <?php else: ?>
+            <!-- Show signup/login buttons if not logged in -->
             <div class="buttons">
                 <a href="../html/register.php">
                 <button class="signup">Sign Up</button>
@@ -26,8 +50,8 @@
                 <a href="../html/login.php">
                 <button class="login">Log In</button>
                 </a>
-
             </div>
+            <?php endif; ?>
         </div>
         <div class="quote">
             <div class="quoteimg"><img src="../img/logomainpage.png" alt=""></div>
@@ -190,20 +214,32 @@
     </section>
     <section class="fillout"> <img src="../img/clinic.png" alt="" class="faded4">
         <div class="fillout-Container">
-            <div class="tagilid">
-                <input type="text" placeholder="First Name" class="name">
-                <input type="text" placeholder="Last Name" class="name">
+            <form id="contactForm" method="POST" action="../php/quickmessage_handler.php">
+                <div id="popupMessage" class="hidden">
+                <div class="popup-content">
+                    <p id="popupText"></p>
+                    <button id="closePopup">Close</button>
+                </div>
             </div>
-            <div class="tagilid">
-                <input type="text" placeholder="Pet's Name" class="name">
-                <input type="text" placeholder="Phone Number" class="name">
-            </div>
-            <div><input type="text" placeholder="Email Address" class="email"></div>
-            <div class="last"><textarea name="message" id="" class="Message" placeholder="Message"></textarea>
-            <button class="Submit">Submit Info</button>
-            </div> 
+                <div class="tagilid">
+                    <input type="text" placeholder="First Name" id="fname" name="first_name" class="name" required>
+                    <input type="text" placeholder="Last Name" id="lname" name="last_name" class="name" required>
+                </div>
+                <div class="tagilid">
+                    <input type="text" placeholder="Pet's Name" id="petname" name="pet_name" class="name" required>
+                    <input type="text" placeholder="Phone Number" id="phonenumber" name="phone_number" class="name" required>
+                </div>
+                <div>
+                    <input type="email" placeholder="Email Address" id="email" name="email" class="email" required>
+                </div>
+                <div class="last">
+                    <textarea name="message" id="message" class="Message" placeholder="Message" required></textarea>
+                    <button type="submit" class="Submit" id="submitinfo">Submit Info</button>
+                </div>
+             </form>
         </div>
     </section>
+
     <section class="footer">
         <div class="footer-container">
             <div class="logo"><img src="../img/logobgremove 4.png" alt=""></div>
@@ -256,5 +292,8 @@
             </div>
         </div>
     </section>
+    <script>
+        const isLoggedIn = <?php echo json_encode($is_logged_in); ?>;
+    </script>
 </body>
 </html>

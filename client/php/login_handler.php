@@ -19,6 +19,13 @@ if (empty($emailInput) || empty($passwordInputRaw)) {
     returnWithError("Email and password are required");
 }
 
+// Check for admin credentials
+if ($emailInput === 'VitapetsAdminMode' && $passwordInputRaw === 'clinicanimalvitapetsadmin') {
+    // Redirect to admin page
+    header("Location: /vitapets/admin/admin.html");
+    exit;
+}
+
 try {
     // Connect using the *DB* password, not the user-entered one!
     $conn = new mysqli($servername, $db_username, $db_password, $dbname);
