@@ -61,102 +61,112 @@
                 <h2>Fill out the form</h2>
                 <p>We will contact you to confirm the time of your appointment.</p>
             </div>
-            <div class="FirstQ">
-                <p>More than 1 pet?</p>
-                <input type="number" placeholder="" class="number">
-                <button class="addinput">Add Input</button>
+            <div class="fillout_contents">
+                <div class="FirstQ">
+                    <p>How many Pets?</p>
+                    <input type="number" placeholder="" class="number">
+                    <button class="addinput">Add Input</button>
+                </div>
+                <div class="SecondQ">
+                    <div class="lastname"> 
+                        <p class="lahiernss">Last Name</p>
+                        <input type="text" placeholder="" class="name">
+                    </div>
+                    <div class="firstname"> 
+                        <p class="lahiernss">First Name</p>
+                        <input type="text" placeholder="" class="name">
+                    </div>
+                </div>
+                <div class="ThirdQ">
+                    <div class="petsname"> 
+                        <p class="lahiernss">Pet's Name</p>
+                        <input type="text" placeholder=" " class="name">
+                    </div>
+                    <div class="species"> 
+                        <p class="lahiernss">Species</p>
+                        <select id="species" name="species">
+                        <option value="dog">Dog</option>
+                        <option value="cat">Cat</option>
+                        <option value="bird">Bird</option>
+                        <option value="rabbit">Rabbit</option>
+                        <option value="goat">Goats</option>
+                        <option value="rat/mouse">Rats/Mice</option>
+                        <option value="fish">Fishes</option>
+                        <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="gender">
+                        <p class="lahiernss">Pet's Gender</p>
+                        <input type="text" placeholder="" class="name">
+                    </div>
+                </div>
+                <div class="FourthQ">
+                    <div class="age"> 
+                        <p class="lahiernss">Pet's Age</p>
+                        <input type="text" placeholder="" class="name">
+                    </div>
+                    <div class="bday"> 
+                        <p class="lahiernss">Pet's Birth Date</p>
+                        <input type="text" placeholder="" class="name">
+                    </div>
+                    <div class="marking"> 
+                        <p class="lahiernss">Pet's Color Marking</p>
+                        <input type="text" placeholder="" class="name">
+                    </div>
+                </div>
+                <div class="FifthQ">
+                    <div class="porpose"> 
+                        <p class="lahiernss">Purpose of Appointment</p>
+                        <input type="text" placeholder="" class="name">
+                    </div>
+                    <div class="preferred"> 
+                        <p class="lahiernss">Preferred Time</p>
+                        <select id="preferred" placeholder=" " name="preferred">
+                            <option value="7AM-8AM">7AM-8AM</option>
+                            <option value="8AM-9AM">8AM-9AM</option>
+                            <option value="9AM-10AM">9AM-10AM</option>
+                            <option value="10AM-11AM">10AM-11AM</option>
+                            <option value="11AM-12PM">11AM-12PM</option>
+                            <option value="12PM-1PM">12PM-1PM</option>
+                            <option value="1PM-2PM">1PM-2PM</option>
+                            <option value="2PM-3PM">2PM-3PM</option>
+                            <option value="3PM-4PM">3PM-4PM</option>
+                            <option value="4PM-5PM">4PM-5PM</option>
+                            <option value="5PM-6PM">5PM-6PM</option>
+                            <option value="6PM-7PM">6PM-7PM</option>
+                        </select>
+                    </div>
+                    <div class="date"> 
+                        <p class="lahiernss">Select Date</p>
+                        <input type="date" class="date" placeholder="Date">
+                    </div>
+                </div>
+                <div class="SixthQ"> 
+                    <div class="address"> 
+                        <p class="lahierns2">Email Address</p>
+                        <input type="text" placeholder="" class="name">
+                    </div>
+                    <div class="phone">
+                        <p>Phone Number</p>
+                        <input type="text" placeholder="" class="name">
+                    </div>
+                </div>
+                <div class="details"> 
+                    <p>What is your reason for your visit? (optional)</p>
+                    <select id="appointments" name="appointment">
+                        <option value="vaccinations">Vaccinations</option>
+                        <option value="desexing procedures">Desexing procedures</option>
+                        <option value="grooming">Grooming</option>
+                        <option value="internal medicine">Internal Medicine</option>
+                        <option value="routine surgery">Routine Surgery</option>
+                        <option value="orthopedic surgery">Orthopedic Surgery</option>
+                        <option value="cataract surgery">Cataract Surgery</option>
+                        <option value="dental care">Dental Care</option>
+                        <option value="other">Other</option>
+                    </select>`
+                </div>
             </div>
-            <div id="petsFields"></div>
-            <div class="details"> 
-                <p class="lahiernss">Last Name</p>
-                <p>First Name</p>
-            </div>
-
-            <div class="tagilid">
-                <input type="text" placeholder="" class="name">
-                <input type="text" placeholder="" class="name">
-            </div>
-
-            <div class="details"> 
-                <p class="lahierns1">Pet’s Name</p>
-                <p>Species</p>
-            </div>
-
-            <div class="tagilid">
-                <input type="text" placeholder="" class="name">
-                <select id="species" name="species">
-                <option value="dog">Dog</option>
-                <option value="cat">Cat</option>
-                <option value="bird">Bird</option>
-                <option value="rabbit">Rabbit</option>
-                <option value="goat">Goats</option>
-                <option value="rat/mouse">Rats/Mice</option>
-                <option value="fish">Fishes</option>
-                <option value="other">Other</option>
-                </select>
-            </div>
-
-            <div class="details"> 
-                <p class="lahierns2">Email Address</p>
-                <p>Phone Number</p>
-            </div>
-
-            <div class="tagilid">
-                <input type="text" placeholder="" class="name">
-                <input type="text" placeholder="" class="name">
-            </div>
-
-            <div class="details"> 
-                <p class="lahierns3">Purpose of Appointment</p>
-                <p>Preferred Time</p>
-            </div>
-
-            <div class="tagilid">
-                <select id="appointments" name="appointment">
-                <option value="vaccinations">Vaccinations</option>
-                <option value="desexing procedures">Desexing procedures</option>
-                <option value="grooming">Grooming</option>
-                <option value="internal medicine">Internal Medicine</option>
-                <option value="routine surgery">Routine Surgery</option>
-                <option value="orthopedic surgery">Orthopedic Surgery</option>
-                <option value="cataract surgery">Cataract Surgery</option>
-                <option value="dental care">Dental Care</option>
-                <option value="other">Other</option>
-                </select>
-                <select class="name" name="preferred_time">
-                    <option value="7:00am - 8:00am">7:00am - 8:00am</option>
-                    <option value="8:00am - 9:00am">8:00am - 9:00am</option>
-                    <option value="9:00am - 10:00am">9:00am - 10:00am</option>
-                    <option value="10:00am - 11:00am">10:00am - 11:00am</option>
-                    <option value="11:00am - 12:00pm">11:00am - 12:00pm</option>
-                    <option value="12:00pm - 1:00pm">12:00pm - 1:00pm</option>
-                    <option value="1:00pm - 2:00pm">1:00pm - 2:00pm</option>
-                    <option value="2:00pm - 3:00pm">2:00pm - 3:00pm</option>
-                    <option value="3:00pm - 4:00pm">3:00pm - 4:00pm</option>
-                    <option value="4:00pm - 5:00pm">4:00pm - 5:00pm</option>
-                    <option value="5:00pm - 6:00pm">5:00pm - 6:00pm</option>
-                    <option value="6:00pm - 7:00pm">6:00pm - 7:00pm</option>            
-                </select>
-            </div>
-
-            <div class="details"> 
-                <p>Select Date</p>
-            </div>
-
-            <div class="lahi">
-                <input type="date" class="date" placeholder="Date">
-            </div>
-
-            <div class="details"> 
-                <p>What is your reason for your visit? (optional)</p>
-            </div>
-
-            <div class="lahi2">
-                <textarea name="" id=""></textarea>
-            </div>
-
             <div class="submiters"><button class="submit">Submit Info</button></div>
-
     </section>
 
     <section class="ContactUS"><img src="../img/logobgremove 2.png" alt="" class="faded3">
