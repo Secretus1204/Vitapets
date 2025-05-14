@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../CSS/BookSchedule.css"> 
+    <script src="../javascript/bookschedule.js" defer></script>
     <title>Vitapets Animal Clinic</title>
 </head>
 
@@ -61,9 +62,11 @@
                 <p>We will contact you to confirm the time of your appointment.</p>
             </div>
             <div class="FirstQ">
-                <p>How many Pets?</p>
+                <p>More than 1 pet?</p>
                 <input type="number" placeholder="" class="number">
+                <button class="addinput">Add Input</button>
             </div>
+            <div id="petsFields"></div>
             <div class="details"> 
                 <p class="lahiernss">Last Name</p>
                 <p>First Name</p>
@@ -119,7 +122,21 @@
                 <option value="cataract surgery">Cataract Surgery</option>
                 <option value="dental care">Dental Care</option>
                 <option value="other">Other</option>
-                <input type="time" placeholder="" class="name">
+                </select>
+                <select class="name" name="preferred_time">
+                    <option value="7:00am - 8:00am">7:00am - 8:00am</option>
+                    <option value="8:00am - 9:00am">8:00am - 9:00am</option>
+                    <option value="9:00am - 10:00am">9:00am - 10:00am</option>
+                    <option value="10:00am - 11:00am">10:00am - 11:00am</option>
+                    <option value="11:00am - 12:00pm">11:00am - 12:00pm</option>
+                    <option value="12:00pm - 1:00pm">12:00pm - 1:00pm</option>
+                    <option value="1:00pm - 2:00pm">1:00pm - 2:00pm</option>
+                    <option value="2:00pm - 3:00pm">2:00pm - 3:00pm</option>
+                    <option value="3:00pm - 4:00pm">3:00pm - 4:00pm</option>
+                    <option value="4:00pm - 5:00pm">4:00pm - 5:00pm</option>
+                    <option value="5:00pm - 6:00pm">5:00pm - 6:00pm</option>
+                    <option value="6:00pm - 7:00pm">6:00pm - 7:00pm</option>            
+                </select>
             </div>
 
             <div class="details"> 
