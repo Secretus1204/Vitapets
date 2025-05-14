@@ -31,9 +31,9 @@
                     <div class="navButtons">
                         <ul>
                             <li><a href="../html/mainpage.php">Home</a></li>
-                            <li><a href="../html/Our Services.php">Services</a></li>
+                            <li><a href="../html/OurServices.php">Services</a></li>
                             <li><a href="../html/aboutUs.php">About Us</a></li>
-                            <li><a href="../html/Contact Us.php">Contact Us</a></li>
+                            <li><a href="../html/ContactUs.php">Contact Us</a></li>
                         </ul>
                     </div>
                     <div class="profile">

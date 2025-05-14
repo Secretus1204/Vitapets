@@ -8,6 +8,6 @@ session_unset();
 session_destroy();
 
 // Redirect to the login page
-header("Location: ../html/login.php");
+header("Location: ../html/mainpage.php");
 exit;
 ?>

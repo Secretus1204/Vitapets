@@ -80,6 +80,7 @@ body {
     margin-bottom: 0;
     margin-top: 50px;
     gap: 10px;
+    font-weight: bold;
 }
 .navButtons ul {
     display: flex;

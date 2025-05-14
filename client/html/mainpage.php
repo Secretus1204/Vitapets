@@ -41,7 +41,7 @@
                     <li><a href="../php/logout.php">Logout</a></li>
                 </ul>
             </div>
-            <?php else: ?>
+            <?php else: ?> 
             <!-- Show signup/login buttons if not logged in -->
             <div class="buttons">
                 <a href="../html/register.php">
