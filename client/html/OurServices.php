@@ -1,3 +1,9 @@
+ <?php
+    // Start session at the beginning
+    session_start();
+    // Check if user is logged in
+    $is_logged_in = isset($_SESSION['user_id']);
+    ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,12 +18,16 @@
     <title>Vitapets Animal Clinic</title>
 </head>
 <body>
-    <?php
-    // Start session at the beginning
-    session_start();
-    // Check if user is logged in
-    $is_logged_in = isset($_SESSION['user_id']);
-    ?>
+    <style>
+        .profile {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            margin-left: 300px; /* Adjusted margin for better alignment */
+            margin-top: 50px;
+            gap: 0px; /* Add spacing between the icon and the arrow */
+        }
+    </style>
     <section class="navbar">
         <div class="navbar-container">
             <div class="brand">
@@ -54,7 +64,7 @@
                     <div class="profile-dropdown" id="profileDropdown">
                         <ul>
                             <li><a href="../html/editProfile.php">Account</a></li>
-                            <li><a href="../html/my-appointments.php">Appointments</a></li>
+                            <li><a href="../html/userappointments.php">Appointments</a></li>
                             <li><a href="../php/logout.php">Logout</a></li>
                         </ul>
                     </div>

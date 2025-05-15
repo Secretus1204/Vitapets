@@ -7,9 +7,27 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../CSS/editProfile.css"> 
+    <link rel="stylesheet" href="../CSS/header.css">
+    <script src="../javascript/header.js" defer></script>
     <title>Vitapets Animal Clinic</title>
 </head>
 <body>
+    <?php
+    // Start session at the beginning
+    session_start();
+    // Check if user is logged in
+    $is_logged_in = isset($_SESSION['user_id']);
+    ?>
+    <style>
+    .profile {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            margin-left: 60px; /* Adjusted margin for better alignment */
+            margin-top: 50px;
+            gap: 0px; /* Add spacing between the icon and the arrow */
+        }
+    </style>
     <section class="navbar">
         <div class="navbar-container">
             <div class="brand">
@@ -36,10 +54,21 @@
                             <li><a href="../html/ContactUs.php">Contact Us</a></li>
                         </ul>
                     </div>
-                    <div class="profile">
-                        <img src="../img/right-arrow.png" alt="" class="arrow">
-                        <img src="../img/profile-user.png" alt="" class="profilepic">
+                    <?php if($is_logged_in): ?>
+                    <!-- Show profile section if logged in -->
+                    <div class="profile" id="profileToggle">
+                        <img src="../img/right-arrow.png" alt="Arrow" class="arrow" id="arrowIcon">
+                        <img src="../img/profile-user.png" alt="Profile" class="profilepic">
                     </div>
+                    <!-- Profile dropdown menu -->
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <ul>
+                            <li><a href="../html/editProfile.php">Account</a></li>
+                            <li><a href="../html/userappointments.php">Appointments</a></li>
+                            <li><a href="../php/logout.php">Logout</a></li>
+                        </ul>
+                    </div>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
@@ -52,10 +81,8 @@
     </section>
 
     <section class="fillout" alt="">
+        <?php if($is_logged_in): ?>
         <div class="fillout-Container">
-            <div class="tagilid">
-                <input type="text" placeholder="Username" class="name">
-            </div>
             <div class="tagilid">
                 <input type="text" placeholder="Email Address" class="name">
                 <input type="text" placeholder="Phone Number" class="name">
@@ -66,10 +93,10 @@
             </div>
         </div>
         <div class="submitbutton">
-        
             <button class="Cancel">Cancel</button>
             <button class="Submit">Save Info</button>
         </div> 
+        <?php endif; ?>
     </section>
     <section class="footer">
         <div class="footer-container">
@@ -122,5 +149,8 @@
             </div>
         </div>
     </section>
+    <script>
+        const isLoggedIn = <?php echo json_encode($is_logged_in); ?>;
+    </script>
 </body>
 </html>

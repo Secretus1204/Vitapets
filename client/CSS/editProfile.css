@@ -139,8 +139,10 @@ body {
 .profile {
     display: flex;
     align-items: center;
-    gap: 10px;
+    cursor: pointer;
+    margin-left: 600px; /* Adjusted margin for better alignment */
     margin-top: 50px;
+    gap: 0px; /* Add spacing between the icon and the arrow */
 }
 
 .arrow {

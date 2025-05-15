@@ -56,7 +56,7 @@
                     <div class="profile-dropdown" id="profileDropdown">
                         <ul>
                             <li><a href="../html/editProfile.php">Account</a></li>
-                            <li><a href="../html/my-appointments.php">Appointments</a></li>
+                            <li><a href="../html/userappointments.php">Appointments</a></li>
                             <li><a href="../php/logout.php">Logout</a></li>
                         </ul>
                     </div>
