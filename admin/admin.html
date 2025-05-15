@@ -7,20 +7,35 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="adminCSS/admin.css">
 </head>
-
+    <style>
+        /* Add to your admin.css */
+    @keyframes fadeInDown {
+        0% {
+            opacity: 0;
+            transform: translateY(-40px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .fade-in-down {
+        animation: fadeInDown 0.8s ease;
+    }
+    </style>
 <body>
     <div class="background-wrapper">
         <img src="adminIMG/companyhome.png" alt="" class="faded">
         <div class="overlay"></div>
     </div>
 
-    <section class="head">
+    <section class="head fade-in-down">
         <div class="logo">
             <div>
                 <img src="adminIMG/Adminlogo.png" alt="">
             </div>
             <div class="admin">
-                <a href="appointment.html"><button class="appointment">Appointment Request</button></a>
+                <a href="appointment.php"><button class="appointment">Appointment Request</button></a>
                 <a href="../admin/customersquery.php"><button class="customers">Customer's Query</button></a>
                 <a href="../client/php/logout.php"><button class="logout">Logout</button></a>       
             </div>
@@ -29,8 +44,8 @@
     <script>
     // Add the fade-in class to the body after the page loads
     document.addEventListener('DOMContentLoaded', function () {
-        document.body.classList.add('fade-in');
-    });
+    document.body.classList.add('fade-in-down');
+});
 </script>
 </body>
 </html>
