@@ -33,11 +33,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'], $_PO
     }
 }
 
+// After status update logic, before fetching appointments
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_appointment'], $_POST['delete_id'])) {
+    $delete_id = filter_var($_POST['delete_id'], FILTER_VALIDATE_INT);
+    if ($delete_id) {
+        $delete_stmt = $conn->prepare("DELETE FROM requestappointment WHERE booked_id = ?");
+        $delete_stmt->bind_param("i", $delete_id);
+        $delete_stmt->execute();
+        $delete_stmt->close();
+        header("Location: appointment.php");
+        exit;
+    }
+}
+
 // Fetch appointment data from the view
+$where = [];
+$params = [];
+$types = '';
+
+if (isset($_GET['today_only']) && $_GET['today_only'] == '1') {
+    $where[] = "SelectedDate = CURDATE()";
+}
+if (!empty($_GET['status_filter'])) {
+    $where[] = "Status = ?";
+    $params[] = $_GET['status_filter'];
+    $types .= 's';
+}
+
 $sql = "SELECT booked_id, client_name, email, phone_number, pet_name, pet_species, PetGender, PetAge, PetColorMarking, PurposeOfAppointment, PreferredTime, SelectedDate, ReasonOfVisit, Status
-        FROM appointment_view
-        ORDER BY booked_id DESC";
-$result = $conn->query($sql);
+        FROM appointment_view";
+if ($where) {
+    $sql .= " WHERE " . implode(' AND ', $where);
+}
+$sql .= " ORDER BY booked_id DESC";
+
+if ($types) {
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param($types, ...$params);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $stmt->close();
+} else {
+    $result = $conn->query($sql);
+}
 
 if (!$result) {
     die("Error fetching appointments: " . $conn->error);
@@ -50,77 +88,11 @@ if (!$result) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vitapets Animal Clinic Admin</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="adminCSS/appointment.css">
 </head>
 <body>
-    <style>
-        .appointment_table {
-            width: 100%;
-            overflow-x: auto;
-        }
-
-        .appointment_table table {
-            width: 100%;
-            min-width: 1200px; /* or whatever fits your columns */
-            border-collapse: collapse;
-        }
-
-        .appointment_table th, .appointment_table td {
-            padding: 8px 12px;
-            text-align: left;
-            white-space: nowrap;
-        }
-
-        @media (max-width: 1200px) {
-            .appointment_table table {
-                min-width: 900px;
-            }
-        }
-        /* Add to your adminCSS/appointment.css */
-        .table-slider-wrapper {
-            position: relative;
-            width: 100%;
-            display: flex;
-            align-items: center;
-        }
-
-        .table-slider {
-            overflow-x: auto;
-            scroll-behavior: smooth;
-            width: 100%;
-        }
-
-        .slider-btn {
-            background: #B8DB0C;
-            border: none;
-            color: #fff;
-            font-size: 2rem;
-            width: 40px;
-            height: 60px;
-            cursor: pointer;
-            z-index: 2;
-            border-radius: 8px;
-            opacity: 0.8;
-            transition: opacity 0.2s;
-        }
-        .slider-btn:hover {
-            opacity: 1;
-        }
-        .slider-btn.left {
-            margin-right: 8px;
-        }
-        .slider-btn.right {
-            margin-left: 8px;
-        }
-        @media (max-width: 600px) {
-            .slider-btn {
-                font-size: 1.3rem;
-                width: 30px;
-                height: 40px;
-            }
-        }
-     </style>
+    
     <section class="head">
         <div class="navbar">
             <div class="brand">
@@ -154,6 +126,24 @@ if (!$result) {
         <div class="appointment_requests">
             <h1>Appointment Request</h1>
         </div>
+         <!-- Filter Form Start -->
+        <form method="GET" class="appointment-filter">
+            <label>
+                <input type="checkbox" name="today_only" value="1" <?php if(isset($_GET['today_only'])) echo 'checked'; ?>>
+                Show only today's appointments
+            </label>
+            <label>
+                Status:
+                <select name="status_filter">
+                    <option value="">All</option>
+                    <option value="Pending" <?php if(isset($_GET['status_filter']) && $_GET['status_filter']=='Pending') echo 'selected'; ?>>Pending</option>
+                    <option value="Done" <?php if(isset($_GET['status_filter']) && $_GET['status_filter']=='Done') echo 'selected'; ?>>Done</option>
+                    <option value="Cancelled" <?php if(isset($_GET['status_filter']) && $_GET['status_filter']=='Cancelled') echo 'selected'; ?>>Cancelled</option>
+                </select>
+            </label>
+            <button type="submit">Filter</button>
+        </form>
+        <!-- Filter Form End -->
     </section>
    <section class="appointment_table">
     <div class="table-slider-wrapper">
@@ -206,14 +196,18 @@ if (!$result) {
                                         </span>
                                     </td>
                                     <td>
-                                        <form method="POST">
+                                        <form method="POST" style="display:inline;">
                                             <input type="hidden" name="booked_id" value="<?php echo $row['booked_id']; ?>">
                                             <select name="status">
                                                 <option value="Pending" <?php echo ($row['Status'] == 'Pending') ? 'selected' : ''; ?>>Pending</option>
                                                 <option value="Done" <?php echo ($row['Status'] == 'Done') ? 'selected' : ''; ?>>Done</option>
                                                 <option value="Cancelled" <?php echo ($row['Status'] == 'Cancelled') ? 'selected' : ''; ?>>Cancelled</option>
                                             </select>
-                                            <button type="submit" name="update_status">Update</button>
+                                            <button class="updatebtn" type="submit" name="update_status">Update</button>
+                                        </form>
+                                        <form method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this appointment?');">
+                                            <input type="hidden" name="delete_id" value="<?php echo $row['booked_id']; ?>">
+                                            <button class="deletebtn" type="submit" name="delete_appointment" style="background:#e74c3c;color:#fff;border:none;border-radius:5px;padding:5px 10px;margin-left:5px;">Delete</button>
                                         </form>
                                     </td>
                                 </tr>

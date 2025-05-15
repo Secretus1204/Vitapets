@@ -405,3 +405,181 @@ th, td {
     margin-left: 20px;
     margin-right: 81px;
 }
+  .msg-filter {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            justify-content: flex-start;
+            margin: 10px 0;
+            margin-left: 1390px;
+            margin-top: -30px;
+            padding-left: 20px; /* Add this line for left spacing */
+        }
+        .table-slider-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .table-slider {
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            width: 100%;
+        }
+
+        .slider-btn {
+            background: #B8DB0C;
+            border: none;
+            color: #fff;
+            font-size: 2rem;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            z-index: 2;
+            border-radius: 8px;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+        .slider-btn:hover {
+            opacity: 1;
+        }
+        .slider-btn.left {
+            margin-right: 8px;
+        }
+        .slider-btn.right {
+            margin-left: 8px;
+        }
+        @media (max-width: 600px) {
+            .slider-btn {
+                font-size: 1.3rem;
+                width: 30px;
+                height: 40px;
+            }
+        }
+        .view-reason-btn{
+            font-family: 'Poppins', sans-serif; 
+            width: 50px;
+            height: 25px;
+            border-radius: 5px;
+            border: none;
+            font-weight: bold;
+            box-shadow: 0px -4px 0px 0px rgba(0, 0, 0, 0.35) inset;
+            background-color:#B8DB0C;
+            color: #ffffff;
+        }
+        .view-reason-btn:hover {
+            transform: scale(1.05);
+        }
+        .updatebtn {
+            font-family: 'Poppins', sans-serif; 
+            width: 75px;
+            height: 25px;
+            border-radius: 5px;
+            border: none;
+            font-weight: bold;
+            box-shadow: 0px -4px 0px 0px rgba(0, 0, 0, 0.35) inset;
+            background-color:#82F0EB;
+            color: #ffffff;
+        }
+        .updatebtn:hover {
+            transform: scale(1.05);
+        }
+        .deletebtn {
+            background-color: #e74c3c;
+            font-family: 'Poppins', sans-serif; 
+            width: 75px;
+            height: 25px;
+            border-radius: 5px;
+            border: none;
+            font-weight: bold;
+            box-shadow: 0px -4px 0px 0px rgba(0, 0, 0, 0.35) inset;
+            color: #ffffff;
+        }
+        .deletebtn:hover {
+            transform: scale(1.05);
+        }
+        /* Status Indicator Styles */
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            color: #fff;
+            text-transform: capitalize;
+            white-space: nowrap;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Specific Status Styles */
+        .status-indicator.unread {
+            background-color: #f39c12; /* Orange for Unread */
+            color: #fff;
+        }
+
+        .status-indicator.read {
+            background-color: #3498db; /* Blue for Read */
+            color: #fff;
+        }
+
+        .status-indicator.replied {
+            background-color: #2ecc71; /* Green for Processed */
+            color: #fff;
+        }
+
+        /* Add hover effect for better interactivity */
+        .status-indicator:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+            transition: all 0.2s ease-in-out;
+        }
+        .reasonOfVisit {
+            width: 100%; 
+            height: 280px;
+            background: #ffffff;
+            overflow-x: hidden;
+            overflow-y: hidden; 
+            padding-top: 0;  
+            padding-bottom: 0;
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            margin-bottom: 60px;
+        }
+
+        .reason-box {
+            width: 80%;
+            max-width: 900px;
+            text-align: center;
+        }
+        #msg {
+            width: 100%;
+            height: 275px;
+            padding: 15px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            resize: none;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            opacity: 0.7;
+        }
+         .customer_table tr:nth-child(odd) {
+            background-color: #f2f2f2; /* Light gray */
+        }
+        .customer_table tr:nth-child(even) {
+            background-color: #fff; /* White */
+        }
+        .customer_table th {
+            background-color: #F182E8;
+            color: #fff;
+        }
+        @media (max-width: 1200px) {
+            .appointment_table table {
+                min-width: 900px;
+            }
+        }

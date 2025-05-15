@@ -174,18 +174,6 @@ th, td {
     text-align: center;
 }
 
-#visitReason {
-    width: 100%;
-    height: 275px;
-    padding: 15px;
-    font-size: 16px;
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    resize: none;
-    background-color: #A9A9A9;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    opacity: 0.7;
-}
 
 .footer{
     position: relative;
@@ -404,3 +392,163 @@ th, td {
     margin-left: 20px;
     margin-right: 81px;
 }
+
+        .appointment_table {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .appointment_table table {
+            width: 100%;
+            min-width: 1200px; /* or whatever fits your columns */
+            border-collapse: collapse;
+        }
+
+        .appointment_table th, .appointment_table td {
+            font-family: 'Poppins', sans-serif;
+            padding: 8px 12px;
+            text-align: left;
+            white-space: nowrap;
+        }
+       .appointment-filter {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            justify-content: flex-start;
+            margin: 10px 0;
+            margin-left: 1380px;
+            margin-top: -25px;
+            padding-left: 20px; /* Add this line for left spacing */
+        }
+        .appointment_table tr:nth-child(odd) {
+            background-color: #f2f2f2; /* Light gray */
+        }
+        .appointment_table tr:nth-child(even) {
+            background-color: #fff; /* White */
+        }
+        .appointment_table th {
+            background-color: #F182E8;
+            color: #fff;
+        }
+        @media (max-width: 1200px) {
+            .appointment_table table {
+                min-width: 900px;
+            }
+        }
+        /* Add to your adminCSS/appointment.css */
+        .table-slider-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .table-slider {
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            width: 100%;
+        }
+        #visitReason {
+            width: 100%;
+            height: 275px;
+            padding: 15px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            resize: none;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            opacity: 0.7;
+        }
+
+        .slider-btn {
+            background: #B8DB0C;
+            border: none;
+            color: #fff;
+            font-size: 2rem;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            z-index: 2;
+            border-radius: 8px;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+        .slider-btn:hover {
+            opacity: 1;
+        }
+        .slider-btn.left {
+            margin-right: 8px;
+        }
+        .slider-btn.right {
+            margin-left: 8px;
+        }
+        @media (max-width: 600px) {
+            .slider-btn {
+                font-size: 1.3rem;
+                width: 30px;
+                height: 40px;
+            }
+        }
+        .status-indicator {
+            display: inline-block;
+            padding: 5px 16px;  
+            border-radius: 20px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-align: center;
+            min-width: 60px;
+            margin: 2px 0;
+        }
+        .status-indicator.done {
+            background: #14BA6D; /* green */
+        }
+        .status-indicator.pending {
+            background: #ff9800; /* Dark orange */
+        }
+        .status-indicator.cancelled {
+            background: #e74c3c; /* red */
+        }
+        .view-reason-btn{
+            font-family: 'Poppins', sans-serif; 
+            width: 50px;
+            height: 25px;
+            border-radius: 5px;
+            border: none;
+            font-weight: bold;
+            box-shadow: 0px -4px 0px 0px rgba(0, 0, 0, 0.35) inset;
+            background-color:#B8DB0C;
+            color: #ffffff;
+        }
+        .view-reason-btn:hover {
+            transform: scale(1.05);
+        }
+        .updatebtn {
+            font-family: 'Poppins', sans-serif; 
+            width: 75px;
+            height: 25px;
+            border-radius: 5px;
+            border: none;
+            font-weight: bold;
+            box-shadow: 0px -4px 0px 0px rgba(0, 0, 0, 0.35) inset;
+            background-color:#82F0EB;
+            color: #ffffff;
+        }
+        .updatebtn:hover {
+            transform: scale(1.05);
+        }
+        .deletebtn {
+            background-color: #e74c3c;
+            font-family: 'Poppins', sans-serif; 
+            width: 75px;
+            height: 25px;
+            border-radius: 5px;
+            border: none;
+            font-weight: bold;
+            box-shadow: 0px -4px 0px 0px rgba(0, 0, 0, 0.35) inset;
+            color: #ffffff;
+        }
+        .deletebtn:hover {
+            transform: scale(1.05);
+        }

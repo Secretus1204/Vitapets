@@ -22,7 +22,7 @@ html, body {
 
 .logo img {
     flex-shrink: 0;
-    aspect-ratio: 255.61/192.00;
+    aspect-ratio: 255.61/152.00;
 }
 .logo h1, .logo h2 {
     margin: 5px 0; 
