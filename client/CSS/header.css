@@ -41,7 +41,7 @@
 .profile-dropdown {
     position: absolute;
     top: 180px; /* Adjust dropdown position */
-    left: 1500px; /* Align dropdown with the profile icon */
+    left: 1375px; /* Align dropdown with the profile icon */
     background: rgba(169, 169, 169, 0.6); /* Gray with 60% opacity */
     border-radius: 10px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);

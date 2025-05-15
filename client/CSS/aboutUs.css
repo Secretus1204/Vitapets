@@ -51,7 +51,6 @@ body {
 .brand h1 {
     align-self: flex-start;
     margin-top: 50px;
-    margin-right: 100px;
     font-family: 'Poppins', sans-serif;
     font-weight: 900;
 }
@@ -83,18 +82,20 @@ body {
     margin-bottom: 0;
     margin-top: 50px;
     gap: 10px;
-    width: auto;
+    font-weight: bold;
 }
 .navButtons ul {
     display: flex;
     list-style: none;
     text-decoration: none;
+    white-space: nowrap;
     padding: 0;
 }
 
 .navButtons ul li {
     display: inline-block;
     margin-right: 50px;
+    white-space: nowrap;
 }
 
 .navButtons ul li a {
@@ -109,8 +110,12 @@ body {
     font-family: sans-serif;
     transition: color 0.4s ease, transform 0.4s ease;
     z-index: 1;
+    white-space: nowrap;
+    
 }
-
+.buttons {
+    margin-top: 40px;
+}
 .contact-info {
     display: flex;
     gap: 40px;
@@ -140,31 +145,11 @@ body {
     color: #B8DB0C;
     font-size: 30px;
 }
-
 .profile {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-top: 80px;
-    position: absolute;
-    margin-left: 150px;
-}
-
-.profile_container {
-    position: relative;
-}
-
-.profile-dropdown {
-    position: absolute;
-    top: 100%; /* Place below the profile icon */
-    right: 0;
-    z-index: 1000; /* Make sure it's above other elements */
-    background: #fff; /* Or your desired background */
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    display: none; /* Or block, depending on JS toggle */
-}
-.profile-dropdown.active {
-    display: block;
+    margin-top: 50px;
 }
 .arrow {
     width: 24px;
