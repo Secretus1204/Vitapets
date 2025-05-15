@@ -111,7 +111,23 @@ body {
     transition: color 0.4s ease, transform 0.4s ease;
     z-index: 1;
     white-space: nowrap;
-    
+}
+.navButtons ul li a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: black;
+    transition: width 0.3s ease, left 0.3s ease;
+}
+.navButtons ul li a:hover::after {
+    width: 100%;
+    left: 0;
+}
+.about-link:hover::after {
+    background-color: #FFBE28;
 }
 .buttons {
     margin-top: 40px;
@@ -185,7 +201,7 @@ body {
 }
 .about_us p {
     margin-top: 0;
-    font-size: 17px;
+    font-size: 20px;
     color: #000;
 }
 .Services{
@@ -799,7 +815,6 @@ hr{
     line-height: normal;
     text-decoration: none;
     margin: 5px 0;
-    pointer-events: none;
 }
 
 .foooter-line{

@@ -36,12 +36,12 @@
                     </div>
                 </div>
                 <div class="nav-row">
-                    <div class="navButtons">
+                   <div class="navButtons">
                         <ul>
-                            <li><a href="../html/mainpage.php">Home</a></li>
-                            <li><a href="../html/OurServices.php">Services</a></li>
-                            <li><a href="../html/aboutUs.php" style="color:#FFBE28;" >About Us</a></li>
-                            <li><a href="../html/ContactUs.php">Contact Us</a></li>
+                            <li><a href="../html/mainpage.php" class="home-link">Home</a></li>
+                            <li><a href="../html/OurServices.php" class="services-link">Services</a></li>
+                            <li><a href="../html/aboutUs.php" class="about-link" style="color:#FFBE28;">About Us</a></li>
+                            <li><a href="../html/ContactUs.php" class="contact-link">Contact Us</a></li>
                         </ul>
                     </div>
                    <?php if($is_logged_in): ?>

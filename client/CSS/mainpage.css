@@ -57,47 +57,20 @@ body {
     transition: color 0.4s ease, transform 0.4s ease;
     z-index: 1;
   }
-  
-  .navbar ul li a::before {
-    content: '';
+.navbar ul li a::after {
+    content: "";
     position: absolute;
-    top: 0;
-    left: 0;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: #fff;
+    transition: width 0.3s ease, left 0.3s ease;
+}
+.navbar ul li a:hover::after {
     width: 100%;
-    height: 100%;
-    transform: scaleY(2);
-    opacity: 0;
-    transition: 0.3s;
-  }
-  
-  .navbar ul li a::after {
-    content: '';
-    position: absolute;
-    top: 2px;
     left: 0;
-    width: 100%;
-    height: 100%;
-    transform: scale(0);
-    opacity: 0;
-    transition: 0.3s;
-    z-index: -1;
-  }
-  
-  .navbar ul li a:hover {
-    color: rgb(255, 255, 255); /* Change only the text color */
-    transform: scale(1.2); /* Optional small zoom-in */
-  }
-  
-  .navbar ul li a:hover::before {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-  
-  .navbar ul li a:hover::after {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-  
+}
 .buttons {
     margin-left: 26px;
     display: flex; 
@@ -1086,7 +1059,6 @@ body {
     line-height: normal;
     text-decoration: none;
     margin: 5px 0;
-    pointer-events: none;
 }
 
 .foooter-line{
