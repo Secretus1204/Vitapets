@@ -222,7 +222,7 @@ th, td {
     font-weight: 400;
     line-height: normal;
     margin-top: 0;
-    margin-bottom: 20px;
+    margin-bottom: 0;
 }
 
 .footer-cp{
@@ -232,7 +232,7 @@ th, td {
     font-style: normal;
     font-weight: 400;
     line-height: normal;
-    margin-bottom: 35px;
+    margin-bottom: 30px;
 }
 
 .footer-fb {
@@ -281,7 +281,6 @@ th, td {
     line-height: normal;
     text-decoration: none;
     margin: 5px 0;
-    pointer-events: none;
 }
 
 .footer-services{
@@ -342,10 +341,6 @@ th, td {
     text-decoration: none;
     margin: 5px 0;
     pointer-events: none;
-}
-.footer-container .logo{
-    margin-right: 50px;
-
 }
 
 .foooter-line{

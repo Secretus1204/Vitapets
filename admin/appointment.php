@@ -250,10 +250,8 @@ if (!$result) {
                 <h1>Quick Links</h1>
                 <ul>
                     <li><a href="#">Home</a></li>
-                    <li><a href="#">Our Services</a></li>
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="#">Contact Us</a></li>
-                    <li><a href="#">Book Schedule</a></li>
+                    <li><a href="appointment.php">Appointment Request</a></li>
+                    <li><a href="customersquery.php">Customer's Query</a></li>
                 </ul>
             </div>
             <div class="footer-services">
@@ -284,7 +282,7 @@ if (!$result) {
 
             </div>
         </div>
-    </section>
+    </section>  
     <script>
         document.addEventListener('DOMContentLoaded', function() {
         const reasonTextarea = document.getElementById('visitReason');
