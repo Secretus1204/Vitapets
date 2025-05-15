@@ -463,14 +463,14 @@ hr{
     aspect-ratio: 22.53/22.53;
 }
 
-.pink2{
+.pink{
     margin-bottom: 64.47px;
-
 }
 
 .green{
     margin-bottom: 28.47px;
 }
+
 
 .footer-details{
     width: 250.188px;
@@ -547,7 +547,6 @@ hr{
     line-height: normal;
     text-decoration: none;
     margin: 5px 0;
-    pointer-events: none;
 }
 
 .footer-services{
@@ -584,7 +583,6 @@ hr{
     line-height: normal;
     text-decoration: none;
     margin: 5px 0;
-    pointer-events: none;
 }
 
 .footer-services2{

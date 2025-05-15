@@ -652,9 +652,8 @@ select {
     aspect-ratio: 22.53/22.53;
 }
 
-.pink2{
+.pink{
     margin-bottom: 64.47px;
-
 }
 
 .green{
@@ -736,7 +735,6 @@ select {
     line-height: normal;
     text-decoration: none;
     margin: 5px 0;
-    pointer-events: none;
 }
 
 .footer-services{
@@ -773,7 +771,6 @@ select {
     line-height: normal;
     text-decoration: none;
     margin: 5px 0;
-    pointer-events: none;
 }
 
 .footer-services2{

@@ -197,10 +197,10 @@
                 <h1>Quick Links</h1>
                 <ul>
                     <li><a href="../html/mainpage.php">Home</a></li>
-                    <li><a href="../html/Our Services.php">Our Services</a></li>
+                    <li><a href="../html/OurServices.php">Our Services</a></li>
                     <li><a href="../html/aboutUs.php">About Us</a></li>
-                    <li><a href="../html/Contact Us.php">Contact Us</a></li>
-                    <li><a href="../html/Book Schedule.php">Book Schedule</a></li>
+                    <li><a href="../html/ContactUs.php">Contact Us</a></li>
+                    <li><a href="../html/BookSchedule.php">Book Schedule</a></li>
                 </ul>
             </div>
             <div class="footer-services">

@@ -495,7 +495,7 @@ body {
     aspect-ratio: 22.53/22.53;
 }
 
-.pink2{
+.pink{
     margin-bottom: 64.47px;
 }
 
@@ -578,7 +578,6 @@ body {
     line-height: normal;
     text-decoration: none;
     margin: 5px 0;
-    pointer-events: none;
 }
 
 .footer-services{
@@ -615,7 +614,6 @@ body {
     line-height: normal;
     text-decoration: none;
     margin: 5px 0;
-    pointer-events: none;
 }
 
 .footer-services2{

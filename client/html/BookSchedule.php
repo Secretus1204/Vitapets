@@ -267,11 +267,11 @@
             <div class="footer-quicklinks">
                 <h1>Quick Links</h1>
                 <ul>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">Our Services</a></li>
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="#">Contact Us</a></li>
-                    <li><a href="#">Book Schedule</a></li>
+                    <li><a href="../html/mainpage.php">Home</a></li>
+                    <li><a href="../html/OurServices.php">Our Services</a></li>
+                    <li><a href="../html/aboutUs.php">About Us</a></li>
+                    <li><a href="../html/ContactUs.php">Contact Us</a></li>
+                    <li><a href="../html/BookSchedule.php">Book Schedule</a></li>
                 </ul>
             </div>
             <div class="footer-services">
