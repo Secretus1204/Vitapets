@@ -108,7 +108,20 @@ body {
     transition: color 0.4s ease, transform 0.4s ease;
     z-index: 1;
     white-space: nowrap;
-    
+}
+.navButtons ul li a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: black;
+    transition: width 0.3s ease, left 0.3s ease;
+}
+.navButtons ul li a:hover::after {
+    width: 100%;
+    left: 0;
 }
 .buttons {
     margin-top: 40px;
@@ -652,7 +665,7 @@ select {
     aspect-ratio: 22.53/22.53;
 }
 
-.pink{
+.pink2{
     margin-bottom: 64.47px;
 }
 
@@ -793,7 +806,6 @@ select {
     line-height: normal;
     text-decoration: none;
     margin: 5px 0;
-    pointer-events: none;
 }
 
 .foooter-line{
@@ -828,7 +840,7 @@ select {
 
 .isbogens{
     margin-top: 0;
-    margin-right: 811px;
+    margin-right: 43.75rem;
 }
 
 .copyright-container img{
@@ -838,7 +850,5 @@ select {
 
 .fb{
     margin-left: 20px;
-    margin-right: 81px;
+    margin-right: 4.063rem;
 }
-
-
