@@ -118,7 +118,7 @@ if (!$result) {
                 <div class="navButtons">
                     <ul>
                         <li><a href="admin.html">Home</a></li>
-                        <li><a href="appointment.html">Appointment Request</a></li>
+                        <li><a href="appointment.php">Appointment Request</a></li>
                         <li><a href="#" style="color:#B8DB0C;">Customer's Query</a></li>
                         <li><a href="../client/php/logout.php">Logout</a></li>
                     </ul>
