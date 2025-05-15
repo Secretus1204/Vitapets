@@ -125,7 +125,7 @@ input[type="password"] {
 }
 
 /* Media Query for phone-sized screens */
-@media (max-width: 480px) {
+@media (max-width: 482px) {
   .main-container {
     margin-top: 10px; /* Reduce top margin for smaller screens */
     max-width: 95%; /* Adjust width for smaller screens */

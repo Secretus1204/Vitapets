@@ -358,7 +358,10 @@ body {
 .facebook a{
     text-decoration: none;
     list-style: none;
+     color: inherit !important;
+    text-decoration: none !important;
 }
+
 .ContactDetails .icon {
     width: 30px;
     height: auto;

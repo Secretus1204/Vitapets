@@ -7,10 +7,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../CSS/BookSchedule.css"> 
+    <link rel="stylesheet" href="../CSS/header.css">
+    <script src="../javascript/header.js" defer></script>
+    <script src="../javascript/bookschedule.js" defer></script>
     <title>Vitapets Animal Clinic</title>
 </head>
 
 <body>
+        <?php
+        // Start session at the beginning
+        session_start();
+        // Check if user is logged in
+        $is_logged_in = isset($_SESSION['user_id']);
+        ?>
     <section class="navbar">
         <div class="navbar-container">
             <div class="brand">
@@ -37,10 +46,31 @@
                             <li><a href="../html/ContactUs.php">Contact Us</a></li>
                         </ul>
                     </div>
-                    <div class="profile">
-                        <img src="../img/right-arrow.png" alt="" class="arrow">
-                        <img src="../img/profile-user.png" alt="" class="profilepic">
+                    <?php if($is_logged_in): ?>
+                    <!-- Show profile section if logged in -->
+                    <div class="profile" id="profileToggle">
+                        <img src="../img/right-arrow.png" alt="Arrow" class="arrow" id="arrowIcon">
+                        <img src="../img/profile-user.png" alalt="Profile" class="profilepic">
                     </div>
+                    <!-- Profile dropdown menu -->
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <ul>
+                            <li><a href="../html/editProfile.php">Account</a></li>
+                            <li><a href="../html/my-appointments.php">Appointments</a></li>
+                            <li><a href="../php/logout.php">Logout</a></li>
+                        </ul>
+                    </div>
+                    <?php else: ?>
+                    <!-- Show signup/login buttons if not logged in -->
+                    <div class="buttons">
+                        <a href="../html/register.php">
+                        <button class="signup">Sign Up</button>
+                        </a>
+                        <a href="../html/login.php">
+                        <button class="login">Log In</button>
+                        </a>
+                    </div>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
@@ -51,9 +81,25 @@
             <h1>Book Schedule</h1>
         </div>
     </section>
-
     <section class="fillout">
-        
+       <?php if (isset($_GET['success'])): ?>
+        <div id="popup-success" class="popup-container">
+            <div class="popup-content success">
+                <div class="checkmark">&#10004;</div>
+                <p>Booking submitted successfully!</p>
+            </div>
+        </div>
+        <?php endif; ?>
+
+        <?php if (isset($_GET['error']) && $_GET['error'] === 'login'): ?>
+        <div id="popup-error" class="popup-container">
+            <div class="popup-content error">
+                <div class="crossmark">&#10006;</div>
+                <p>You need to log in first.</p>
+            </div>
+        </div>
+        <?php endif; ?>
+      <form action="../php/book_schedule_handler.php" method="POST">
         <div class="fillout-Container">
 
             <div class="fillout-storya">
@@ -62,28 +108,28 @@
             </div>
             <div class="fillout_contents">
                 <div class="FirstQ">
-                    <p>How many Pets?</p>
-                    <input type="number" placeholder="" class="number">
-                    <button class="addinput">Add Input</button>
+                    <p>How many Pets? (If one only, leave blank)</p>
+                    <input type="number" placeholder="" class="number" name="num_pets" min="1">
+                    <button class="addinput" type="button">Add Input</button>
                 </div>
                 <div class="SecondQ">
                     <div class="lastname"> 
                         <p class="lahiernss">Last Name</p>
-                        <input type="text" placeholder="" class="name">
+                        <input type="text" placeholder="" class="name" name="last_name" required>
                     </div>
                     <div class="firstname"> 
                         <p class="lahiernss">First Name</p>
-                        <input type="text" placeholder="" class="name">
+                        <input type="text" placeholder="" class="name" name="first_name" required>
                     </div>
                 </div>
                 <div class="ThirdQ">
                     <div class="petsname"> 
                         <p class="lahiernss">Pet's Name</p>
-                        <input type="text" placeholder=" " class="name">
+                        <input type="text" placeholder=" " class="name" name="pet_name" required>
                     </div>
                     <div class="species"> 
-                        <p class="lahiernss">Species</p>
-                        <select id="species" name="species">
+                        <p class="lahiernss">Pet's Species</p>
+                        <select id="species" name="species" required>
                         <option value="dog">Dog</option>
                         <option value="cat">Cat</option>
                         <option value="bird">Bird</option>
@@ -96,63 +142,32 @@
                     </div>
                     <div class="gender">
                         <p class="lahiernss">Pet's Gender</p>
-                        <input type="text" placeholder="" class="name">
+                        <select class="name" name="pet_gender" required>
+                            <option value="" disabled selected>Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
                     </div>
                 </div>
                 <div class="FourthQ">
                     <div class="age"> 
                         <p class="lahiernss">Pet's Age</p>
-                        <input type="text" placeholder="" class="name">
+                        <input type="text" placeholder="" class="name" name="pet_age" required>
                     </div>
                     <div class="bday"> 
                         <p class="lahiernss">Pet's Birth Date</p>
-                        <input type="text" placeholder="" class="name">
+                        <input type="date" placeholder="" class="name" name="pet_birthdate">
                     </div>
                     <div class="marking"> 
                         <p class="lahiernss">Pet's Color Marking</p>
-                        <input type="text" placeholder="" class="name">
+                        <input type="text" placeholder="" class="name" name="pet_color">
                     </div>
                 </div>
+                <div id="petsFields"></div>
                 <div class="FifthQ">
                     <div class="porpose"> 
                         <p class="lahiernss">Purpose of Appointment</p>
-                        <input type="text" placeholder="" class="name">
-                    </div>
-                    <div class="preferred"> 
-                        <p class="lahiernss">Preferred Time</p>
-                        <select id="preferred" placeholder=" " name="preferred">
-                            <option value="7AM-8AM">7AM-8AM</option>
-                            <option value="8AM-9AM">8AM-9AM</option>
-                            <option value="9AM-10AM">9AM-10AM</option>
-                            <option value="10AM-11AM">10AM-11AM</option>
-                            <option value="11AM-12PM">11AM-12PM</option>
-                            <option value="12PM-1PM">12PM-1PM</option>
-                            <option value="1PM-2PM">1PM-2PM</option>
-                            <option value="2PM-3PM">2PM-3PM</option>
-                            <option value="3PM-4PM">3PM-4PM</option>
-                            <option value="4PM-5PM">4PM-5PM</option>
-                            <option value="5PM-6PM">5PM-6PM</option>
-                            <option value="6PM-7PM">6PM-7PM</option>
-                        </select>
-                    </div>
-                    <div class="date"> 
-                        <p class="lahiernss">Select Date</p>
-                        <input type="date" class="date" placeholder="Date">
-                    </div>
-                </div>
-                <div class="SixthQ"> 
-                    <div class="address"> 
-                        <p class="lahierns2">Email Address</p>
-                        <input type="text" placeholder="" class="name">
-                    </div>
-                    <div class="phone">
-                        <p>Phone Number</p>
-                        <input type="text" placeholder="" class="name">
-                    </div>
-                </div>
-                <div class="details"> 
-                    <p>What is your reason for your visit? (optional)</p>
-                    <select id="appointments" name="appointment">
+                    <select id="appointments" name="appointment" required>
                         <option value="vaccinations">Vaccinations</option>
                         <option value="desexing procedures">Desexing procedures</option>
                         <option value="grooming">Grooming</option>
@@ -162,10 +177,48 @@
                         <option value="cataract surgery">Cataract Surgery</option>
                         <option value="dental care">Dental Care</option>
                         <option value="other">Other</option>
-                    </select>`
+                    </select>
+                    </div>
+                    <div class="preferred"> 
+                        <p class="lahiernss">Preferred Time</p>
+                    <select class="name" name="preferred_time" required>
+                        <option value="7:00am - 8:00am">7:00am - 8:00am</option>
+                        <option value="8:00am - 9:00am">8:00am - 9:00am</option>
+                        <option value="9:00am - 10:00am">9:00am - 10:00am</option>
+                        <option value="10:00am - 11:00am">10:00am - 11:00am</option>
+                        <option value="11:00am - 12:00pm">11:00am - 12:00pm</option>
+                        <option value="12:00pm - 1:00pm">12:00pm - 1:00pm</option>
+                        <option value="1:00pm - 2:00pm">1:00pm - 2:00pm</option>
+                        <option value="2:00pm - 3:00pm">2:00pm - 3:00pm</option>
+                        <option value="3:00pm - 4:00pm">3:00pm - 4:00pm</option>
+                        <option value="4:00pm - 5:00pm">4:00pm - 5:00pm</option>
+                        <option value="5:00pm - 6:00pm">5:00pm - 6:00pm</option>
+                        <option value="6:00pm - 7:00pm">6:00pm - 7:00pm</option>            
+                    </select>
+                    </div>
+                    <div class="date"> 
+                        <p class="lahiernss">Select Date</p>
+                        <input type="date" class="date" placeholder="Date" name="appointment_date" required>
+                    </div>
+                </div>
+                <div class="SixthQ"> 
+                    <div class="address"> 
+                        <p class="lahierns2">Email Address</p>
+                        <input type="email" placeholder="" class="name" name="email" required>
+                    </div>
+                    <div class="phone">
+                        <p>Phone Number</p>
+                        <input type="text" placeholder="" class="name" name="phone" required>
+                    </div>
+                </div>
+                <div class="details"> 
+                    <p>What is your reason for your visit? (optional)</p>
+                    <textarea class="textarea" id="" name="reason"></textarea>
                 </div>
             </div>
-            <div class="submiters"><button class="submit">Submit Info</button></div>
+            <div class="submiters"><button class="submit" type="submit">Submit Info</button></div>
+         </div>
+        </form>
     </section>
 
     <section class="ContactUS"><img src="../img/logobgremove 2.png" alt="" class="faded3">
@@ -250,5 +303,8 @@
             </div>
         </div>
     </section>
+    <script>
+        const isLoggedIn = <?php echo json_encode($is_logged_in); ?>;
+    </script>
 </body>
 </html>
