@@ -33,52 +33,5 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Contact form handling
-    const contactForm = document.getElementById('contactForm');
-    const popupMessage = document.getElementById('popupMessage');
-    const popupText = document.getElementById('popupText');
-    const closePopup = document.getElementById('closePopup');
-
-    if (contactForm) {
-        contactForm.addEventListener('submit', function (e) {
-            e.preventDefault(); // Prevent form submission
-
-            if (typeof isLoggedIn !== 'undefined' && !isLoggedIn) {
-                // Show error popup if not logged in
-                popupText.textContent = 'You need to log in or create an account to send a message.';
-                popupMessage.classList.remove('hidden');
-                return; // Stop form processing
-            }
-
-            // User is logged in, process the form
-            const formData = new FormData(contactForm);
-
-            fetch('../php/quickmessage_handler.php', {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.status === 'success') {
-                    popupText.textContent = 'Thank you! Your message has been submitted successfully.';
-                } else {
-                    popupText.textContent = data.message || 'There was an error submitting your message. Please try again.';
-                }
-                popupMessage.classList.remove('hidden');
-                contactForm.reset(); // Clear form fields
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                popupText.textContent = 'There was an error submitting your message. Please try again.';
-                popupMessage.classList.remove('hidden');
-            });
-        });
-    }
-
-    // Close the popup when the close button is clicked
-    if (closePopup) {
-        closePopup.addEventListener('click', function () {
-            popupMessage.classList.add('hidden');
-        });
-    }
+  
 });

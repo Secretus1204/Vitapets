@@ -2,6 +2,7 @@
     display: flex;
     align-items: center;
     cursor: pointer;
+    margin-left: 300px; /* Adjusted margin for better alignment */
     gap: 0px; /* Add spacing between the icon and the arrow */
 }
 
@@ -41,7 +42,7 @@
 .profile-dropdown {
     position: absolute;
     top: 180px; /* Adjust dropdown position */
-    left: 1375px; /* Align dropdown with the profile icon */
+    left: 1575px; /* Align dropdown with the profile icon */
     background: rgba(169, 169, 169, 0.6); /* Gray with 60% opacity */
     border-radius: 10px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);

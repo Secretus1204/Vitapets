@@ -1,41 +1,29 @@
 <?php
+session_start();
+
 // Database connection parameters
 $host = "localhost";
-$username = "root"; // Change to your database username
-$password = ""; // Change to your database password
+$username = "root";
+$password = "";
 $database = "vitapetsanimalclinic";
-header('Content-Type: application/json'); // Set response type to JSON
 
 // Create connection
 $conn = new mysqli($host, $username, $password, $database);
 
-// Check connection
 if ($conn->connect_error) {
-    echo json_encode(["status" => "error", "message" => "Database connection failed: " . $conn->connect_error]);
+    // Redirect to error page or show error
+    header("Location: ../html/mainpage.php?error=db");
     exit;
 }
 
-// Process form submission
+// Only allow logged-in users
+if (!isset($_SESSION['user_id'], $_SESSION['email'])) {
+    header("Location: ../html/mainpage.php?error=login");
+    exit;
+}
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $email = $conn->real_escape_string($_POST['email']);
-
-    // Check if the user exists in the database
-    $userCheckQuery = $conn->prepare("SELECT id FROM users WHERE email = ?");
-    $userCheckQuery->bind_param("s", $email);
-    $userCheckQuery->execute();
-    $userCheckQuery->store_result();
-
-    if ($userCheckQuery->num_rows === 0) {
-        // User does not exist
-        echo json_encode(["status" => "error", "message" => "You need to log in or create an account to send a message."]);
-        $userCheckQuery->close();
-        $conn->close();
-        exit;
-    }
-
-    $userCheckQuery->close();
-
-    // Proceed with saving the message
+    $email = $_SESSION['email'];
     $first_name = $conn->real_escape_string($_POST['first_name']);
     $last_name = $conn->real_escape_string($_POST['last_name']);
     $phone_number = $conn->real_escape_string($_POST['phone_number']);
@@ -45,17 +33,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmt = $conn->prepare("INSERT INTO quick_message (first_name, last_name, email, phone_number, pet_name, message) VALUES (?, ?, ?, ?, ?, ?)");
     $stmt->bind_param("ssssss", $first_name, $last_name, $email, $phone_number, $pet_name, $message);
 
-
     if ($stmt->execute()) {
-        echo json_encode(["status" => "success", "message" => "Message submitted successfully"]);
+        header("Location: ../html/mainpage.php?success=1");
     } else {
-        echo json_encode(["status" => "error", "message" => "Error saving message: " . $conn->error]);
+        header("Location: ../html/mainpage.php?error=save");
     }
-
     $stmt->close();
     $conn->close();
+    exit;
 } else {
-    echo json_encode(["status" => "error", "message" => "Invalid request method"]);
+    header("Location: ../html/mainpage.php?error=method");
+    exit;
 }
-   
 ?>

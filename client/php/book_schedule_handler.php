@@ -10,11 +10,13 @@ if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 
-// Get client_id from session or form (adjust as needed)
+session_start(); 
 if (!isset($_SESSION['user_id'])) {
+    // Redirect or error for not logged in
     header("Location: ../html/BookSchedule.php?error=login");
     exit;
 }
+$client_id = $_SESSION['user_id'];
 
 // Get main pet (Pet 1) data
 $pets = [];

@@ -20,23 +20,24 @@ const firebaseConfig = {
   googleLogin.addEventListener("click", function() {
     signInWithPopup(auth, provider)
       .then((result) => {
-        // This gives you a Google Access Token. You can use it to access the Google API.
-        const credential = GoogleAuthProvider.credentialFromResult(result);
-        const token = credential.accessToken;
-
-        // The signed-in user info.
         const user = result.user;
-        console.log("Sign-in successful");
-        // Store user data in localStorage
-        localStorage.setItem("userName", user.displayName);
-        localStorage.setItem("userEmail", user.email);
-        localStorage.setItem("userPhoto", user.photoURL);
-
-        // Redirect to logintest.html
-        window.location.href = "../html/logintest.html";
-      })
-      .catch((error) => {
-        // Handle Errors here.
-        console.error("Error during sign-in:", error);
-      });
+        // Send user info to PHP to create a session
+        fetch("../php/google_session.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                email: user.email,
+                name: user.displayName,
+                photo: user.photoURL
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.status === "success") {
+                window.location.href = "../html/mainpage.php";
+            } else {
+                alert("Server login failed.");
+            }
+        });
+    })
   });

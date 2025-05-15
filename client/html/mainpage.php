@@ -294,6 +294,44 @@
     </section>
     <script>
         const isLoggedIn = <?php echo json_encode($is_logged_in); ?>;
+        document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('contactForm');
+        const popup = document.getElementById('popupMessage');
+        const popupText = document.getElementById('popupText');
+        const closePopup = document.getElementById('closePopup');
+
+        // Hide popup on close
+        closePopup.addEventListener('click', function() {
+            popup.classList.add('hidden');
+        });
+
+        form.addEventListener('submit', function(e) {
+            if (!isLoggedIn) {
+                e.preventDefault();
+                popupText.textContent = "You must be logged in to submit a message.";
+                popup.classList.remove('hidden');
+                return;
+            }
+
+            // If logged in, use AJAX to submit and show success popup
+            e.preventDefault();
+            const formData = new FormData(form);
+            fetch(form.action, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.text())
+            .then(data => {
+                popupText.textContent = "Your message has been sent successfully!";
+                popup.classList.remove('hidden');
+                form.reset();
+            })
+            .catch(() => {
+                popupText.textContent = "There was an error sending your message. Please try again.";
+                popup.classList.remove('hidden');
+            });
+        });
+    });
     </script>
 </body>
 </html>
