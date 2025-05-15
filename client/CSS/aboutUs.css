@@ -45,7 +45,7 @@ body {
     font-style: normal;
     font-weight: 600;
     line-height: normal;
-    margin-right: 200px;
+    margin-right: 100px;
     margin-left: 0;
 }
 .brand h1 {
@@ -83,11 +83,13 @@ body {
     margin-bottom: 0;
     margin-top: 50px;
     gap: 10px;
+    width: auto;
 }
 .navButtons ul {
     display: flex;
     list-style: none;
     text-decoration: none;
+    padding: 0;
 }
 
 .navButtons ul li {
@@ -143,14 +145,36 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-top: 50px;
+    margin-top: 80px;
+    position: absolute;
+    margin-left: 150px;
 }
 
+.profile_container {
+    position: relative;
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: 100%; /* Place below the profile icon */
+    right: 0;
+    z-index: 1000; /* Make sure it's above other elements */
+    background: #fff; /* Or your desired background */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    display: none; /* Or block, depending on JS toggle */
+}
+.profile-dropdown.active {
+    display: block;
+}
 .arrow {
     width: 24px;
     height: 24px;
 }
 
+.buttonskie{
+    margin-top: 110px;
+    margin-left: 50px;
+}
 .profilepic {
     width: 51px;
     height: 51px;

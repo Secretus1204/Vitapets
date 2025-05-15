@@ -44,32 +44,33 @@
                             <li><a href="../html/ContactUs.php">Contact Us</a></li>
                         </ul>
                     </div>
-                   <?php if($is_logged_in): ?>
-                    <!-- Show profile section if logged in -->
-                    <div class="profile" id="profileToggle">
-                        <img src="../img/right-arrow.png" alt="Arrow" class="arrow" id="arrowIcon">
-                        <img src="../img/profile-user.png" alalt="Profile" class="profilepic">
-                    </div>
-                    <!-- Profile dropdown menu -->
-                    <div class="profile-dropdown" id="profileDropdown">
-                        <ul>
-                            <li><a href="../html/editProfile.php">Account</a></li>
-                            <li><a href="../html/my-appointments.php">Appointments</a></li>
-                            <li><a href="../php/logout.php">Logout</a></li>
-                        </ul>
-                    </div>
-                    <?php else: ?>
-                    <!-- Show signup/login buttons if not logged in -->
-                    <div class="buttons">
-                        <a href="../html/register.php">
-                        <button class="signup">Sign Up</button>
-                        </a>
-                        <a href="../html/login.php">
-                        <button class="login">Log In</button>
-                        </a>
-                    </div>
-                    <?php endif; ?>
                 </div>
+            </div>
+            <div class="profile_container">
+               <?php if($is_logged_in): ?>
+                <div class="profile" id="profileToggle">
+                    <img src="../img/right-arrow.png" alt="Arrow" class="arrow" id="arrowIcon">
+                    <img src="../img/profile-user.png" alalt="Profile" class="profilepic">
+                </div>
+                <!-- Profile dropdown menu -->
+                <div class="profile-dropdown" id="profileDropdown">
+                    <ul>
+                        <li><a href="../html/editProfile.php">Account</a></li>
+                        <li><a href="../html/my-appointments.php">Appointments</a></li>
+                        <li><a href="../php/logout.php">Logout</a></li>
+                    </ul>
+                </div>
+                <?php else: ?>
+                <!-- Show signup/login buttons if not logged in -->
+                <div class="buttonskie">
+                    <a href="../html/register.php">
+                    <button class="signup">Sign Up</button>
+                    </a>
+                    <a href="../html/login.php">
+                    <button class="login">Log In</button>
+                    </a>
+                </div>
+                <?php endif; ?>
             </div>
         </div>
     </section>
