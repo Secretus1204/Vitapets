@@ -3,6 +3,12 @@ session_start();
 $is_logged_in = isset($_SESSION['user_id']);
 $user_email = $_SESSION['email'] ?? '';
 
+// Redirect if not logged in
+if (!$is_logged_in) {
+    header("Location: ../html/login.php");
+    exit();
+}
+
 $host = "localhost";
 $username = "root";
 $password = "";
@@ -14,6 +20,8 @@ if ($conn->connect_error) {
 }
 
 $result = false;
+
+// Make sure we have the user's email before querying
 if ($user_email) {
     $where = ["email = ?"];
     $params = [$user_email];
@@ -32,15 +40,78 @@ if ($user_email) {
             FROM appointment_view WHERE " . implode(' AND ', $where) . " ORDER BY booked_id DESC";
 
     $stmt = $conn->prepare($sql);
-    $stmt->bind_param($types, ...$params);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    $stmt->close();
+    if ($stmt) {
+        $stmt->bind_param($types, ...$params);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $stmt->close();
+    } else {
+        die("Error preparing statement: " . $conn->error);
+    }
 }
+
+// Process form submission for updating status or deleting appointment
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Update appointment status
+    if (isset($_POST['update_status']) && isset($_POST['booked_id']) && isset($_POST['status'])) {
+        $booked_id = $_POST['booked_id'];
+        $status = $_POST['status'];
+        
+        // Only allow updates to the user's own appointments
+        $check_sql = "SELECT 1 FROM requestappointment WHERE booked_id = ?";
+        $check_stmt = $conn->prepare($check_sql);
+        $check_stmt->bind_param("i", $booked_id);
+        $check_stmt->execute();
+        $check_result = $check_stmt->get_result();
+        
+        if ($check_result->num_rows > 0) {
+            $update_sql = "UPDATE requestappointment SET Status = ? WHERE booked_id = ?";
+            $update_stmt = $conn->prepare($update_sql);
+            $update_stmt->bind_param("si", $status, $booked_id);
+            
+            if ($update_stmt->execute()) {
+                // Redirect to refresh the page with updated data
+                header("Location: " . $_SERVER['PHP_SELF'] . (isset($_SERVER['QUERY_STRING']) && !empty($_SERVER['QUERY_STRING']) ? "?" . $_SERVER['QUERY_STRING'] : ""));
+                exit();
+            } else {
+                echo "Error updating status: {$conn->error}";
+            }
+            $update_stmt->close();
+        } else {
+            echo "Unauthorized action";
+        }
+        $check_stmt->close();
+    }
     
-if (!$result) {
-    echo "<pre>SQL: $sql\nParams: "; print_r($params); echo "\nTypes: $types\nError: {$conn->error}</pre>";
-    die("Error fetching appointments: {$conn->error}");
+    // Delete appointment
+    if (isset($_POST['delete_appointment']) && isset($_POST['delete_id'])) {
+        $delete_id = $_POST['delete_id'];
+        
+        // Only allow deletion of the user's own appointments
+        $check_sql = "SELECT 1 FROM requestappointment WHERE booked_id = ?";
+        $check_stmt = $conn->prepare($check_sql);
+        $check_stmt->bind_param("i", $delete_id);
+        $check_stmt->execute();
+        $check_result = $check_stmt->get_result();
+        
+        if ($check_result->num_rows > 0) {
+            $delete_sql = "DELETE FROM requestappointment WHERE booked_id = ?";
+            $delete_stmt = $conn->prepare($delete_sql);
+            $delete_stmt->bind_param("i", $delete_id);
+            
+            if ($delete_stmt->execute()) {
+                // Redirect to refresh the page with updated data
+                header("Location: " . $_SERVER['PHP_SELF'] . (isset($_SERVER['QUERY_STRING']) && !empty($_SERVER['QUERY_STRING']) ? "?" . $_SERVER['QUERY_STRING'] : ""));
+                exit();
+            } else {
+                echo "Error deleting appointment: {$conn->error}";
+            }
+            $delete_stmt->close();
+        } else {
+            echo "Unauthorized action";
+        }
+        $check_stmt->close();
+    }
 }
 ?>
 
@@ -49,21 +120,58 @@ if (!$result) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vitapets Animal Clinic</title>
+    <title>My Appointments - Vitapets Animal Clinic</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../CSS/appointment.css">
     <link rel="stylesheet" href="../CSS/header.css">
     <script src="../javascript/header.js" defer></script>
 </head>
-<style>
-    .profile {
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    margin-left: 770px; /* Adjusted margin for better alignment */
-    margin-top: -75px;
-    gap: 0px; /* Add spacing between the icon and the arrow */
-}
+    <style>
+        .profile {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            margin-left: 770px; /* Adjusted margin for better alignment */
+            margin-top: -75px;
+            gap: 0px; /* Add spacing between the icon and the arrow */
+        }
+
+        .appointment-filter {
+                display: flex;
+                gap: 16px;
+                align-items: center;
+                justify-content: flex-start;
+                margin: 10px 0;
+                margin-left: 1375px;
+                margin-top: -25px; /* Move upward */
+            }
+        .appointment-filter label {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+            white-space: nowrap; /* Prevents label text from wrapping */
+        }
+        
+        .appointment-filter button {
+            padding: 5px 15px;
+            background-color: #ff719b;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .appointment-filter button:hover {
+            background-color: #e65a84;
+        }
+        .no-appointments {
+            text-align: center;
+            padding: 20px;
+            font-size: 18px;
+            color: #555;
+        }
     </style>
 <body>
     <section class="head">
@@ -96,7 +204,7 @@ if (!$result) {
                     <!-- Show profile section if logged in -->
                     <div class="profile" id="profileToggle">
                         <img src="../img/right-arrow.png" alt="Arrow" class="arrow" id="arrowIcon">
-                        <img src="../img/profile-user.png" alalt="Profile" class="profilepic">
+                        <img src="../img/profile-user.png" alt="Profile" class="profilepic">
                     </div>
                     <!-- Profile dropdown menu -->
                     <div class="profile-dropdown" id="profileDropdown">
@@ -124,12 +232,12 @@ if (!$result) {
     </section>
     <section class="appointment">
         <div class="appointment_requests">
-            <h1>Appointment Requested</h1>
+            <h1>My Appointments</h1>
         </div>
          <!-- Filter Form Start -->
         <form method="GET" class="appointment-filter">
             <label>
-                <input type="checkbox" name="today_only" value="1" <?php if(isset($_GET['today_only'])) echo 'checked'; ?>>
+                <input type="checkbox" name="today_only" value="1" <?php if(isset($_GET['today_only'])); ?>>
                 Show only today's appointments
             </label>
             <label>
@@ -152,35 +260,27 @@ if (!$result) {
                 <thead>
                     <tr>
                         <th>Booking ID</th>
-                        <th>Customer Name</th>
-                        <th>Email Address</th>
-                        <th>Phone Number</th>
                         <th>Pet Name</th>
                         <th>Species</th>
                         <th>Gender</th>
                         <th>Age</th>
-                        <th>Color Marking</th>
                         <th>Purpose of Appointment</th>
                         <th>Preferred Time</th>
                         <th>Appointment Date</th>
                         <th>Reason of Visit</th>
                         <th>Status</th>
-                        <th>Mark As Done</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody id="appointmentTableBody">
-                    <?php if ($result->num_rows > 0): ?>
+                    <?php if ($result && $result->num_rows > 0): ?>
                             <?php while ($row = $result->fetch_assoc()): ?>
                                 <tr>
                                     <td><?php echo htmlspecialchars($row['booked_id']); ?></td>
-                                    <td><?php echo htmlspecialchars($row['client_name']); ?></td>
-                                    <td><?php echo htmlspecialchars($row['email']); ?></td>
-                                    <td><?php echo htmlspecialchars($row['phone_number']); ?></td>
                                     <td><?php echo htmlspecialchars($row['pet_name']); ?></td>
                                     <td><?php echo htmlspecialchars($row['pet_species']); ?></td>
                                     <td><?php echo htmlspecialchars($row['PetGender']); ?></td>
                                     <td><?php echo htmlspecialchars($row['PetAge']); ?></td>
-                                    <td><?php echo htmlspecialchars($row['PetColorMarking']); ?></td>
                                     <td><?php echo htmlspecialchars($row['PurposeOfAppointment']); ?></td>
                                     <td><?php echo htmlspecialchars($row['PreferredTime']); ?></td>
                                     <td><?php echo htmlspecialchars($row['SelectedDate']); ?></td>
@@ -196,17 +296,16 @@ if (!$result) {
                                         </span>
                                     </td>
                                     <td>
+                                        <?php if ($row['Status'] == 'Pending'): ?>
                                         <form method="POST" style="display:inline;">
                                             <input type="hidden" name="booked_id" value="<?php echo $row['booked_id']; ?>">
-                                            <select name="status">
-                                                <option value="Pending" <?php echo ($row['Status'] == 'Pending') ? 'selected' : ''; ?>>Pending</option>
-                                                <option value="Done" <?php echo ($row['Status'] == 'Done') ? 'selected' : ''; ?>>Done</option>
-                                                <option value="Cancelled" <?php echo ($row['Status'] == 'Cancelled') ? 'selected' : ''; ?>>Cancelled</option>
-                                            </select>
-                                            <button class="updatebtn" type="submit" name="update_status">Update</button>
+                                            <input type="hidden" name="status" value="Cancelled">
+                                            <button class="updatebtn" type="submit" name="update_status">Cancel</button>
                                         </form>
-                                        <form method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this appointment?');">
-                                            <input type="hidden" name="delete_id" value="<?php echo $row['booked_id']; ?>">
+                                        <?php endif; ?>
+                                        
+                                            <form method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this appointment?');">
+                                                <input type="hidden" name="delete_id" value="<?php echo $row['booked_id']; ?>">
                                             <button class="deletebtn" type="submit" name="delete_appointment" style="background:#e74c3c;color:#fff;border:none;border-radius:5px;padding:5px 10px;margin-left:5px;">Delete</button>
                                         </form>
                                     </td>
@@ -214,7 +313,7 @@ if (!$result) {
                             <?php endwhile; ?>
                         <?php else: ?>
                             <tr>
-                                <td colspan="15">No appointments found.</td>
+                                <td colspan="11" class="no-appointments">No appointments found. <a href="../html/BookSchedule.php">Book an appointment now</a>.</td>
                             </tr>
                         <?php endif; ?>
                 </tbody>
@@ -230,7 +329,7 @@ if (!$result) {
     </section>
     <section class="reasonOfVisit">
         <div class="reason-box">
-            <textarea id="visitReason" readonly placeholder="Customer's Reason of Visit"></textarea>
+            <textarea id="visitReason" readonly placeholder="Appointment details will appear here when you click 'View'"></textarea>
         </div>        
     </section>    
     <section class="footer">
@@ -286,25 +385,38 @@ if (!$result) {
         </div>
     </section>  
     <script>
-        const isLoggedIn = <?php echo json_encode($is_logged_in); ?>;
         document.addEventListener('DOMContentLoaded', function() {
-        const reasonTextarea = document.getElementById('visitReason');
-        document.querySelectorAll('.view-reason-btn').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                reasonTextarea.value = btn.getAttribute('data-reason');
-                reasonTextarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            // Profile dropdown toggle
+            const profileToggle = document.getElementById('profileToggle');
+            const profileDropdown = document.getElementById('profileDropdown');
+            const arrowIcon = document.getElementById('arrowIcon');
+            
+            if (profileToggle && profileDropdown) {
+                profileToggle.addEventListener('click', function() {
+                    profileDropdown.classList.toggle('active');
+                    arrowIcon.classList.toggle('rotated');
+                });
+            }
+            
+            // Reason of visit popup functionality
+            const reasonTextarea = document.getElementById('visitReason');
+            document.querySelectorAll('.view-reason-btn').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    reasonTextarea.value = btn.getAttribute('data-reason');
+                    reasonTextarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                });
             });
-        });
 
-        const tableSlider = document.getElementById('tableSlider');
-        // Bottom slider buttons
-        document.getElementById('slideLeftBottom').onclick = function() {
-            tableSlider.scrollBy({ left: -300, behavior: 'smooth' });
-        };
-        document.getElementById('slideRightBottom').onclick = function() {
-            tableSlider.scrollBy({ left: 300, behavior: 'smooth' });
-        };
-    });
+            // Table slider functionality
+            const tableSlider = document.getElementById('tableSlider');
+            // Bottom slider buttons
+            document.getElementById('slideLeftBottom').onclick = function() {
+                tableSlider.scrollBy({ left: -300, behavior: 'smooth' });
+            };
+            document.getElementById('slideRightBottom').onclick = function() {
+                tableSlider.scrollBy({ left: 300, behavior: 'smooth' });
+            };
+        });
     </script>
 </body>
 </html>

@@ -405,16 +405,6 @@ th, td {
             text-align: left;
             white-space: nowrap;
         }
-       .appointment-filter {
-            display: flex;
-            gap: 16px;
-            align-items: center;
-            justify-content: flex-start;
-            margin: 10px 0;
-            margin-left: 1380px;
-            margin-top: -25px;
-            padding-left: 20px; /* Add this line for left spacing */
-        }
         .appointment_table tr:nth-child(odd) {
             background-color: #f2f2f2; /* Light gray */
         }
@@ -430,6 +420,7 @@ th, td {
                 min-width: 900px;
             }
         }
+    
         /* Add to your adminCSS/appointment.css */
         .table-slider-wrapper {
             position: relative;
@@ -547,3 +538,67 @@ th, td {
         .deletebtn:hover {
             transform: scale(1.05);
         }
+.popup-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.2s;
+}
+.popup-box {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  text-align: center;
+  animation: popupBounce 0.3s;
+}
+.popup-btn {
+  margin: 10px 15px 0 15px;
+  padding: 7px 18px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.popup-btn.confirm { background: #e74c3c; color: #fff; }
+.popup-btn.cancel { background: #aaa; color: #fff; }
+@keyframes popupBounce {
+  0% { transform: scale(0.7);}
+  60% { transform: scale(1.05);}
+  100% { transform: scale(1);}
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.navButtons ul li a {
+    display: inline-block;
+    position: relative;
+    text-decoration: none;
+    color: black;
+    text-align: center;
+    font-size: 25px;
+    font-weight: 500;
+    line-height: normal;
+    font-family: sans-serif;
+    transition: color 0.4s ease, transform 0.4s ease;
+    z-index: 1;
+    white-space: nowrap;
+  }
+.navButtons ul li a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: black;
+    transition: width 0.3s ease, left 0.3s ease;
+}
+.navButtons ul li a:hover::after {
+    width: 100%;
+    left: 0;
+}

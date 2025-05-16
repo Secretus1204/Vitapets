@@ -55,8 +55,8 @@ try {
     }
 
     // Success: populate session and redirect
-    $_SESSION['user_id']       = $user['id'];
-    $_SESSION['user_email']    = $user['email'];
+    $_SESSION['user_id'] = $user['id'];      // or whatever you use for user ID
+    $_SESSION['email'] = $user['email'];     // set the email in session
     $_SESSION['user_name']     = $user['first_name'] . ' ' . $user['last_name'];
     $_SESSION['logged_in']     = true;
     $_SESSION['success_message'] = "Login successful! Welcome back, " . $user['first_name'] . "!";
