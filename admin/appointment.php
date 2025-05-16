@@ -33,17 +33,48 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'], $_PO
     }
 }
 
-// After status update logic, before fetching appointments
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_appointment'], $_POST['delete_id'])) {
-    $delete_id = filter_var($_POST['delete_id'], FILTER_VALIDATE_INT);
-    if ($delete_id) {
-        $delete_stmt = $conn->prepare("DELETE FROM requestappointment WHERE booked_id = ?");
-        $delete_stmt->bind_param("i", $delete_id);
-        $delete_stmt->execute();
-        $delete_stmt->close();
-        header("Location: appointment.php");
-        exit;
-    }
+// Process form submission for deleting appointment
+    if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['delete_appointment']) && isset($_POST['delete_id'])) {
+        // For debugging
+        error_log("Delete request received for ID: " . $_POST['delete_id']);
+        
+        $delete_id = intval($_POST['delete_id']);
+        
+        // Validate that the appointment exists and get the email from the appointment_view
+        $check_sql = "SELECT email FROM appointment_view WHERE booked_id = ?";
+        $check_stmt = $conn->prepare($check_sql);
+        $check_stmt->bind_param("i", $delete_id);
+        $check_stmt->execute();
+        $check_result = $check_stmt->get_result();
+
+        if ($check_result->num_rows > 0) {
+            $row = $check_result->fetch_assoc();
+
+            // Always allow delete in admin panel
+            $delete_sql = "DELETE FROM requestappointment WHERE booked_id = ?";
+            $delete_stmt = $conn->prepare($delete_sql);
+            $delete_stmt->bind_param("i", $delete_id);
+
+            if ($delete_stmt->execute()) {
+                error_log("Appointment deleted successfully: {$delete_id}");
+                $_SESSION['delete_success'] = "Appointment deleted successfully.";
+            } else {
+                error_log("Error deleting appointment: {$conn->error}");
+                $_SESSION['delete_error'] = "Failed to delete appointment: {$conn->error}";
+            }
+
+            $delete_stmt->close();
+        } else {
+            error_log("Appointment not found for ID: {$delete_id}");
+            $_SESSION['delete_error'] = "Appointment not found.";
+        }
+
+        $check_stmt->close();
+
+        // Redirect to refresh the page and prevent form resubmission
+        header("Location: " . $_SERVER['PHP_SELF'] .
+            (isset($_SERVER['QUERY_STRING']) && !empty($_SERVER['QUERY_STRING']) ? "?" . $_SERVER['QUERY_STRING'] : ""));
+        exit();
 }
 
 // Fetch appointment data from the view
@@ -90,6 +121,7 @@ if (!$result) {
     <title>Vitapets Animal Clinic Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="adminCSS/appointment.css">
+    <script src="../client/javascript/userappointment.js"></script>
 </head>
 <body>
     
@@ -113,7 +145,7 @@ if (!$result) {
                 <div class="navButtons">
                     <ul>
                         <li><a href="admin.html">Home</a></li>
-                        <li><a href="#" style="color:#B8DB0C;">Appointment Request</a></li>
+                        <li><a href="#" style="color:#FFBE28;"class="appointmentbtn" >Appointment Request</a></li>
                         <li><a href="../admin/customersquery.php">Customer's Query</a></li>
                         <li><a href="../client/php/logout.php">Logout</a></li>
                     </ul>
@@ -205,8 +237,8 @@ if (!$result) {
                                             </select>
                                             <button class="updatebtn" type="submit" name="update_status">Update</button>
                                         </form>
-                                        <form method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this appointment?');">
-                                            <input type="hidden" name="delete_id" value="<?php echo $row['booked_id']; ?>">
+                                        <form method="POST" class="delete-form" style="display:inline;">
+                                                    <input type="hidden" name="delete_id" value="<?php echo $row['booked_id']; ?>">
                                             <button class="deletebtn" type="submit" name="delete_appointment" style="background:#e74c3c;color:#fff;border:none;border-radius:5px;padding:5px 10px;margin-left:5px;">Delete</button>
                                         </form>
                                     </td>
@@ -283,25 +315,12 @@ if (!$result) {
             </div>
         </div>
     </section>  
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-        const reasonTextarea = document.getElementById('visitReason');
-        document.querySelectorAll('.view-reason-btn').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                reasonTextarea.value = btn.getAttribute('data-reason');
-                reasonTextarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            });
-        });
-
-        const tableSlider = document.getElementById('tableSlider');
-        // Bottom slider buttons
-        document.getElementById('slideLeftBottom').onclick = function() {
-            tableSlider.scrollBy({ left: -300, behavior: 'smooth' });
-        };
-        document.getElementById('slideRightBottom').onclick = function() {
-            tableSlider.scrollBy({ left: 300, behavior: 'smooth' });
-        };
-    });
-    </script>
+    <div id="deletePopup" class="popup-overlay" style="display:none;">
+        <div class="popup-box">
+            <p>Are you sure you want to delete this appointment?</p>
+            <button id="confirmDeleteBtn" class="popup-btn confirm">Yes, Delete</button>
+            <button id="cancelDeleteBtn" class="popup-btn cancel">Cancel</button>
+        </div>
+    </div>
 </body>
 </html>

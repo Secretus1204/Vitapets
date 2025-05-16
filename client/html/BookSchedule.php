@@ -1,3 +1,31 @@
+<?php
+    session_start();
+    $is_logged_in = isset($_SESSION['user_id']);
+    $user_id = $_SESSION['user_id'] ?? null;
+
+    $user = [
+        'email' => '',
+        'phone_number' => '',
+        'last_name' => '',
+        'first_name' => ''
+    ];
+
+    if ($is_logged_in && $user_id) {
+        $conn = new mysqli("localhost", "root", "", "vitapetsanimalclinic");
+        if ($conn->connect_error) {
+            die("Connection failed: " . $conn->connect_error);
+        }
+        $stmt = $conn->prepare("SELECT email, phone_number, last_name, first_name FROM clients WHERE id = ?");
+        $stmt->bind_param("i", $user_id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        if ($row = $result->fetch_assoc()) {
+            $user = $row;
+        }
+        $stmt->close();
+        $conn->close();
+    }
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,12 +42,6 @@
 </head>
 
 <body>
-        <?php
-        // Start session at the beginning
-        session_start();
-        // Check if user is logged in
-        $is_logged_in = isset($_SESSION['user_id']);
-        ?>
     <section class="navbar">
         <div class="navbar-container">
             <div class="brand">
@@ -50,7 +72,12 @@
                     <!-- Show profile section if logged in -->
                     <div class="profile" id="profileToggle">
                         <img src="../img/right-arrow.png" alt="Arrow" class="arrow" id="arrowIcon">
-                        <img src="../img/profile-user.png" alalt="Profile" class="profilepic">
+                        <img
+                            src="<?php echo (!empty($_SESSION['avatar_url'])) ? htmlspecialchars($_SESSION['avatar_url'], ENT_QUOTES, 'UTF-8') : '../img/profile-user.png'; ?>"
+                            alt="Profile"
+                            class="profilepic"
+                            referrerpolicy="no-referrer"
+                            onerror="this.onerror=null;this.src='../img/profile-user.png';">
                     </div>
                     <!-- Profile dropdown menu -->
                     <div class="profile-dropdown" id="profileDropdown">
@@ -115,11 +142,11 @@
                 <div class="SecondQ">
                     <div class="lastname"> 
                         <p class="lahiernss">Last Name</p>
-                        <input type="text" placeholder="" class="name" name="last_name" required>
+                        <input type="text" placeholder="Last Name" class="name" name="last_name" value="<?php echo htmlspecialchars($user['last_name']); ?>">
                     </div>
                     <div class="firstname"> 
                         <p class="lahiernss">First Name</p>
-                        <input type="text" placeholder="" class="name" name="first_name" required>
+                        <input type="text" placeholder="First Name" class="name" name="first_name" value="<?php echo htmlspecialchars($user['first_name']); ?>">
                     </div>
                 </div>
                 <div class="ThirdQ">
@@ -204,11 +231,11 @@
                 <div class="SixthQ"> 
                     <div class="address"> 
                         <p class="lahierns2">Email Address</p>
-                        <input type="email" placeholder="" class="name" name="email" required>
+                        <input type="text" placeholder="Email Address" class="name" name="email" value="<?php echo htmlspecialchars($user['email']); ?>">
                     </div>
                     <div class="phone">
                         <p>Phone Number</p>
-                        <input type="text" placeholder="" class="name" name="phone" required>
+                        <input type="text" placeholder="Phone Number" class="name" name="phone_number" value="<?php echo htmlspecialchars($user['phone_number']); ?>">
                     </div>
                 </div>
                 <div class="details"> 

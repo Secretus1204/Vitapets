@@ -1,3 +1,53 @@
+<?php
+session_start();
+$is_logged_in = isset($_SESSION['user_id']);
+$user_id = $_SESSION['user_id'] ?? null;
+
+$user = [
+    'email' => '',
+    'phone_number' => '',
+    'last_name' => '',
+    'first_name' => ''
+];
+
+if ($is_logged_in && $user_id) {
+    $conn = new mysqli("localhost", "root", "", "vitapetsanimalclinic");
+    if ($conn->connect_error) {
+        die("Connection failed: " . $conn->connect_error);
+    }
+    $stmt = $conn->prepare("SELECT email, phone_number, last_name, first_name FROM clients WHERE id = ?");
+    $stmt->bind_param("i", $user_id);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    if ($row = $result->fetch_assoc()) {
+        $user = $row;
+    }
+    $stmt->close();
+    $conn->close();
+}
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_profile']) && $is_logged_in && $user_id) {
+    $email = $_POST['email'];
+    $phone = $_POST['phone_number'];
+    $last = $_POST['last_name'];
+    $first = $_POST['first_name'];
+
+    $conn = new mysqli("localhost", "root", "", "vitapetsanimalclinic");
+    if ($conn->connect_error) {
+        die("Connection failed: " . $conn->connect_error);
+    }
+    $stmt = $conn->prepare("UPDATE clients SET email=?, phone_number=?, last_name=?, first_name=? WHERE id=?");
+    $stmt->bind_param("ssssi", $email, $phone, $last, $first, $user_id);
+    if ($stmt->execute()) {
+        header("Location: editProfile.php?success=1");
+    } else {
+        header("Location: editProfile.php?success=0");
+    }
+    $stmt->close();
+    $conn->close();
+    exit();
+    }
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,12 +62,6 @@
     <title>Vitapets Animal Clinic</title>
 </head>
 <body>
-    <?php
-    // Start session at the beginning
-    session_start();
-    // Check if user is logged in
-    $is_logged_in = isset($_SESSION['user_id']);
-    ?>
     <style>
     .profile {
             display: flex;
@@ -58,7 +102,12 @@
                     <!-- Show profile section if logged in -->
                     <div class="profile" id="profileToggle">
                         <img src="../img/right-arrow.png" alt="Arrow" class="arrow" id="arrowIcon">
-                        <img src="../img/profile-user.png" alt="Profile" class="profilepic">
+                        <img
+                        src="<?php echo (!empty($_SESSION['avatar_url'])) ? htmlspecialchars($_SESSION['avatar_url'], ENT_QUOTES, 'UTF-8') : '../img/profile-user.png'; ?>"
+                        alt="Profile"
+                        class="profilepic"
+                        referrerpolicy="no-referrer"
+                        onerror="this.onerror=null;this.src='../img/profile-user.png';">
                     </div>
                     <!-- Profile dropdown menu -->
                     <div class="profile-dropdown" id="profileDropdown">
@@ -81,22 +130,24 @@
     </section>
 
     <section class="fillout" alt="">
-        <?php if($is_logged_in): ?>
-        <div class="fillout-Container">
-            <div class="tagilid">
-                <input type="text" placeholder="Email Address" class="name">
-                <input type="text" placeholder="Phone Number" class="name">
+        <form method="POST">
+           <?php if($is_logged_in): ?>
+            <div class="fillout-Container">
+                <div class="tagilid">
+                    <input type="text" placeholder="Email Address" class="name" name="email" value="<?php echo htmlspecialchars($user['email']); ?>">
+                    <input type="text" placeholder="Phone Number" class="name" name="phone_number" value="<?php echo htmlspecialchars($user['phone_number']); ?>">
+                </div>
+                <div class="tagilid">
+                    <input type="text" placeholder="Last Name" class="name" name="last_name" value="<?php echo htmlspecialchars($user['last_name']); ?>">
+                    <input type="text" placeholder="First Name" class="name" name="first_name" value="<?php echo htmlspecialchars($user['first_name']); ?>">
+                </div>
             </div>
-            <div class="tagilid">
-                <input type="text" placeholder="Last Name" class="name">
-                <input type="text" placeholder="First Name" class="name">
+            <div class="submitbutton">
+                <button class="Cancel" type="button" onclick="window.location.href='../html/mainpage.php'">Cancel</button>
+                <button class="Submit" type="submit" name="save_profile">Save Info</button>
             </div>
-        </div>
-        <div class="submitbutton">
-            <button class="Cancel">Cancel</button>
-            <button class="Submit">Save Info</button>
-        </div> 
-        <?php endif; ?>
+          <?php endif; ?>
+        </form>
     </section>
     <section class="footer">
         <div class="footer-container">
@@ -151,6 +202,44 @@
     </section>
     <script>
         const isLoggedIn = <?php echo json_encode($is_logged_in); ?>;
+        document.addEventListener('DOMContentLoaded', function() {
+        // Profile update popup
+        function showProfilePopup(msg, isError = false) {
+            const popup = document.getElementById('profilePopup');
+            const popupBox = document.getElementById('popupBox');
+            const popupMsg = document.getElementById('popupMsg');
+            popupMsg.textContent = msg;
+            if (isError) {
+                popupBox.classList.add('error');
+            } else {
+                popupBox.classList.remove('error');
+            }
+            popup.style.display = 'flex';
+            setTimeout(() => {
+                popup.style.display = 'none';
+            }, 2000);
+        }
+
+        // Check for ?success=1 or ?success=0 in URL
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('success') === '1') {
+            showProfilePopup('Profile updated successfully!');
+            // Remove the param from URL after showing
+            setTimeout(() => {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }, 2100);
+        } else if (params.get('success') === '0') {
+            showProfilePopup('Failed to update profile.', true);
+            setTimeout(() => {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }, 2100);
+        }
+    });
     </script>
+    <div id="profilePopup" class="popup-overlay" style="display:none;">
+    <div class="popup-box" id="popupBox">
+        <span id="popupMsg"></span>
+    </div>
+</div>
 </body>
 </html>

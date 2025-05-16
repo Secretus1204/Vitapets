@@ -1,7 +1,10 @@
 <?php
-
 // Start session for authentication
 session_start();
+
+// Enable error reporting for debugging
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
 
 // Database connection parameters
 $host = "localhost";
@@ -34,17 +37,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'], $_PO
     }
 }
 
+
+ // Process deletion if requested
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_message'], $_POST['delete_id'])) {
     $delete_id = filter_var($_POST['delete_id'], FILTER_VALIDATE_INT);
+
     if ($delete_id) {
         $delete_stmt = $conn->prepare("DELETE FROM quick_message WHERE msg_id = ?");
         $delete_stmt->bind_param("i", $delete_id);
-        $delete_stmt->execute();
+
+        if ($delete_stmt->execute()) {
+            $_SESSION['delete_success'] = "Message deleted successfully.";
+        } else {
+            $_SESSION['delete_error'] = "Failed to delete message: " . $conn->error;
+        }
+
         $delete_stmt->close();
-        header("Location: customerquery.php");
+
+        // Redirect to avoid form resubmission
+        header("Location: customersquery.php");
+        exit;
+    } else {
+        $_SESSION['delete_error'] = "Invalid message ID.";
+        header("Location: customersquery.php");
         exit;
     }
 }
+// Build query for messages
 $where = [];
 $params = [];
 $types = '';
@@ -117,17 +136,19 @@ if (!$result) {
                     <ul>
                         <li><a href="admin.html">Home</a></li>
                         <li><a href="appointment.php">Appointment Request</a></li>
-                        <li><a href="#" style="color:#B8DB0C;">Customer's Query</a></li>
+                        <li><a href="#" style="color:#FFBE28;" class="hovbtn">Customer's Query</a></li>
                         <li><a href="../client/php/logout.php">Logout</a></li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
+    
     <section class="customer">
         <div class="customer_query">
             <h1>Customer's Query</h1>
         </div>
+        
         <!-- Filter Form -->
         <form method="GET" class="msg-filter">
             <label>
@@ -146,6 +167,7 @@ if (!$result) {
             <button type="submit">Filter</button>
         </form>
     </section>
+    
     <section class="customer_table">
         <table>
             <thead>
@@ -193,30 +215,28 @@ if (!$result) {
                                     </select>
                                     <button class="updatebtn" type="submit" name="update_status">Update</button>
                                 </form>
-                                <form method="POST" style="display:inline;" onsubmit="return confirm('Delete this message?');">
+                                <form method="POST" class="delete-form" style="display:inline;">
                                     <input type="hidden" name="delete_id" value="<?php echo $row['msg_id']; ?>">
-                                    <button class="deletebtn" type="submit" name="delete_message">Delete</button>
+                                    <button class = "deletebtn"type="button" onclick="confirmDelete(this.form, <?php echo $row['msg_id']; ?>)" style="background-color:red;color:white;">Delete</button>
                                 </form>
                             </td>
                         </tr>
                     <?php endwhile; ?>
-                <?php else: ?>
+                <?php else: ?>  
                     <tr>
-                        <td colspan="7">No messages found.</td>
+                        <td colspan="9">No messages found.</td>
                     </tr>
                 <?php endif; ?>
             </tbody>
         </table>
-    <div class="table-slider-controls" style="text-align:center; margin-top:10px;">
-        <button class="slider-btn left" id="slideLeftBottom" aria-label="Scroll left">&#8592;</button>
-        <button class="slider-btn right" id="slideRightBottom" aria-label="Scroll right">&#8594;</button>
-    </div>
     </section>
+    
     <section class="reasonOfVisit">
         <div class="reason-box">
             <textarea id="msg" readonly placeholder="Customer's Message"></textarea>
         </div>        
     </section>   
+    
     <section class="footer">
         <div class="footer-container">
             <div class="logo"><img src="adminIMG/logobgremove 4.png" alt=""></div>
@@ -263,27 +283,66 @@ if (!$result) {
                 <p>Follow us on: </p>
                 <img src="adminIMG/facebook 3.png" alt="" class="fb">
                 <a href="#top" class="scroll-to-top"> <img src="adminIMG/right-arrow.png" alt="" class="arrow"></a>
-
             </div>
         </div>
     </section>  
+    
+    <!-- Delete confirmation popup -->
+    <div id="deleteMsgPopup" class="popup-overlay" style="display:none;">
+        <div class="popup-box">
+            <p>Are you sure you want to delete this message?</p>
+            <button id="confirmMsgDeleteBtn" class="confirm-btn">Yes, Delete</button>
+            <button id="cancelMsgDeleteBtn" class="cancel-btn">Cancel</button>
+        </div>
+    </div>
+    
     <script>
-        document.querySelectorAll('.view-reason-btn').forEach(button => {
-            button.addEventListener('click', function() {
-                const reason = this.getAttribute('data-reason');
-                document.getElementById('msg').value = reason;
+         function confirmDelete(form, id) {
+            const popup = document.getElementById('deleteMsgPopup');
+            popup.style.display = 'flex';
+            
+            document.getElementById('confirmMsgDeleteBtn').onclick = function() {
+                // Add the delete_message field dynamically
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'delete_message';
+                input.value = '1';
+                form.appendChild(input);
+                
+                form.submit();
+                popup.style.display = 'none';
+            };
+            
+            document.getElementById('cancelMsgDeleteBtn').onclick = function() {
+                popup.style.display = 'none';
+            };
+        }
+            // View message functionality
+            document.querySelectorAll('.view-reason-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const reason = this.getAttribute('data-reason');
+                    document.getElementById('msg').value = reason;
+                });
+            });
+
+            document.addEventListener('DOMContentLoaded', function() {
+            // View message functionality
+            document.querySelectorAll('.view-reason-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const reason = this.getAttribute('data-reason');
+                    document.getElementById('msg').value = reason;
+                });
+            });
+            // Reason of visit popup functionality
+            const reasonTextarea = document.getElementById('msg');
+            document.querySelectorAll('.view-reason-btn').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    reasonTextarea.value = btn.getAttribute('data-reason');
+                    reasonTextarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                });
             });
         });
-
-        // Slider functionality
-        const slider = document.querySelector('.table-slider');
-        document.getElementById('slideLeftBottom').addEventListener('click', () => {
-            slider.scrollBy({ left: -300, behavior: 'smooth' });
-        });
-        document.getElementById('slideRightBottom').addEventListener('click', () => {
-            slider.scrollBy({ left: 300, behavior: 'smooth' });
-        });
-        </script>
+    </script>
 </body>
 </html>
 

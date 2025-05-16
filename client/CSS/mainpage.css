@@ -98,7 +98,8 @@ body {
     align-items: center;
     cursor: pointer;
     margin-left: 450px; /* Adjust spacing from the left */
-    gap: 0px; /* Add spacing between the icon and the arrow */
+    gap: 8px;
+    position: relative;
 }
 
 .profilepic {
@@ -107,6 +108,9 @@ body {
     border-radius: 50%;
     margin-left: 15px;
     border: 2px solid #a6a6a6;
+    object-fit: cover;
+     display: block;
+    background: #fff;
 }
 
 .profile.active {
@@ -779,40 +783,61 @@ body {
     left: 448px;
 }
 
-/* Add this CSS to your mainpage.css file */
-#popupMessage {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: white;
-    padding: 20px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    z-index: 1000;
-    display: none;
+/* Add these styles to your mainpage.css if they're not already there */
+.popup {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
 }
 
-#popupMessage.hidden {
-    display: none;
+.popup.show {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .popup-content {
-    text-align: center;
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  text-align: center;
+  animation: popup-bounce 0.4s;
+  max-width: 400px;
 }
 
-#closePopup {
-    margin-top: 10px;
-    padding: 5px 10px;
-    background: #007bff;
-    color: white;
-    border: none;
-    cursor: pointer;
+.popup-content .success {
+  color: #4CAF50;
+  font-weight: bold;
 }
 
-#closePopup:hover {
-    background: #0056b3;
+.popup-content .error {
+  color: #f44336;
+  font-weight: bold;
 }
 
+.popup-content button {
+  margin-top: 20px;
+  background: #FFBE28;
+  border: none;
+  color: white;
+  padding: 8px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+}
+
+@keyframes popup-bounce {
+  0% { transform: scale(0.7); }
+  60% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
 .tagilid{
     display: flex;
 }
@@ -1105,40 +1130,7 @@ body {
     margin-left: 20px;
     margin-right: 81px;
 }
-.popup {
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0,0,0,0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s;
-}
-.popup.show {
-  opacity: 1;
-  pointer-events: auto;
-}
-.popup-content {
-  background: #fff;
-  padding: 30px 40px;
-  border-radius: 12px;
-  text-align: center;
-  animation: popup-bounce 0.4s;
-}
-@keyframes popup-bounce {
-  0% { transform: scale(0.7);}
-  60% { transform: scale(1.05);}
-  100% { transform: scale(1);}
-}
-.popup .close {
-  margin-top: 15px;
-}
-.hidden {
-  display: none;
-}
+
 @media screen and (max-width: 1440px) {
     body {
 

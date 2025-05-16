@@ -1,3 +1,30 @@
+ <?php
+    session_start();
+    $is_logged_in = isset($_SESSION['user_id']);
+    $user_id = $_SESSION['user_id'] ?? null;
+
+    $user = [
+        'email' => '',
+        'phone_number' => '',
+        'last_name' => '',
+        'first_name' => ''
+    ];
+    if ($is_logged_in && $user_id) {
+    $conn = new mysqli("localhost", "root", "", "vitapetsanimalclinic");
+    if ($conn->connect_error) {
+        die("Connection failed: " . $conn->connect_error);
+    }
+    $stmt = $conn->prepare("SELECT email, phone_number, last_name, first_name FROM clients WHERE id = ?");
+    $stmt->bind_param("i", $user_id);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    if ($row = $result->fetch_assoc()) {
+        $user = $row;
+    }
+    $stmt->close();
+    $conn->close();
+}
+    ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,12 +39,6 @@
      
 </head>
 <body id="top">
-    <?php
-    // Start session at the beginning
-    session_start();
-    // Check if user is logged in
-    $is_logged_in = isset($_SESSION['user_id']);
-    ?>
     <section class="head"> <img src="../img/companyhome.png" alt="" class="faded">
         <div class="navbar">
             <h1>VITAPETS</h1>
@@ -31,7 +52,12 @@
             <!-- Show profile section if logged in -->
             <div class="profile" id="profileToggle">
                 <img src="../img/right-arrow.png" alt="Arrow" class="arrow" id="arrowIcon">
-                <img src="../img/profile-user.png" alalt="Profile" class="profilepic">
+                <img
+                    src="<?php echo (!empty($_SESSION['avatar_url'])) ? htmlspecialchars($_SESSION['avatar_url'], ENT_QUOTES, 'UTF-8') : '../img/profile-user.png'; ?>"
+                    alt="Profile"
+                    class="profilepic"
+                    referrerpolicy="no-referrer"
+                    onerror="this.onerror=null;this.src='../img/profile-user.png';">
             </div>
             <!-- Profile dropdown menu -->
             <div class="profile-dropdown" id="profileDropdown">
@@ -215,22 +241,16 @@
     <section class="fillout"> <img src="../img/clinic.png" alt="" class="faded4">
         <div class="fillout-Container">
             <form id="contactForm" method="POST" action="../php/quickmessage_handler.php">
-                <div id="popupMessage" class="hidden">
-                <div class="popup-content">
-                    <p id="popupText"></p>
-                    <button id="closePopup">Close</button>
-                </div>
-            </div>
                 <div class="tagilid">
-                    <input type="text" placeholder="First Name" id="fname" name="first_name" class="name" required>
-                    <input type="text" placeholder="Last Name" id="lname" name="last_name" class="name" required>
+                    <input type="text" placeholder="Last Name" class="name" name="last_name" required value="<?php echo htmlspecialchars($user['last_name']); ?>">
+                    <input type="text" placeholder="First Name" class="name" name="first_name" required value="<?php echo htmlspecialchars($user['first_name']); ?>">
                 </div>
                 <div class="tagilid">
                     <input type="text" placeholder="Pet's Name" id="petname" name="pet_name" class="name" required>
-                    <input type="text" placeholder="Phone Number" id="phonenumber" name="phone_number" class="name" required>
+                    <input type="text" placeholder="Phone Number" class="name" name="phone_number" required value="<?php echo htmlspecialchars($user['phone_number']); ?>">
                 </div>
                 <div>
-                    <input type="email" placeholder="Email Address" id="email" name="email" class="email" required>
+                    <input type="text" placeholder="Email Address" class="email" name="email" value="<?php echo htmlspecialchars($user['email']); ?>">
                 </div>
                 <div class="last">
                     <textarea name="message" id="message" class="Message" placeholder="Message" required></textarea>
@@ -294,41 +314,66 @@
     </section>
     <script>
         const isLoggedIn = <?php echo json_encode($is_logged_in); ?>;
-        document.addEventListener('DOMContentLoaded', function() {
+       document.addEventListener('DOMContentLoaded', function() {
         const form = document.getElementById('contactForm');
-        const popup = document.getElementById('popupMessage');
-        const popupText = document.getElementById('popupText');
-        const closePopup = document.getElementById('closePopup');
-
-        // Hide popup on close
-        closePopup.addEventListener('click', function() {
-            popup.classList.add('hidden');
-        });
-
+        
+        // Create popup element
+        const popupEl = document.createElement('div');
+        popupEl.className = 'popup';
+        popupEl.innerHTML = `
+            <div class="popup-content">
+                <p id="popup-message"></p>
+                <button class="close">Close</button>
+            </div>
+        `;
+        document.body.appendChild(popupEl);
+        
+        // Function to show popup
+        function showPopup(message, type) {
+            const popupMessage = document.getElementById('popup-message');
+            popupMessage.textContent = message;
+            popupMessage.className = type; // 'success' or 'error'
+            popupEl.classList.add('show');
+            
+            // Close popup when button is clicked
+            popupEl.querySelector('.close').onclick = function() {
+                popupEl.classList.remove('show');
+            };
+            
+            // Auto close after 5 seconds
+            setTimeout(() => {
+                popupEl.classList.remove('show');
+            }, 5000);
+        }
+        
+        // Handle form submission
         form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
             if (!isLoggedIn) {
-                e.preventDefault();
-                popupText.textContent = "You must be logged in to submit a message.";
-                popup.classList.remove('hidden');
+                showPopup("You must be logged in to submit a message. Please log in or sign up first.", 'error');
                 return;
             }
-
-            // If logged in, use AJAX to submit and show success popup
-            e.preventDefault();
+            
+            // Submit via AJAX
             const formData = new FormData(form);
+            
             fetch(form.action, {
                 method: 'POST',
                 body: formData
             })
-            .then(response => response.text())
+            .then(response => response.json())
             .then(data => {
-                popupText.textContent = "Your message has been sent successfully!";
-                popup.classList.remove('hidden');
-                form.reset();
+                if (data.success) {
+                    showPopup(data.message, 'success');
+                    form.reset();
+                } else {
+                    showPopup(data.message, 'error');
+                }
             })
-            .catch(() => {
-                popupText.textContent = "There was an error sending your message. Please try again.";
-                popup.classList.remove('hidden');
+            .catch(error => {
+                console.error('Error:', error);
+                showPopup("There was an error sending your message. Please try again later.", 'error');
             });
         });
     });

@@ -48,7 +48,12 @@
                     <!-- Show profile section if logged in -->
                     <div class="profile" id="profileToggle">
                         <img src="../img/right-arrow.png" alt="Arrow" class="arrow" id="arrowIcon">
-                        <img src="../img/profile-user.png" alalt="Profile" class="profilepic">
+                        <img
+                        src="<?php echo (!empty($_SESSION['avatar_url'])) ? htmlspecialchars($_SESSION['avatar_url'], ENT_QUOTES, 'UTF-8') : '../img/profile-user.png'; ?>"
+                        alt="Profile"
+                        class="profilepic"
+                        referrerpolicy="no-referrer"
+                        onerror="this.onerror=null;this.src='../img/profile-user.png';">
                     </div>
                     <!-- Profile dropdown menu -->
                     <div class="profile-dropdown" id="profileDropdown">

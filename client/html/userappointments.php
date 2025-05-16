@@ -83,35 +83,56 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $check_stmt->close();
     }
     
-    // Delete appointment
-    if (isset($_POST['delete_appointment']) && isset($_POST['delete_id'])) {
-        $delete_id = $_POST['delete_id'];
+    // Process form submission for deleting appointment
+    if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['delete_appointment']) && isset($_POST['delete_id'])) {
+        // For debugging
+        error_log("Delete request received for ID: " . $_POST['delete_id']);
         
-        // Only allow deletion of the user's own appointments
-        $check_sql = "SELECT 1 FROM requestappointment WHERE booked_id = ?";
+        $delete_id = intval($_POST['delete_id']);
+        
+        // Validate that the appointment exists and get the email from the appointment_view
+        $check_sql = "SELECT email FROM appointment_view WHERE booked_id = ?";
         $check_stmt = $conn->prepare($check_sql);
         $check_stmt->bind_param("i", $delete_id);
         $check_stmt->execute();
         $check_result = $check_stmt->get_result();
-        
+
         if ($check_result->num_rows > 0) {
-            $delete_sql = "DELETE FROM requestappointment WHERE booked_id = ?";
-            $delete_stmt = $conn->prepare($delete_sql);
-            $delete_stmt->bind_param("i", $delete_id);
-            
-            if ($delete_stmt->execute()) {
-                // Redirect to refresh the page with updated data
-                header("Location: " . $_SERVER['PHP_SELF'] . (isset($_SERVER['QUERY_STRING']) && !empty($_SERVER['QUERY_STRING']) ? "?" . $_SERVER['QUERY_STRING'] : ""));
-                exit();
+            $row = $check_result->fetch_assoc();
+
+            // Verify the appointment belongs to the logged-in user
+            if ($row['email'] === $_SESSION['email']) {
+                // Execute the delete query
+                $delete_sql = "DELETE FROM requestappointment WHERE booked_id = ?";
+                $delete_stmt = $conn->prepare($delete_sql);
+                $delete_stmt->bind_param("i", $delete_id);
+
+                if ($delete_stmt->execute()) {
+                    error_log("Appointment deleted successfully: {$delete_id}");
+                    // Set a success message in session
+                    $_SESSION['delete_success'] = "Appointment deleted successfully.";
+                } else {
+                    error_log("Error deleting appointment: {$conn->error}");
+                    $_SESSION['delete_error'] = "Failed to delete appointment: {$conn->error}";
+                }
+
+                $delete_stmt->close();
             } else {
-                echo "Error deleting appointment: {$conn->error}";
+                error_log("Unauthorized delete attempt for appointment ID: {$delete_id}");
+                $_SESSION['delete_error'] = "You are not authorized to delete this appointment.";
             }
-            $delete_stmt->close();
         } else {
-            echo "Unauthorized action";
+            error_log("Appointment not found for ID: {$delete_id}");
+            $_SESSION['delete_error'] = "Appointment not found.";
         }
+
         $check_stmt->close();
-    }
+
+        // Redirect to refresh the page and prevent form resubmission
+        header("Location: " . $_SERVER['PHP_SELF'] .
+            (isset($_SERVER['QUERY_STRING']) && !empty($_SERVER['QUERY_STRING']) ? "?" . $_SERVER['QUERY_STRING'] : ""));
+        exit();
+}
 }
 ?>
 
@@ -125,6 +146,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link rel="stylesheet" href="../CSS/appointment.css">
     <link rel="stylesheet" href="../CSS/header.css">
     <script src="../javascript/header.js" defer></script>
+    <script src="../javascript/userappointment.js" defer></script>
+
 </head>
     <style>
         .profile {
@@ -204,7 +227,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <!-- Show profile section if logged in -->
                     <div class="profile" id="profileToggle">
                         <img src="../img/right-arrow.png" alt="Arrow" class="arrow" id="arrowIcon">
-                        <img src="../img/profile-user.png" alt="Profile" class="profilepic">
+                        <img
+                        src="<?php echo (!empty($_SESSION['avatar_url'])) ? htmlspecialchars($_SESSION['avatar_url'], ENT_QUOTES, 'UTF-8') : '../img/profile-user.png'; ?>"
+                        alt="Profile"
+                        class="profilepic"
+                        referrerpolicy="no-referrer"
+                        onerror="this.onerror=null;this.src='../img/profile-user.png';">
                     </div>
                     <!-- Profile dropdown menu -->
                     <div class="profile-dropdown" id="profileDropdown">
@@ -304,8 +332,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                         </form>
                                         <?php endif; ?>
                                         
-                                            <form method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this appointment?');">
-                                                <input type="hidden" name="delete_id" value="<?php echo $row['booked_id']; ?>">
+                                        <form method="POST" class="delete-form" style="display:inline;">
+                                                    <input type="hidden" name="delete_id" value="<?php echo $row['booked_id']; ?>">
                                             <button class="deletebtn" type="submit" name="delete_appointment" style="background:#e74c3c;color:#fff;border:none;border-radius:5px;padding:5px 10px;margin-left:5px;">Delete</button>
                                         </form>
                                     </td>
@@ -384,39 +412,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </div>
         </div>
     </section>  
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Profile dropdown toggle
-            const profileToggle = document.getElementById('profileToggle');
-            const profileDropdown = document.getElementById('profileDropdown');
-            const arrowIcon = document.getElementById('arrowIcon');
-            
-            if (profileToggle && profileDropdown) {
-                profileToggle.addEventListener('click', function() {
-                    profileDropdown.classList.toggle('active');
-                    arrowIcon.classList.toggle('rotated');
-                });
-            }
-            
-            // Reason of visit popup functionality
-            const reasonTextarea = document.getElementById('visitReason');
-            document.querySelectorAll('.view-reason-btn').forEach(function(btn) {
-                btn.addEventListener('click', function() {
-                    reasonTextarea.value = btn.getAttribute('data-reason');
-                    reasonTextarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                });
-            });
-
-            // Table slider functionality
-            const tableSlider = document.getElementById('tableSlider');
-            // Bottom slider buttons
-            document.getElementById('slideLeftBottom').onclick = function() {
-                tableSlider.scrollBy({ left: -300, behavior: 'smooth' });
-            };
-            document.getElementById('slideRightBottom').onclick = function() {
-                tableSlider.scrollBy({ left: 300, behavior: 'smooth' });
-            };
-        });
-    </script>
+    <div id="deletePopup" class="popup-overlay" style="display:none;">
+        <div class="popup-box">
+            <p>Are you sure you want to delete this appointment?</p>
+            <button id="confirmDeleteBtn" class="popup-btn confirm">Yes, Delete</button>
+            <button id="cancelDeleteBtn" class="popup-btn cancel">Cancel</button>
+        </div>
+    </div>
 </body>
 </html>
