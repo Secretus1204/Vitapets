@@ -6,18 +6,15 @@ session_start();
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
-// Database connection parameters
-$host = "localhost";
-$username = "root";
-$password = "";
-$database = "vitapetsanimalclinic";
+// Include database connection file
+require_once '../client/php/db_connection.php';
 
 // Create connection
-$conn = new mysqli($host, $username, $password, $database);
+$conn = getConnection();
 
 // Check connection
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
+if (!$conn) {
+    die("Database connection failed");
 }
 
 // Process status update if requested
@@ -84,11 +81,23 @@ if (!empty($_GET['client_filter'])) {
     $types .= 's';
 }
 
-$sql = "SELECT * FROM quick_message_view";
+// Use the clients and quick_message tables directly
+$sql = "SELECT 
+            m.msg_id,
+            c.id AS client_id,
+            CONCAT(c.first_name, ' ', c.last_name) AS client_name,
+            c.email,
+            c.phone_number,
+            m.pet_name,
+            m.message,
+            m.status,
+            m.created_at
+        FROM quick_message m
+        JOIN clients c ON m.client_id = c.id";
 if ($where) {
     $sql .= " WHERE " . implode(' AND ', $where);
 }
-$sql .= " ORDER BY msg_id DESC";
+$sql .= " ORDER BY m.msg_id DESC";
 
 if ($types) {
     $stmt = $conn->prepare($sql);

@@ -2,18 +2,15 @@
 // Start session for authentication
 session_start();
 
-// Database connection parameters
-$host = "localhost";
-$username = "root";
-$password = "";
-$database = "vitapetsanimalclinic";
+// Include database connection file
+require_once '../client/php/db_connection.php';
 
 // Create connection
-$conn = new mysqli($host, $username, $password, $database);
+$conn = getConnection();
 
 // Check connection
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
+if (!$conn) {
+    die("Database connection failed");
 }
 
 // Process status update if requested
@@ -72,9 +69,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'], $_PO
         $check_stmt->close();
 
         // Redirect to refresh the page and prevent form resubmission
-        header("Location: " . $_SERVER['PHP_SELF'] .
-            (isset($_SERVER['QUERY_STRING']) && !empty($_SERVER['QUERY_STRING']) ? "?" . $_SERVER['QUERY_STRING'] : ""));
-        exit();
+    header("Location: " . $_SERVER['PHP_SELF'] .
+        (isset($_SERVER['QUERY_STRING']) && !empty($_SERVER['QUERY_STRING']) ? "?" . $_SERVER['QUERY_STRING'] : ""));
+    exit();
 }
 
 // Fetch appointment data from the view

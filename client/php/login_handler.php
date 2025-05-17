@@ -1,11 +1,8 @@
 <?php
-// Database connection parameters
-$servername   = "localhost";
-$db_username  = "root";
-$db_password  = "";
-$dbname       = "vitapetsanimalclinic";
-
 session_start();
+
+// Include database connection file
+require_once 'db_connection.php';
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     returnWithError("Invalid request method");
@@ -27,10 +24,10 @@ if ($emailInput === 'VitapetsAdminMode' && $passwordInputRaw === 'clinicanimalvi
 }
 
 try {
-    // Connect using the *DB* password, not the user-entered one!
-    $conn = new mysqli($servername, $db_username, $db_password, $dbname);
-    if ($conn->connect_error) {
-        throw new Exception("Database connection failed: " . $conn->connect_error);
+    // Get database connection
+    $conn = getConnection();
+    if (!$conn) {
+        throw new Exception("Database connection failed");
     }
 
     // Lookup user by email

@@ -11,10 +11,8 @@ $user = [
 ];
 
 if ($is_logged_in && $user_id) {
-    $conn = new mysqli("localhost", "root", "", "vitapetsanimalclinic");
-    if ($conn->connect_error) {
-        die("Connection failed: " . $conn->connect_error);
-    }
+    require_once '../php/db_connection.php';
+    $conn = getConnection();
     $stmt = $conn->prepare("SELECT email, phone_number, last_name, first_name FROM clients WHERE id = ?");
     $stmt->bind_param("i", $user_id);
     $stmt->execute();
@@ -29,12 +27,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_profile']) && $i
     $email = $_POST['email'];
     $phone = $_POST['phone_number'];
     $last = $_POST['last_name'];
-    $first = $_POST['first_name'];
-
-    $conn = new mysqli("localhost", "root", "", "vitapetsanimalclinic");
-    if ($conn->connect_error) {
-        die("Connection failed: " . $conn->connect_error);
-    }
+    $first = $_POST['first_name'];    require_once '../php/db_connection.php';
+    $conn = getConnection();
     $stmt = $conn->prepare("UPDATE clients SET email=?, phone_number=?, last_name=?, first_name=? WHERE id=?");
     $stmt->bind_param("ssssi", $email, $phone, $last, $first, $user_id);
     if ($stmt->execute()) {

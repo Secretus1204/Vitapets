@@ -1,12 +1,9 @@
 <?php
-// Database connection parameters matching exactly your working db_config.php
-$servername = "localhost";
-$username = "root";
-$password = ""; // Empty string
-$dbname = "vitapetsanimalclinic";
-
 // Start session to preserve form data on errors
 session_start();
+
+// Include database connection file
+require_once 'db_connection.php';
 
 // Process only POST requests
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -45,62 +42,36 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (strlen($password) < 8) {
         returnWithError("Password must be at least 8 characters long");
     }
-    
-    // Validate phone number format (basic check)
+      // Validate phone number format (basic check)
     if (!preg_match("/^[0-9\-\(\)\/\+\s]*$/", $phoneNumber)) {
         returnWithError("Invalid phone number format");
     }
-
+    
     try {
-        // Try without password first (as in the working example)
-        $conn = new mysqli($servername, $username, "", $dbname);
+        // Get database connection
+        $conn = getConnection();
         
-        // If the above fails, try with NULL instead of empty string
-        if ($conn->connect_error) {
-            $conn = new mysqli($servername, $username, NULL, $dbname);
-        }
-
         // Check connection
-        if ($conn->connect_error) {
-            // If both attempts fail, try to connect without specifying a database
-            $conn = new mysqli($servername, $username, "");
+        if (!$conn) {
+            throw new Exception("Database connection failed");
+        }
+        
+        // Check if clients table exists
+        $result = $conn->query("SHOW TABLES LIKE 'clients'");
+        if ($result->num_rows == 0) {
+            // Create clients table
+            $sql = "CREATE TABLE clients (
+                id INT(11) AUTO_INCREMENT PRIMARY KEY,
+                email VARCHAR(100) NOT NULL UNIQUE,
+                first_name VARCHAR(50) NOT NULL,
+                last_name VARCHAR(50) NOT NULL,
+                phone_number VARCHAR(20) NOT NULL,
+                password VARCHAR(255) NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )";
             
-            // If connection works, check if database exists and create it if needed
-            if (!$conn->connect_error) {
-                // Check if database exists
-                $result = $conn->query("SHOW DATABASES LIKE '$dbname'");
-                if ($result->num_rows == 0) {
-                    // Database doesn't exist, create it
-                    if (!$conn->query("CREATE DATABASE IF NOT EXISTS $dbname")) {
-                        throw new Exception("Could not create database: " . $conn->error);
-                    }
-                }
-                
-                // Select the database
-                if (!$conn->select_db($dbname)) {
-                    throw new Exception("Could not select database: " . $conn->error);
-                }
-                
-                // Check if clients table exists
-                $result = $conn->query("SHOW TABLES LIKE 'clients'");
-                if ($result->num_rows == 0) {
-                    // Create clients table
-                    $sql = "CREATE TABLE clients (
-                        id INT(11) AUTO_INCREMENT PRIMARY KEY,
-                        email VARCHAR(100) NOT NULL UNIQUE,
-                        first_name VARCHAR(50) NOT NULL,
-                        last_name VARCHAR(50) NOT NULL,
-                        phone_number VARCHAR(20) NOT NULL,
-                        password VARCHAR(255) NOT NULL,
-                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-                    )";
-                    
-                    if (!$conn->query($sql)) {
-                        throw new Exception("Could not create table: " . $conn->error);
-                    }
-                }
-            } else {
-                throw new Exception("Database connection failed: " . $conn->connect_error);
+            if (!$conn->query($sql)) {
+                throw new Exception("Could not create table: " . $conn->error);
             }
         }
 
@@ -173,13 +144,5 @@ function redirectWithSuccess($message) {
     // Redirect back to register.php with success parameter
     header("Location: ../html/register.php?success=" . urlencode($message));
     exit;
-}
-
-// Modify the successful registration part in the try block:
-if ($stmt->execute()) {
-    // Clear form data from session on success
-    unset($_SESSION['form_data']);
-    // Redirect with success message
-    redirectWithSuccess("Registration successful! Please log in.");
 }
 ?>

@@ -10,8 +10,9 @@ if (!$email) {
     exit;
 }
 
-$conn = new mysqli("localhost", "root", "", "vitapetsanimalclinic");
-if ($conn->connect_error) {
+require_once 'db_connection.php';
+$conn = getConnection();
+if (!$conn) {
     echo json_encode(['status' => 'error', 'message' => 'DB error']);
     exit;
 }

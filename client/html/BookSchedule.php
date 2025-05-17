@@ -8,13 +8,9 @@
         'phone_number' => '',
         'last_name' => '',
         'first_name' => ''
-    ];
-
-    if ($is_logged_in && $user_id) {
-        $conn = new mysqli("localhost", "root", "", "vitapetsanimalclinic");
-        if ($conn->connect_error) {
-            die("Connection failed: " . $conn->connect_error);
-        }
+    ];    if ($is_logged_in && $user_id) {
+        require_once '../php/db_connection.php';
+        $conn = getConnection();
         $stmt = $conn->prepare("SELECT email, phone_number, last_name, first_name FROM clients WHERE id = ?");
         $stmt->bind_param("i", $user_id);
         $stmt->execute();

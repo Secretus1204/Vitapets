@@ -1,16 +1,11 @@
 <?php
 session_start();
 
-// Database connection parameters
-$host = "localhost";
-$username = "root";
-$password = "";
-$database = "vitapetsanimalclinic";
+// Include database connection
+require_once 'db_connection.php';
+$conn = getConnection();
 
-// Create connection
-$conn = new mysqli($host, $username, $password, $database);
-
-if ($conn->connect_error) {
+if (!$conn) {
     // Return JSON response for AJAX handling
     header('Content-Type: application/json');
     echo json_encode(['success' => false, 'message' => 'Database connection failed']);

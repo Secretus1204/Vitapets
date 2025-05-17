@@ -1130,7 +1130,156 @@ body {
     margin-left: 20px;
     margin-right: 81px;
 }
+/* Sticky Navigation Bar */
+.sticky-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
 
+/* Top info bar with contact details */
+.sticky-navbar .contact-info {
+    background-color: #7AEEE1;
+    color: #333;
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 10%;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+}
+
+.sticky-navbar .contact-info img {
+    height: 16px;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+/* Main navigation container */
+.sticky-navbar .nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 5%;
+}
+
+/* Logo styling */
+.sticky-navbar .logo {
+    display: flex;
+    align-items: center;
+}
+
+.sticky-navbar .logo img {
+    height: 50px;
+    margin-right: 10px;
+}
+
+.sticky-navbar .brand-name {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+/* Navigation menu */
+.sticky-navbar .nav-menu ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sticky-navbar .nav-menu li {
+    margin: 0 15px;
+}
+
+.sticky-navbar .nav-menu a {
+    color: #333;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    position: relative;
+}
+
+.sticky-navbar .nav-menu a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #FFBE28;
+    transition: width 0.3s;
+}
+
+.sticky-navbar .nav-menu a:hover::after {
+    width: 100%;
+}
+
+/* Action buttons */
+.sticky-navbar .action-buttons {
+    display: flex;
+    align-items: center;
+}
+
+.sticky-navbar .book-btn {
+    background-color: #FFBE28;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.sticky-navbar .login-btn {
+    background-color: #7AE872;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Profile icon */
+.sticky-navbar .profile {
+    cursor: pointer;
+}
+
+.sticky-navbar .profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+
+@media (max-width: 768px) {
+    .sticky-navbar .nav-container {
+        flex-direction: column;
+    }
+    
+    .sticky-navbar .nav-menu {
+        margin: 10px 0;
+    }
+    
+    .sticky-navbar .contact-info {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .sticky-navbar .contact-info span:first-child {
+        margin-bottom: 5px;
+    }
+}
 @media screen and (max-width: 1440px) {
     body {
 

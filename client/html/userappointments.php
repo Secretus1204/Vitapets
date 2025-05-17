@@ -9,15 +9,8 @@ if (!$is_logged_in) {
     exit();
 }
 
-$host = "localhost";
-$username = "root";
-$password = "";
-$database = "vitapetsanimalclinic";
-$conn = new mysqli($host, $username, $password, $database);
-
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+require_once '../php/db_connection.php';
+$conn = getConnection();
 
 $result = false;
 
