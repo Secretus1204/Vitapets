@@ -35,7 +35,7 @@
         </div>
         <div class="background-container">
             <div class="centered-text">
-                <h1>Let Us Look After</h1>
+                <h1>LET US LOOK AFTER</h1>
                 <h2>YOUR FURBABY</h2>
                 <h3>Welcome to Vitapets Animal Clinic</h3>
             </div>
@@ -256,19 +256,69 @@
         </div>
     </section>
 <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Set padding-top of the intro section based on navbar height
+    function adjustLayout() {
+        const navbarHeight = document.querySelector('.navbar').offsetHeight;
+        document.querySelector('.intro').style.paddingTop = navbarHeight + 'px';
+        
+        // Adjust mobile nav padding
+        document.querySelector('.mobile-nav').style.paddingTop = navbarHeight + 'px';
+    }
+    
+    // Run once on load
+    adjustLayout();
+    
+    // Run again on window resize
+    window.addEventListener('resize', adjustLayout);
+});
+
 function toggleMenu() {
     const nav = document.getElementById('mobileNav');
     const overlay = document.getElementById('overlay');
-
-   
-    const isMenuVisible = nav.style.display === 'block';
-    nav.style.display = isMenuVisible ? 'none' : 'block';
-    overlay.style.display = isMenuVisible ? 'none' : 'block';
-
+    const hamburger = document.querySelector('.hamburger');
+    
+    const isMenuVisible = nav.classList.contains('active');
+    
+    if (isMenuVisible) {
+        // Close the menu
+        hamburger.classList.remove('active');
+        nav.classList.remove('active');
+        
+        // Fade out the overlay
+        overlay.classList.remove('active');
+        
+        // After transitions complete, set display to none
+        setTimeout(() => {
+            if (!nav.classList.contains('active')) {
+                nav.style.display = 'none';
+                overlay.style.display = 'none';
+            }
+        }, 300); // Match this to the transition duration in CSS
+    } else {
+        // Open the menu - first make elements visible
+        nav.style.display = 'block';
+        overlay.style.display = 'block';
+        
+        // Trigger reflow to ensure display change is applied before transition
+        nav.offsetHeight;
+        
+        // Then add active classes to trigger transitions
+        hamburger.classList.add('active');
+        nav.classList.add('active');
+        overlay.classList.add('active');
+    }
 }
+
 document.addEventListener('gesturestart', function (e) {
     e.preventDefault(); // Prevent zooming
 });
 
+// Close the menu when clicking on the overlay
+document.getElementById('overlay').addEventListener('click', function(e) {
+    if (e.target === this) {
+        toggleMenu();
+    }
+});
 </script>
 </body>

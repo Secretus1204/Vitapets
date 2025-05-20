@@ -24,18 +24,26 @@ body {
 .intro{
     width: 100%;
     height: auto;
+    position: relative;
+    padding-top: 0; /* Will be adjusted with JavaScript */
 }
 
 .navbar {
     width: 100%;
     height: auto;
     background-color: #82F0EB;
+    position: fixed; /* Changed from sticky to fixed for more reliable behavior */
+    top: 0;
+    left: 0;
+    z-index: 900;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
 .navbar-container {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 10px 15px;
 }
 
 .navbar-container h1 {
@@ -57,6 +65,21 @@ body {
 .hamburger {
     width: 5.529vw;
     height: auto;
+    transition: transform 0.3s ease-in-out, opacity 0.2s ease-in;
+    cursor: pointer;
+    position: relative;
+}
+
+.hamburger.active {
+    transform: translateX(4vw);
+}
+
+.hamburger:hover {
+    transform: scale(1.1);
+}
+
+.hamburger.active:hover {
+    transform: translateX(4vw) scale(1.1);
 }
 
 .group1 {
@@ -84,6 +107,7 @@ body {
     justify-content: center;
     display: flex;
     flex-direction: column;
+    padding-top: 70px; /* Increased padding to account for fixed navbar */
 }
 
 .centered-text {
@@ -208,19 +232,31 @@ body {
     width: 100vw;
     height: 100vh;
     background-color: rgba(0, 0, 0, 0.7); 
-    z-index: 99; 
+    z-index: 950; 
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.overlay.active {
+    opacity: 1;
 }
 
 .mobile-nav {
     display: none;
-    position: absolute;
+    position: fixed;
     top: 0;
-    right: 0;
+    right: -60vw; /* Start off-screen */
     background: #FFBE28;
     width: 60vw;
-    z-index: 100;
-    height: 210vh;   
+    z-index: 1000; /* Higher than navbar */
+    height: 100vh;   
     overflow-y: auto;
+    transition: right 0.3s ease-in-out;
+    padding-top: 60px; /* Add padding to account for the navbar height */
+}
+
+.mobile-nav.active {
+    right: 0; /* Slide in */
 }
 
 .mobile-nav ul {
@@ -256,6 +292,11 @@ body {
     top: 4vh;
     right: 0.5vw;
     cursor: pointer;
+    transition: transform 0.3s ease-in-out;
+}
+
+.close-btn:hover {
+    transform: rotate(90deg);
 }
 
 
@@ -286,7 +327,7 @@ body {
     color: #FFF;
     text-align: center;
     text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-    font-size:8.5vw;
+    font-size: 7vw; /* Reduced from 8.5vw */
     font-style: normal;
     font-weight: 700;
     line-height: normal;
@@ -320,7 +361,7 @@ body {
 }
 
 .serbisyu h2 {
-    font-size: 5.096vw;
+    font-size: 4.2vw; /* Reduced from 5.096vw */
     color: #F182E8;
     font-style: normal;
     font-weight: 600;
